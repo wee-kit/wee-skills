@@ -1,0 +1,58 @@
+---
+name: review-diff
+description: Gets an independent review of the current branch's diff from readers who do not know your reasoning, then applies what they find. Three reviewers, one angle each. Invoke it by hand before a pull request is opened, after a fix round, or to review any branch.
+disable-model-invocation: true
+---
+
+# Review the diff
+
+The author cannot see their own blind spots. A review counts only when the reader did not see your reasoning. Give each reviewer the things listed below and nothing else. Do not tell them what you think is right or what you already checked.
+
+Words used here: **the base branch** is the branch the pull request will target. **Acceptance criteria** are the issue's lines that say when it is done. **The checks** are the project's format, lint and test commands.
+
+## Before you start anyone
+
+- Fetch the base branch from the remote. Reviewers compare against the remote's copy: a local base branch can be behind, and then the diff shows work that is already merged.
+- Copy the acceptance criteria, word for word. They are the intent the diff is judged against. They are the issue's words, not your reasoning. If there is no issue, use the user's request, word for word.
+
+## Reviewers
+
+Start three subagents in parallel, each with one angle. A change with no code (docs, configuration) gets one reviewer with angle B. If your tool can limit a subagent to read-only tools, do so.
+
+Reviewers run on your own model and at your own effort, where the tool lets you set them. One exception: if you run on a frontier-class model (Fable, Astra or an equivalent), they run one tier lower, on a higher-tier model (Opus, Sol or an equivalent). No reviewer runs on a frontier-class model unless the user said so. If the tool does not let you choose a model, leave the choice to the tool.
+
+Each prompt has exactly these:
+
+1. As its first line: `Read <absolute path of this folder>/reviewer.md before anything else.`
+2. The diff command: `git diff <remote>/<base branch>...HEAD`.
+3. Where the issue is, if there is one.
+4. The intent: the acceptance criteria.
+5. The angle (below).
+6. The checklist: `<absolute path of this folder>/checklist.md`, and the project's own reviewer checklist if it has one.
+
+Angles:
+
+- **A. Break the intent.** Try to make the change fail each acceptance criterion, with real inputs run against the real code: an input the change should refuse and accepts, the same data in another order giving another output, a case the issue names that the diff does not cover. Then the edges of what the diff handles: empty, huge, listed twice, the item itself, an item that belongs to someone else, and for text LF and CRLF, a byte-order mark and control characters. A round trip of everything that is saved: save it, load it, compare.
+- **B. Rules and names.** The project's instructions for code and tests, rule by rule. Names, where each new file and each new function lives (go through them one by one, and look at what each caller passes), one home per rule, closed sets as types and not free text, text forms that do not read back, public items with no caller, errors that tell what to do. Claims in commit messages and comments, and every place the diff departs from the issue's text.
+- **C. Tests and storage fit.** Can each test fail? Break the code and see: the mutations the author listed, then your own for every branch, sort key and tie-break the diff adds. Does each random test's generator draw every value of the closed sets it uses? Only when the diff touches storage, a wire format or a migration: is anything saved that cannot be loaded back, and does it work on every database and platform the project supports, with several processes at once, and with the previous release still running? Otherwise say that part does not apply.
+
+If your tool has no subagents, do the three passes yourself, one after another, each the way `reviewer.md` says. Write each pass's findings into a list before you fix anything, and read the diff fresh each time. The reader still knows your reasoning, so say in the pull request body that the review was done by the author alone.
+
+## What comes back
+
+Each reviewer returns a list. Every finding has a severity, a file and line, a failing example with the probe that shows it (test code or a command, so that you can run it again), and the smallest fix. `reviewer.md` says what each severity means. Do not lower one because another layer would stop the input, and do not close a blocker about an acceptance criterion with a comment. If you disagree with it, the pull request says it is part of the issue, not that it closes it, and your final reply says why. A finding without a probe is a guess: ask for the probe or drop it.
+
+## What you do with it
+
+1. Apply every blocker and should-fix as a separate fix commit. A finding about behaviour gets a test, made from the reviewer's probe.
+2. Run the reviewers' probes again on the fix commit, once. A probe that still fails gets one more fix. If it fails after that, stop: say so in the pull request body and in your final reply.
+3. Run one reviewer again on the fix commit only (`git diff <before-fix>..HEAD`), with the angle that had the most findings. It looks for what the fix broke, and whether the fix's own tests can fail. Apply its blockers and should-fixes in a second fix commit. That commit is not reviewed again.
+4. Skipped findings (nits you did not apply, findings you disagree with) go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each. Do not drop one silently.
+5. Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only if it is in the files the task touches and small next to the task. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them.
+6. Check the author's mutation list against what the reviewers found. A mutation a reviewer says survives means the test cannot fail: fix the test.
+
+There are at most two fix commits and one second look. Whatever is still open after them goes to the owner in the pull request body, not into another round.
+
+## Keep
+
+The reviewers' reports are evidence. Summarize them in the pull request's "How it was verified" part: what each angle found, and what you applied. Do not paste them whole.
