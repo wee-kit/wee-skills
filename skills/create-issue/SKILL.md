@@ -15,7 +15,8 @@ Create an issue only when the user asked for one. A problem you noticed yourself
 
 ## 1. Understand what is asked
 
-- Say the outcome to yourself in a sentence or two: what a person can do, what stops going wrong, or what will be known, once the issue is closed. This checks that you understood; it is not the text of the issue. If you cannot do it, the request is unclear: ask the user before you go on. If it takes a paragraph, the request may hold several outcomes (step 3).
+- Tell the user in a line or two the outcome you understood: what a person can do, what stops going wrong, or what will be known, once the issue is closed. Then go on. Do not wait for an answer. An outcome that needs a paragraph may be several outcomes (step 3).
+- Try to read the request a second way. If two readings would give different acceptance criteria, ask the user which one is meant before you go on.
 - For a bug, get the facts: what was done, what happened, what should have happened, and where (version, commit, environment). Reproduce it if that is cheap, and say in the issue whether you did.
 
 ## 2. Look before you write
@@ -55,7 +56,7 @@ The "Done when" lines decide when the work is finished and what its review is ju
 
 ### Open questions
 
-- A question whose answer changes the acceptance criteria: ask the user now, before you create the issue. Ask all such questions at once.
+- A question whose answer changes the acceptance criteria: ask the user now, before you create the issue. This includes a request you can read in two ways (step 1). Ask all such questions at once.
 - A question the session that does the work can settle: list it under "Open questions", with the answer you would suggest.
 
 ### What stays out
