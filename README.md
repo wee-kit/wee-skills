@@ -10,14 +10,18 @@ Once a project is designed, most of what follows is routine: write the ticket, p
 - **Agents do the work without stopping to ask.** One session plans the change and answers for the result. A subagent writes the code and its tests. Three reviewers that have not seen the author's reasoning try to break it, and what they find is fixed. When a question comes up that the ticket does not settle, the agent decides, tells you at once, and keeps going.
 - **You review one pull request, and it is ready for that.** It has already been reviewed. Its description tells you where to spend your attention: what is risky, what needs your judgement, what is safe to skim. The agent's last message starts with what needs you: what is not done, what it decided, what it proposes next.
 
-| Step | Who | Skill |
+You call two skills. The other two run inside `work-on-issue`.
+
+| You say | What starts | What the agents do |
 |---|---|---|
-| Say what you want | You | |
-| Write the ticket | An agent | `create-issue` |
-| Plan, implement, test, update the docs | An agent and its implementer | `work-on-issue` |
-| Review, and fix what the review finds | Three reviewer agents | `review-diff` |
-| Open the pull request and hand off | An agent | `open-pr` |
-| Review and merge | You | |
+| "Break this design into tickets", or "Create a ticket for …" | `create-issue` | Write tickets that a session can work from alone, in the order to work on them. |
+| "Work on #42" | `work-on-issue` | Plan, implement, test and update the docs. Then it runs `review-diff`, where three reviewers check the change and what they find is fixed, and `open-pr`, which opens the pull request and hands off to you. |
+
+The usual way to work:
+
+1. **Design.** Write down what you want to build, alone or with an agent.
+2. **Break it down.** Ask for the design to be broken into tickets. `create-issue` writes one ticket per outcome, each small enough for one pull request, and links each to the tickets it waits for.
+3. **Work through them.** Tell an agent to work on a ticket, review its pull request, merge it, and take the next one.
 
 The aim is the most autonomy for the least input. After the design, your input is a sentence per ticket and a review per pull request.
 
@@ -64,6 +68,10 @@ Folders committed to a project come with every clone, so they work in cloud sess
 Two skills start on their own when your request fits. Say it in your own words:
 
 ```
+Break docs/design.md into tickets.
+```
+
+```
 Create a ticket for rate limiting on the login endpoint.
 ```
 
@@ -71,7 +79,7 @@ Create a ticket for rate limiting on the login endpoint.
 Work on #42.
 ```
 
-`create-issue` replies with the ticket's link and its acceptance criteria. `work-on-issue` tells you what it understood, does the work, and ends with a pull request and a handoff.
+`create-issue` replies with the ticket's link and its acceptance criteria, or for a breakdown with the tickets in the order to work on them. `work-on-issue` tells you what it understood, does the work, and ends with a pull request and a handoff.
 
 The other two run inside `work-on-issue`. They add nothing to a conversation until they are called, and you can call them alone: `review-diff` to get a branch reviewed, `open-pr` to open a pull request for it.
 

@@ -1,6 +1,6 @@
 ---
 name: create-issue
-description: Use when the user asks you to create, file or write up an issue or a ticket for a piece of work or a bug. Writes an issue that a later session can finish from the issue and the repository alone, with what to read first and acceptance criteria that can be checked, then replies with its link and the criteria.
+description: Use when the user asks you to create, file or write up an issue or a ticket for a piece of work or a bug, or to break a design document or a project into issues. Writes an issue that a later session can finish from the issue and the repository alone, with what to read first and acceptance criteria that can be checked, then replies with its link and the criteria.
 ---
 
 # Create an issue
@@ -33,6 +33,16 @@ The user decides that, not you. If you think the work should be split, create no
 
 - If the user agrees, create the issues in the order of their dependencies, so that each can link the ones it depends on.
 - If the user wants one issue, write one issue.
+
+### When the user asks for a breakdown
+
+When the user asks you to break a design document or a project into issues, the split is already decided. Do not ask whether to split.
+
+1. Read the whole document before you write any issue.
+2. List the issues first: one outcome each, small enough for one pull request, and for each the issues it waits for. What others wait for comes early. Prefer slices that can be worked on at the same time.
+3. Check the list against the document. Every part of it is in an issue, or on a list of what you left out and why.
+4. Write and create the issues in the order of their dependencies, each by steps 4 and 5, so that each links the ones it depends on. Every issue stands alone: it links the part of the document it comes from under "Read first", and never sends the reader to another issue for its context.
+5. Group the issues the way this tracker groups work: a milestone, a parent issue or a label.
 
 ## 4. Write it
 
@@ -73,12 +83,14 @@ Then read the created issue once: the formatting holds and the links open.
 
 ## 6. Reply
 
-Reply to the user with:
+For one issue, reply to the user with:
 
 - the issue's link and title;
 - the acceptance criteria, word for word;
 - each thing you assumed that the user did not say;
 - the open questions you left in the issue;
 - what you left out of scope, and any related issue you found.
+
+For a breakdown, reply with the issues in the order to work on them: each one's link, its title and what it waits for. Say which can be worked on at the same time, and what in the document you left out and why. The acceptance criteria are in the issues: do not repeat them all.
 
 Then stop. Do not start the work unless the user asks.
