@@ -15,7 +15,7 @@ Create an issue only when the user asked for one. A problem you noticed yourself
 
 ## 1. Understand what is asked
 
-- Say the outcome in one sentence: what a person can do, or what stops going wrong, once the issue is closed. If you cannot, ask the user before you go on.
+- Say the outcome to yourself in a sentence or two: what a person can do, what stops going wrong, or what will be known, once the issue is closed. This checks that you understood; it is not the text of the issue. If you cannot do it, the request is unclear: ask the user before you go on. If it takes a paragraph, the request may hold several outcomes (step 3).
 - For a bug, get the facts: what was done, what happened, what should have happened, and where (version, commit, environment). Reproduce it if that is cheap, and say in the issue whether you did.
 
 ## 2. Look before you write
@@ -26,9 +26,12 @@ Create an issue only when the user asked for one. A problem you noticed yourself
 
 ## 3. Size it
 
-An issue ends in one pull request that a reviewer can read in one sitting. If the work has parts that can each be merged on their own, it is several issues.
+An issue ends in one pull request that a reviewer can read in one sitting, or in one answer, for an investigation or a proof of concept. If the work has parts that can each be merged on their own, it is probably several issues.
 
-If it needs splitting, create nothing yet. Reply with the list: each issue's title, its outcome in one sentence, and which issues it waits for. Create them when the user agrees, in the order of their dependencies, so that each can link the ones it depends on.
+The user decides that, not you. If you think the work should be split, create nothing. Reply with your reason and the list: each issue's title, its outcome, and which issues it waits for. Then wait for the answer.
+
+- If the user agrees, create the issues in the order of their dependencies, so that each can link the ones it depends on.
+- If the user wants one issue, write one issue.
 
 ## 4. Write it
 
@@ -48,7 +51,7 @@ The "Done when" lines decide when the work is finished and what its review is ju
 - If a documentation page in the repository describes the behaviour, one line names the page that must change. A page that lives elsewhere, such as a wiki, is not a criterion: name it under "Read first".
 - No line says "works correctly", "is handled", "is tested" or "the code is clean". Those hold for every issue and check nothing.
 - No line is a step of the implementation, unless the step itself is required.
-- Three to seven lines. More than that is usually two issues.
+- As many lines as the outcome needs. A long list is fine when its lines are of one kind: the questions a proof of concept must answer, the cases of one rule. Lines that describe different outcomes are the sign of several issues (step 3).
 
 ### Open questions
 

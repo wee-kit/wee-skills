@@ -18,7 +18,7 @@ function or type. -->
 
 ## Done when
 
-<!-- Three to seven lines. Each states one fact that someone can check: an input and its result,
+<!-- Each line states one fact that someone can check: an input and its result,
 a command and its output, a sentence a page must now state. Include what must be refused.
 Write each line as a checkbox ("- [ ] " and the text) where the tracker renders checkboxes,
 and as a plain list item where it does not. -->

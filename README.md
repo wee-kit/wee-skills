@@ -8,7 +8,7 @@ The skills work in Claude Code, Codex and Cursor. They name no language, framewo
 
 | Skill | What it does | Starts |
 |---|---|---|
-| `create-issue` | Writes an issue that a later session can finish from the issue alone: why, what to do, what to read first, acceptance criteria that can be checked. Looks for a duplicate first, splits work that is too large, and replies with the link and the criteria. | On its own, when you ask for an issue or a ticket |
+| `create-issue` | Writes an issue that a later session can finish from the issue alone: why, what to do, what to read first, acceptance criteria that can be checked. Looks for a duplicate first, asks before it splits work that is too large, and replies with the link and the criteria. | On its own, when you ask for an issue or a ticket |
 | `work-on-issue` | Runs the whole task: read the issue, branch, brief an implementer, read its diff, update the docs if needed, get a review, open the pull request, hand off. It uses the next two. | On its own, when you tell the agent to work on an issue |
 | `review-diff` | Starts three reviewers that have not seen your reasoning, one angle each: break the intent, rules and names, tests and storage. Then applies what they find, in at most two fix rounds. | Only when you call it |
 | `open-pr` | Writes the description (why, where to spend the review, how it was verified), pushes, opens the pull request, and ends with a handoff reply. | Only when you call it |
