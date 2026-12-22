@@ -29,13 +29,41 @@ No skill here is picked by the model on its own, and none adds its description t
 - `disable-model-invocation: true` in each `SKILL.md`, read by Claude Code and Cursor.
 - `agents/openai.yaml` in each skill folder with `allow_implicit_invocation: false`, read by Codex.
 
-| Tool | Call a skill with |
-|---|---|
-| Claude Code | `/work-on-issue 42` |
-| Cursor | `/work-on-issue`, then the issue in the same message |
-| Codex | `$work-on-issue`, or pick it from `/skills` |
+| Tool | Installed as a plugin | Installed as files |
+|---|---|---|
+| Claude Code | `/wee-skills:work-on-issue 42` | `/work-on-issue 42` |
+| Cursor | Type `/` and pick the skill | `/work-on-issue`, then the issue in the same message |
+| Codex | `$work-on-issue`, or pick it from `/skills` | The same |
 
-## Install
+## Install as a plugin
+
+A plugin is tied to your account, so it also reaches cloud sessions, which never see the files on your computer.
+
+**Claude Code**
+
+```
+/plugin install wee-skills --marketplace wee-kit/wee-skills
+```
+
+Before version 2.1.275, run `/plugin marketplace add wee-kit/wee-skills` and then `/plugin install wee-skills@wee-kit`.
+
+For cloud sessions, add the repository on claude.ai under Customize, Plugins: choose Add, then Add marketplace, then add the plugin, and start a new session. A repository listed in a project's settings is not enough there.
+
+**Codex**
+
+```
+codex plugin marketplace add wee-kit/wee-skills
+```
+
+Then run `/plugins` and install `wee-skills`. Codex cloud uses the plugins that are installed and enabled for your account.
+
+**Cursor**
+
+In Customize, import the repository from GitHub and install `wee-skills`. Cloud agents load the plugins installed for your account and team.
+
+The plugin is tested in Claude Code. It is not tested in Codex and Cursor yet: neither documents a plugin that sits at the root of its own marketplace repository, as this one does.
+
+## Install as files
 
 Copy the three folders under `skills/` into a skills folder your tool reads:
 
@@ -44,6 +72,8 @@ Copy the three folders under `skills/` into a skills folder your tool reads:
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 | Cursor | `.agents/skills/` or `.cursor/skills/` | `~/.agents/skills/` or `~/.cursor/skills/` |
+
+Files committed to a project come with every clone, so they work in cloud sessions too. Files in your home folder do not.
 
 `~/.agents/skills/` serves Codex and Cursor at once. Claude Code needs its own copy. Cursor also reads Claude Code's folders, so with a copy in each it lists every skill twice.
 
@@ -56,5 +86,5 @@ cp -r wee-skills/skills/* ~/.agents/skills/
 ## Limits
 
 - Subagents and model choice differ between tools. Where a tool has no subagents, the skills tell the agent to do the implementer's and the reviewers' work itself, and to say in the pull request that the review was not independent.
-- The skills cannot be uploaded to claude.ai or the Skills API as they are: both refuse the `disable-model-invocation` key.
+- A single skill folder cannot be uploaded to claude.ai or the Skills API as it is: both refuse the `disable-model-invocation` key.
 - Codex's documentation does not say what it does with a frontmatter key it does not know. If it refuses `disable-model-invocation`, delete that line from the copy you install for Codex; `agents/openai.yaml` already keeps the skill manual there.

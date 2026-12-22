@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wee-skills",
+  "version": "0.1.0",
+  "description": "Three skills that take a coding agent from an issue to a reviewed pull request: work-on-issue, review-diff and open-pr. They run only when you call them.",
+  "author": { "name": "wee-kit" },
+  "repository": "https://github.com/wee-kit/wee-skills",
+  "keywords": ["skills", "workflow", "code-review", "pull-request"]
+}
