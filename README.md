@@ -31,27 +31,37 @@ It can go one step further. Add an automation that starts a session on the next 
 
 ## Install
 
-Install it as a plugin. A plugin is tied to your account, so it also reaches cloud sessions, which never see the files on your computer.
+Install it as a plugin. Where you install it decides which sessions see it. A plugin installed with a command lives on your computer, and a cloud session never sees your computer: it takes its plugins from your account or your workspace.
 
 **Claude Code**
+
+On your computer:
 
 ```
 /plugin install wee-skills --marketplace wee-kit/wee-skills
 ```
 
-Before version 2.1.275, run `/plugin marketplace add wee-kit/wee-skills` and then `/plugin install wee-skills@wee-kit`. For cloud sessions, add the repository on claude.ai under Customize, Plugins: choose Add, then Add marketplace, then add the plugin.
+Before version 2.1.275, run `/plugin marketplace add wee-kit/wee-skills` and then `/plugin install wee-skills@wee-kit`.
+
+For cloud sessions, add the repository on claude.ai under Customize, Plugins: choose Add, then Add marketplace, then add the plugin, and start a new session.
 
 **Codex**
 
+On your computer:
+
 ```
 codex plugin marketplace add wee-kit/wee-skills
+codex plugin add wee-skills@wee-kit
 ```
 
-Then run `/plugins` and install `wee-skills`.
+Codex cloud does not see that install. Cloning this repository in an environment's install script does not make it load the skills either. For cloud tasks there are two ways:
+
+- A workspace admin imports the repository as a marketplace, under Admin, Plugins, Add, Import marketplace. Then install `wee-skills` in the Plugins tab and start a new cloud chat.
+- Without an admin, commit the folders under `skills/` into the project's `.agents/skills/`, as described below. Codex cloud loads the skills a repository carries.
 
 **Cursor**
 
-In Customize, import the repository from GitHub and install `wee-skills`.
+In Customize, import the repository from GitHub and install `wee-skills`. Cloud agents load the plugins installed for your account.
 
 **Without a plugin**
 
