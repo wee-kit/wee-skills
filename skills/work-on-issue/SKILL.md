@@ -63,7 +63,7 @@ If your tool has no subagents, write the code yourself, the way `implementer.md`
 
 ## 5. Docs
 
-If the project keeps documentation, decide after you have read the implementer's diff whether it must change. One "yes" means it changes in this pull request:
+If the project has documentation, decide after you have read the implementer's diff whether any of it must change. One "yes" means it must:
 
 1. Is a page now false? Search the documentation for every name the diff adds, renames or removes.
 2. Can a user, an operator or a contributor observe something that no page states: a command, a setting, an error, a default, a limit, a rule about what is accepted?
@@ -71,7 +71,12 @@ If the project keeps documentation, decide after you have read the implementer's
 
 Code that now does what a page already says needs no change, and neither does a refactoring, a test, or a fix that brings the code back to what a page says.
 
-Write the docs change yourself: it is not the implementer's. Make it its own commit before the review, so that the reviewers read it too. The pull request says which pages changed, or that none had to and why.
+What you do then depends on where the page lives:
+
+- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself: it is not the implementer's. Make it its own commit before the review, so that the reviewers read it too.
+- **Outside this repository,** such as a wiki, a shared document or another repository: do not change it. List each page that is now outdated: where it is, what on it is no longer true, and what it should say. Change those pages only if the user asks.
+
+The pull request and your final reply say which pages you changed, which pages outside the repository are now outdated, or that none had to change and why.
 
 ## 6. Beyond the issue
 

@@ -41,6 +41,7 @@ End with a reply to whoever started the session, headed `Handoff`, with these sh
 - **Decided.** Each decision you took: the question, what you chose, the alternative, why, and what it costs if you are wrong. Mark the product questions. Say where each is recorded and which commit to revert to undo it. A recorded decision you think should change goes here too: you did not change it.
 - **Beyond the issue.** Each problem you fixed that the issue did not name: what it was, why it is a problem, and its commit.
 - **Proposed follow-ups.** Each follow-up you would open, not opened: a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues.
+- **Outdated docs elsewhere.** Each documentation page outside the repository that the change made outdated: where it is, what on it is no longer true, and what it should say. You did not change them.
 - **Also noticed.** What you saw and neither fixed nor propose, one line each.
 - **Left.** Each note you left on another issue, and each review finding you skipped, with the reason.
 

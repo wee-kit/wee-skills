@@ -48,4 +48,5 @@ endings, huge input) with a throwaway example you then deleted.
 One line on what else uses the code you changed, and whether it still works.
 Then what the independent review found, what you applied, and each finding you skipped with the
 reason.
-Last, the documentation: the pages this pull request changes, or "no docs change" and why. -->
+Last, the documentation: the pages this pull request changes, each page outside the repository
+that is now outdated with what on it is no longer true, or "no docs change" and why. -->

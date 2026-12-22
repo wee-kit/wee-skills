@@ -45,7 +45,7 @@ The "Done when" lines decide when the work is finished and what its review is ju
 
 - Each line states one fact that someone can check without asking you: an input and its result, a command and its output, a sentence a documentation page must now state.
 - Say what must be refused, not only what must work: the bad input, and what the error tells the caller to do.
-- If documentation describes the behaviour, one line names the page that must change.
+- If a documentation page in the repository describes the behaviour, one line names the page that must change. A page that lives elsewhere, such as a wiki, is not a criterion: name it under "Read first".
 - No line says "works correctly", "is handled", "is tested" or "the code is clean". Those hold for every issue and check nothing.
 - No line is a step of the implementation, unless the step itself is required.
 - Three to seven lines. More than that is usually two issues.

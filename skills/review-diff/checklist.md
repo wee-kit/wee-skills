@@ -43,4 +43,4 @@ Each line is a kind of defect that independent reviewers found on real pull requ
 
 ## Documentation
 
-- A documentation page the diff makes false, or something a reader can now observe that no page states: a command, a setting, a status, an error, a default. Search the documentation for each public name the diff adds, renames or removes.
+- A documentation page in the repository that the diff makes false, or something a reader can now observe that no page states: a command, a setting, a status, an error, a default. Search the documentation for each public name the diff adds, renames or removes.
