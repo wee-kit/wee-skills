@@ -1,0 +1,60 @@
+# wee-skills
+
+Three skills that take a coding agent from an issue to a reviewed pull request. The session you talk to plans the work and answers for the result. A subagent writes the code. Three independent reviewers try to break it. The pull request tells its reviewer where to look.
+
+The skills work in Claude Code, Codex and Cursor. They name no language, framework or build tool: each project's own instruction file says what its rules and checks are.
+
+## The skills
+
+| Skill | What it does |
+|---|---|
+| `work-on-issue` | Runs the whole task: read the issue, branch, brief an implementer, read its diff, update the docs if needed, get a review, open the pull request, hand off. It uses the other two. |
+| `review-diff` | Starts three reviewers that have not seen your reasoning, one angle each: break the intent, rules and names, tests and storage. Then applies what they find, in at most two fix rounds. |
+| `open-pr` | Writes the description (why, where to spend the review, how it was verified), pushes, opens the pull request, and ends with a handoff reply. |
+
+Each can be used alone. `work-on-issue` finds the other two as `../review-diff` and `../open-pr`, so install the three folders side by side.
+
+## What they expect from a project
+
+- Git, an issue tracker and pull requests. The GitHub commands are in `skills/open-pr/github.md`; on another host the agent uses the tool its session has.
+- An instruction file the agent loads (`AGENTS.md`, `CLAUDE.md` or the like) that says how code and tests are written here and which commands check a change: format, lint, tests.
+- An issue that says when it is done. If it does not, the agent writes the acceptance criteria itself and states them in the pull request.
+
+A project's own rules always win over these files.
+
+## They run only when you call them
+
+No skill here is picked by the model on its own, and none adds its description to every conversation. Two settings do that:
+
+- `disable-model-invocation: true` in each `SKILL.md`, read by Claude Code and Cursor.
+- `agents/openai.yaml` in each skill folder with `allow_implicit_invocation: false`, read by Codex.
+
+| Tool | Call a skill with |
+|---|---|
+| Claude Code | `/work-on-issue 42` |
+| Cursor | `/work-on-issue`, then the issue in the same message |
+| Codex | `$work-on-issue`, or pick it from `/skills` |
+
+## Install
+
+Copy the three folders under `skills/` into a skills folder your tool reads:
+
+| Tool | For one project | For all your projects |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` or `.cursor/skills/` | `~/.agents/skills/` or `~/.cursor/skills/` |
+
+`~/.agents/skills/` serves Codex and Cursor at once. Claude Code needs its own copy. Cursor also reads Claude Code's folders, so with a copy in each it lists every skill twice.
+
+```
+git clone https://github.com/wee-kit/wee-skills
+cp -r wee-skills/skills/* ~/.claude/skills/
+cp -r wee-skills/skills/* ~/.agents/skills/
+```
+
+## Limits
+
+- Subagents and model choice differ between tools. Where a tool has no subagents, the skills tell the agent to do the implementer's and the reviewers' work itself, and to say in the pull request that the review was not independent.
+- The skills cannot be uploaded to claude.ai or the Skills API as they are: both refuse the `disable-model-invocation` key.
+- Codex's documentation does not say what it does with a frontmatter key it does not know. If it refuses `disable-model-invocation`, delete that line from the copy you install for Codex; `agents/openai.yaml` already keeps the skill manual there.

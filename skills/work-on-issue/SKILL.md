@@ -1,0 +1,98 @@
+---
+name: work-on-issue
+description: Takes one issue from reading to an opened pull request and a handoff reply. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it. Invoke it by hand with the issue's number or link.
+disable-model-invocation: true
+---
+
+# Work on an issue
+
+One issue is one branch and one pull request. This file holds the order of work. Nothing the next session needs lives only in chat.
+
+The project's rules for code and tests are in its own instructions: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Where they and this file disagree, the project's instructions win.
+
+The other skills of this set sit beside this one: `../review-diff/SKILL.md` and `../open-pr/SKILL.md`, seen from this file's folder. They cannot be called by name. Where a step says to run one, read that file and follow it.
+
+Words used here:
+
+- **The tracker** is where the issue lives. **The host** is where the repository and its pull requests live. Use the command-line tool or the connector your session has for each. For GitHub, `../open-pr/github.md` has commands that also work where a sandbox refuses some of them.
+- **The base branch** is the branch the pull request will target, usually the repository's default branch.
+- **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
+- **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them.
+
+## 1. Read
+
+- The issue and all its comments.
+- If a comment says another session started this issue and its branch or pull request is still open, stop and say so.
+- The documents the issue names, and only those.
+- The issues it depends on. If you need code from one that is still open, stop and say so.
+- If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
+
+## 2. Branch
+
+- Update the base branch from the remote and make a branch from it, named for the work: `feat/...`, `fix/...` or `docs/...`. Never commit or push while `git branch --show-current` prints the base branch.
+- If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
+- Stage exact paths with `git add <path>`, never `git add -A`.
+- Comment on the issue that you started, with the branch name, so that a second session does not start the same work.
+
+## 3. Product questions
+
+If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Flag it clearly in your final reply: the question, what you chose, the alternative, why, and what it costs if you are wrong. Record the decision where the project records decisions, in the same pull request.
+
+## 4. Implement and test
+
+You own the design and the result. An implementer subagent writes the code.
+
+1. Name the data shape first: types, tables and messages before functions. For each public thing you name, say where it lives, by the project's rules. Look at what the callers will hold before you choose. These are your decisions, not the implementer's. Private helpers and the files they need are the implementer's: do not plan them.
+2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them.
+3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the model one tier below your own, if your tool lets you choose a model and has one. Never start a subagent on a model stronger or more expensive than your own unless the user said so.
+4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed), which goes into the pull request.
+5. A fix round after review goes to a fresh implementer, with the original brief and the findings. A change of a few lines you make yourself.
+
+If your tool has no subagents, write the code yourself, the way `implementer.md` says.
+
+## 5. Docs
+
+If the project keeps documentation, decide after you have read the implementer's diff whether it must change. One "yes" means it changes in this pull request:
+
+1. Is a page now false? Search the documentation for every name the diff adds, renames or removes.
+2. Can a user, an operator or a contributor observe something that no page states: a command, a setting, an error, a default, a limit, a rule about what is accepted?
+3. Did you decide something the documentation did not settle?
+
+Code that now does what a page already says needs no change, and neither does a refactoring, a test, or a fix that brings the code back to what a page says.
+
+Write the docs change yourself: it is not the implementer's. Make it its own commit before the review, so that the reviewers read it too. The pull request says which pages changed, or that none had to and why.
+
+## 6. Beyond the issue
+
+While you work you will see problems the issue does not name, and the implementer and the reviewers will report more. What happens to each is your call, never theirs: they only report. Fix them here, at any size, through a brief to an implementer, and decide what needs deciding, inside this guard:
+
+- **Boundary.** Only in the files the issue names. If it names none, only in the files the task's own commits change. A problem anywhere else is a proposed follow-up.
+- **Budget.** The extras together should add no more source lines than the task's own commits (`git diff --numstat`, test files left out). The budget decides what you start, not what you keep: before you brief an extra, estimate its size, and do not start one that would take the extras past the budget. Start with the ones that matter most. An extra that is started is finished, even if it comes out larger than you estimated: say so in your final reply. Never throw away finished, checked work to meet the budget. What you did not start is a proposed follow-up.
+- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, or in the first fix commit, so that they are reviewed. What you find after the second look is a proposed follow-up.
+- **Not a reason to add checks.** Do not guard against an input that only another layer lets through (the database, the caller) unless an acceptance criterion asks for it. Name it under "also noticed" in your final reply instead.
+- **Recorded decisions stand.** Do not reverse a decision the project already records. Say in your final reply that you think it should change, and why.
+
+Every extra is named in the pull request, and every extra and every decision you take in your final reply: what it was, why it is a problem, what you decided, the alternative, and what it costs if you are wrong.
+
+## 7. Independent review
+
+Run `../review-diff/SKILL.md`. Fix every blocker and should-fix. List what you skip, with the reason, for the pull request body.
+
+## 8. Pull request and handoff
+
+Run `../open-pr/SKILL.md`.
+
+## 9. Decisions and follow-ups
+
+- A decision is recorded where the project records decisions, next to what it decides, in the same pull request as the code.
+- Do not open follow-up issues. List each follow-up you would open in your final reply, not in the pull request description: a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues.
+- A note for a later task is a comment on that task's issue.
+
+## If you cannot finish
+
+Push the branch and comment on the issue: what is done, what is left, and what the next session must know. Do not open a pull request for work that does not pass the checks.
+
+## Do not
+
+- Do not merge, and do not turn on auto-merge. The owner merges.
+- Do not wait for CI. Report the run you saw when you pushed.
