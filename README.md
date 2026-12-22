@@ -21,7 +21,9 @@ The usual way to work:
 
 1. **Design.** Write down what you want to build, alone or with an agent.
 2. **Break it down.** Ask for the design to be broken into tickets. `create-issue` writes one ticket per outcome, each small enough for one pull request, and links each to the tickets it waits for.
-3. **Work through them.** Tell an agent to work on a ticket, review its pull request, merge it, and take the next one.
+3. **Work on a ticket.** Tell an agent to work on one. It ends with a pull request and a handoff.
+4. **Read the handoff.** It is not a summary of what was done. It starts with what needs you: what is not finished, each decision the agent took for you and how to undo it, the follow-ups it proposes, and the docs elsewhere that are now outdated. Some of that is in no other place.
+5. **Review and merge.** Review the pull request, merge it, and take the next ticket.
 
 The aim is the most autonomy for the least input. After the design, your input is a sentence per ticket and a review per pull request.
 
@@ -97,4 +99,3 @@ The other two run inside `work-on-issue`. They add nothing to a conversation unt
 - **Tickets and pull request descriptions follow the skills' own templates,** also in a project that has its own.
 - **Docs in the repository are updated in the same pull request.** Docs that live elsewhere, such as a wiki, are not touched. The handoff lists what became outdated there.
 - **GitHub is the host with commands spelled out.** On another host the agent uses whatever tool its session has.
-- **Tested in Claude Code so far.** The Codex and Cursor parts are written from their documentation and have not been run yet. If one of them does not load the plugin, install the folders as files.
