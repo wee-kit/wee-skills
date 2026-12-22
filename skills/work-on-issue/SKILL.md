@@ -32,20 +32,22 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 
 - The issue and all its comments.
 - If a comment says another session started this issue and its branch or pull request is still open, stop and say so.
-- The documents the issue names, and only those.
+- The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. If you need code from one that is still open, stop and say so.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
 
+Before you go on, tell the user in two or three lines what you understood: the goal in your own words, and the smallest change that meets it. Then proceed. Do not wait for an answer.
+
 ## 2. Branch
 
-- Update the base branch from the remote and make a branch from it, named for the work: `feat/...`, `fix/...` or `docs/...`. Never commit or push while `git branch --show-current` prints the base branch.
+- Update the base branch from the remote and make a branch from it. Name it the way the project's instructions say. Only if they say nothing, name it for the work: `feat/...`, `fix/...` or `docs/...`. Never commit or push while `git branch --show-current` prints the base branch.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
 - Comment on the issue that you started, with the branch name, so that a second session does not start the same work.
 
 ## 3. Product questions
 
-If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Flag it clearly in your final reply: the question, what you chose, the alternative, why, and what it costs if you are wrong. Record the decision where the project records decisions, in the same pull request.
+If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Say so in the chat at once, in a line or two: the question and what you chose. Do not wait for an answer; the user can stop you if they disagree. Then flag it clearly in your final reply: the question, what you chose, the alternative, why, and what it costs if you are wrong. Record the decision where the project records decisions, in the same pull request.
 
 ## 4. Implement and test
 
