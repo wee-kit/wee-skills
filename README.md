@@ -1,39 +1,46 @@
 # wee-skills
 
-Three skills that take a coding agent from an issue to a reviewed pull request. The session you talk to plans the work and answers for the result. A subagent writes the code. Three independent reviewers try to break it. The pull request tells its reviewer where to look.
+Four skills that take a coding agent from a request to an issue, and from an issue to a reviewed pull request. The session you talk to plans the work and answers for the result. A subagent writes the code. Three independent reviewers try to break it. The pull request tells its reviewer where to look.
 
 The skills work in Claude Code, Codex and Cursor. They name no language, framework or build tool: each project's own instruction file says what its rules and checks are.
 
 ## The skills
 
-| Skill | What it does |
-|---|---|
-| `work-on-issue` | Runs the whole task: read the issue, branch, brief an implementer, read its diff, update the docs if needed, get a review, open the pull request, hand off. It uses the other two. |
-| `review-diff` | Starts three reviewers that have not seen your reasoning, one angle each: break the intent, rules and names, tests and storage. Then applies what they find, in at most two fix rounds. |
-| `open-pr` | Writes the description (why, where to spend the review, how it was verified), pushes, opens the pull request, and ends with a handoff reply. |
+| Skill | What it does | Starts |
+|---|---|---|
+| `create-issue` | Writes an issue that a later session can finish from the issue alone: why, what to do, what to read first, acceptance criteria that can be checked. Looks for a duplicate first, splits work that is too large, and replies with the link and the criteria. | On its own, when you ask for an issue or a ticket |
+| `work-on-issue` | Runs the whole task: read the issue, branch, brief an implementer, read its diff, update the docs if needed, get a review, open the pull request, hand off. It uses the next two. | On its own, when you tell the agent to work on an issue |
+| `review-diff` | Starts three reviewers that have not seen your reasoning, one angle each: break the intent, rules and names, tests and storage. Then applies what they find, in at most two fix rounds. | Only when you call it |
+| `open-pr` | Writes the description (why, where to spend the review, how it was verified), pushes, opens the pull request, and ends with a handoff reply. | Only when you call it |
 
-Each can be used alone. `work-on-issue` finds the other two as `../review-diff` and `../open-pr`, so install the three folders side by side.
+Each can be used alone. `work-on-issue` finds `review-diff` and `open-pr` as folders beside its own, so keep the folders side by side.
+
+An issue that `create-issue` wrote has the parts `work-on-issue` reads: "Done when" for the acceptance criteria, "Touches" for where the work ends, "Depends on" for what must be finished first.
 
 ## What they expect from a project
 
-- Git, an issue tracker and pull requests. The GitHub commands are in `skills/open-pr/github.md`; on another host the agent uses the tool its session has.
+- Git, an issue tracker and pull requests. The GitHub commands are in a `github.md` beside the skills that need them. On another host the agent uses the tool its session has.
 - An instruction file the agent loads (`AGENTS.md`, `CLAUDE.md` or the like) that says how code and tests are written here and which commands check a change: format, lint, tests.
 - An issue that says when it is done. If it does not, the agent writes the acceptance criteria itself and states them in the pull request.
 
-A project's own rules always win over these files.
+The skills bring their own templates for an issue and for a pull request description, and use them also where the project has its own. In everything else a project's rules win over these files.
 
-## They run only when you call them
+## Which skills load on their own
 
-No skill here is picked by the model on its own, and none adds its description to every conversation. Two settings do that:
+`create-issue` and `work-on-issue` add their one-line description to every conversation, and the agent starts them when your request fits. You can also call them by name.
 
-- `disable-model-invocation: true` in each `SKILL.md`, read by Claude Code and Cursor.
-- `agents/openai.yaml` in each skill folder with `allow_implicit_invocation: false`, read by Codex.
+`review-diff` and `open-pr` add nothing to a conversation and run only when you call them, or when `work-on-issue` reads them. Two settings do that:
+
+- `disable-model-invocation: true` in their `SKILL.md`, read by Claude Code and Cursor.
+- `agents/openai.yaml` in their folder with `allow_implicit_invocation: false`, read by Codex.
+
+To call a skill by name:
 
 | Tool | Installed as a plugin | Installed as files |
 |---|---|---|
-| Claude Code | `/wee-skills:work-on-issue 42` | `/work-on-issue 42` |
-| Cursor | Type `/` and pick the skill | `/work-on-issue`, then the issue in the same message |
-| Codex | `$work-on-issue`, or pick it from `/skills` | The same |
+| Claude Code | `/wee-skills:review-diff` | `/review-diff` |
+| Cursor | Type `/` and pick the skill | `/review-diff` |
+| Codex | `$review-diff`, or pick it from `/skills` | The same |
 
 ## Which model does what
 
@@ -77,7 +84,7 @@ The plugin is tested in Claude Code. It is not tested in Codex and Cursor yet: n
 
 ## Install as files
 
-Copy the three folders under `skills/` into a skills folder your tool reads:
+Copy the folders under `skills/` into a skills folder your tool reads:
 
 | Tool | For one project | For all your projects |
 |---|---|---|

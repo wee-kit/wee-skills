@@ -1,11 +1,13 @@
 {
   "name": "wee-kit",
-  "owner": { "name": "wee-kit" },
+  "owner": {
+    "name": "wee-kit"
+  },
   "plugins": [
     {
       "name": "wee-skills",
       "source": "./",
-      "description": "Three skills that take a coding agent from an issue to a reviewed pull request: work-on-issue, review-diff and open-pr. They run only when you call them."
+      "description": "Four skills that take a coding agent from a request to an issue, and from an issue to a reviewed pull request: create-issue, work-on-issue, review-diff and open-pr."
     }
   ]
 }

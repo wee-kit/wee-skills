@@ -1,7 +1,6 @@
 ---
 name: work-on-issue
-description: Takes one issue from reading to an opened pull request and a handoff reply. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it. Invoke it by hand with the issue's number or link.
-disable-model-invocation: true
+description: Use when the user tells you to work on, implement or fix an issue or a ticket ("work on #42"). Takes one issue from reading to an opened pull request and a handoff reply. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it.
 ---
 
 # Work on an issue
