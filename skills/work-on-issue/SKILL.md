@@ -19,6 +19,16 @@ Words used here:
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
 - **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them.
 
+## Models
+
+These rules name three tiers: a mid tier (Sonnet, Terra or an equivalent model), a higher tier (Opus, Sol or an equivalent) and the frontier class above it (Fable, Astra or an equivalent).
+
+- **The implementer** runs one tier below you, and never below the mid tier. On a frontier-class model you give it the higher tier. On the higher tier you give it the mid tier. On the mid tier or below you give it the mid tier.
+- **Reviewers and every other subagent** run on your own model, and never above the higher tier. On a frontier-class model you give them the higher tier.
+- **Effort** is always your own, where the tool lets you set it.
+
+So no subagent runs on a frontier-class model, unless the user said so. If the tool does not let you choose a model, or you cannot tell which one you run on, leave the choice to the tool.
+
 ## 1. Read
 
 - The issue and all its comments.
@@ -44,7 +54,7 @@ You own the design and the result. An implementer subagent writes the code.
 
 1. Name the data shape first: types, tables and messages before functions. For each public thing you name, say where it lives, by the project's rules. Look at what the callers will hold before you choose. These are your decisions, not the implementer's. Private helpers and the files they need are the implementer's: do not plan them.
 2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them.
-3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the model one tier below your own, if your tool lets you choose a model and has one. Never start a subagent on a model stronger or more expensive than your own unless the user said so.
+3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the implementer's model and your own effort, as "Models" above says.
 4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed), which goes into the pull request.
 5. A fix round after review goes to a fresh implementer, with the original brief and the findings. A change of a few lines you make yourself.
 

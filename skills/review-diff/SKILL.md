@@ -17,7 +17,9 @@ Words used here: **the base branch** is the branch the pull request will target.
 
 ## Reviewers
 
-Start three subagents in parallel, each with one angle. A change with no code (docs, configuration) gets one reviewer with angle B. Give reviewers the strongest model you may start without asking, usually your own. If your tool can limit a subagent to read-only tools, do so.
+Start three subagents in parallel, each with one angle. A change with no code (docs, configuration) gets one reviewer with angle B. If your tool can limit a subagent to read-only tools, do so.
+
+Reviewers run on your own model and at your own effort, where the tool lets you set them. One exception: if you run on a frontier-class model (Fable, Astra or an equivalent), they run one tier lower, on a higher-tier model (Opus, Sol or an equivalent). No reviewer runs on a frontier-class model unless the user said so. If the tool does not let you choose a model, leave the choice to the tool.
 
 Each prompt has exactly these:
 

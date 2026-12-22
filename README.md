@@ -35,6 +35,18 @@ No skill here is picked by the model on its own, and none adds its description t
 | Cursor | Type `/` and pick the skill | `/work-on-issue`, then the issue in the same message |
 | Codex | `$work-on-issue`, or pick it from `/skills` | The same |
 
+## Which model does what
+
+The session you talk to plans, reads the diff and writes the pull request, on whatever model you gave it. It picks the models of its subagents by three rules, where the tool lets an agent choose:
+
+| Your session runs on | Implementer | Reviewers and other subagents |
+|---|---|---|
+| A frontier-class model (Fable, Astra or an equivalent) | Higher tier | Higher tier |
+| A higher-tier model (Opus, Sol or an equivalent) | Mid tier | The same model |
+| A mid-tier model (Sonnet, Terra or an equivalent) or below | Mid tier | The same model |
+
+Every subagent runs at the session's own effort. No subagent runs on a frontier-class model unless you say so.
+
 ## Install as a plugin
 
 A plugin is tied to your account, so it also reaches cloud sessions, which never see the files on your computer.
