@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: Writes the pull request description so a reviewer knows where to look, pushes the branch, opens the pull request and ends with a handoff reply. Invoke it by hand when the work on a branch is done and checked.
+description: Writes the pull request description so a reviewer knows where to look, pushes the branch, opens the pull request and ends with a handoff reply. Invoke it by hand to open a pull request for the current branch.
 disable-model-invocation: true
 ---
 
@@ -8,19 +8,13 @@ disable-model-invocation: true
 
 The reviewer has not followed your work, and may read every source line but not the tests. The description tells them where to look.
 
-Words used here: **the host** is where the repository and its pull requests live. **The base branch** is the branch the pull request targets. **Acceptance criteria** are the issue's lines that say when it is done. **The checks** are the project's format, lint and test commands.
+Words used here: **the host** is where the repository and its pull requests live. **The base branch** is the branch the pull request targets. **Acceptance criteria** are the issue's lines that say when it is done.
 
-## 1. Before you start
+## 1. The description
 
-- An independent review has run (`../review-diff/SKILL.md`, seen from this file's folder), or the user said to skip it.
-- `git branch --show-current` does not print the base branch. If it does, stop and move the commits to a branch.
-- The checks pass on the last commit.
+The description follows `pull-request-template.md` in this folder, with every section in its order. Use it also when the project has a template of its own. Read it now; do not write it from memory.
 
-## 2. The description
-
-Use the project's pull request template if it has one. Read it now; do not write it from memory. If the project has none, use `pull-request-template.md` in this folder.
-
-Write the body to a file outside the repository, with every section of the template, in its order. Hand it to the host's tool as a file, never as a quoted argument: backticks, `$` and line breaks break shell quoting.
+If you open the pull request with a shell command, write the body to a file and pass the file, never a quoted argument: the backticks, `$` signs and line breaks of a description break shell quoting. Keep the file outside the repository, so that it is never committed.
 
 Before you write, search for the callers of everything the diff changes. Then "Why" can name every behaviour that differs from the base branch, and "How it was verified" can say in one line what else uses the changed code.
 
@@ -29,17 +23,17 @@ Write the description for a person who has not read the code: plain words, with 
 - End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `github.md` in this folder has the recipe for GitHub.
 - Delete every placeholder comment, and every heading with nothing under it.
 - Say that the pull request closes the issue only when every acceptance criterion is met. Otherwise say it is part of the issue.
-- Under "How it was verified" give the commands with their results, the list of mutations (what you broke, which test failed), one line on what the independent review found and what you applied, and every finding you skipped, with the reason.
-- "Beyond the issue" lists each problem you fixed that the issue did not name, with its commit. Follow-ups you propose and things you only noticed do not go in the body. They go in your final reply (step 4).
-- The full account of each decision goes in your final reply (step 4).
+- Under "How it was verified" give the commands with their results, the list of mutations (what you broke, which test failed), one line on what the independent review found and what you applied, or that none was run, and every finding you skipped, with the reason.
+- "Beyond the issue" lists each problem you fixed that the issue did not name, with its commit. Follow-ups you propose and things you only noticed do not go in the body. They go in your final reply (step 3).
+- The full account of each decision goes in your final reply (step 3).
 
 The title follows the project's convention. If it has none, use `type(scope): subject`.
 
-## 3. Push and open
+## 2. Push and open
 
-Push the branch and open the pull request against the base branch, with the body file. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
+Push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
 
-## 4. The final reply
+## 3. The final reply
 
 End with a reply to whoever started the session, headed `Handoff`, with these short lists:
 
