@@ -7,6 +7,7 @@
     "name": "wee-kit"
   },
   "repository": "https://github.com/wee-kit/wee-skills",
+  "license": "MIT",
   "keywords": [
     "skills",
     "workflow",
