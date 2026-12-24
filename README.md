@@ -91,7 +91,7 @@ Create a ticket for rate limiting on the login endpoint.
 Work on #42.
 ```
 
-`create-issue` replies with the ticket's link and its acceptance criteria, or for a breakdown with the tickets in the order to work on them. `work-on-issue` tells you what it understood, does the work, and ends with a pull request and a handoff.
+`create-issue` replies with the ticket's link and its acceptance criteria, or for a breakdown with the tickets in the order to work on them. `work-on-issue` names the session after the issue, such as `[#42] Rate limit the login endpoint`, where your tool lets a session rename itself. It tells you what it understood, does the work, and ends with a pull request and a handoff.
 
 The other two run inside `work-on-issue`. They add nothing to a conversation until they are called, and you can call them alone: `review-diff` to get a branch reviewed, `open-pr` to open a pull request for it.
 

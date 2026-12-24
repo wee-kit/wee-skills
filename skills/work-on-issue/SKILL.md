@@ -31,6 +31,7 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 ## 1. Read
 
 - The issue and all its comments.
+- Name the session `[<the issue's number or key>] <the issue's title>`, such as `[#42] Rate limit the login endpoint` or `[APP-15] Add refresh token rotation`, if your tool lets a session rename itself. Write the number as the tracker shows it. If the name must be shorter, cut the end of the title, never the number. If your tool has no way to do it, go on, and do not ask the user to rename it.
 - If a comment says another session started this issue and its branch or pull request is still open, stop and say so.
 - The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. If you need code from one that is still open, stop and say so.
