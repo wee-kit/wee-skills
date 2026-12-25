@@ -83,7 +83,7 @@ gh api -X DELETE repos/{owner}/{repo}/issues/N/labels/OLD_LABEL
 
 In the last command, write a space in the label's name as `%20`.
 
-A project's "Status" field can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then say in your final reply that you could not move the issue.
+A project's "Status" field can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then leave the issue as it is.
 
 ```
 gh project list --owner OWNER --format json --jq '.projects[] | "\(.number) \(.id) \(.title)"'

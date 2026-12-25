@@ -46,7 +46,7 @@ Before you go on, tell the user in two or three lines what you understood: the g
 
 Your work then needs code that the default branch does not have. Find that issue's branch: the open pull request that names the issue, or the comment on it in which a session says that it started.
 
-- **It has a branch.** Build on it. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it is a comment on its issue.
+- **It has a branch.** Build on it. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it goes in your final reply.
 - **It has no branch.** You cannot start. Ask the user whether you should wait and start by yourself as soon as that branch exists. If they say yes, watch for it the way your tool can: a subscription to the repository's new pull requests, or a check on a schedule. If your tool can do neither, say so. When the branch exists, read the issue again and go on from here. If they say no, stop. Until you start, do not move the issue and do not comment that you started.
 - **Several are not merged.** If their branches are stacked on each other, build on the top one. If they are not, ask the user which one to build on: a branch has one base.
 
@@ -57,8 +57,8 @@ If the branch you built on gets new commits while you work, take them into yours
 - Update the base branch from the remote and make a branch from it. Name it the way the project's instructions say. Only if they say nothing, name it for the work: `feat/...`, `fix/...` or `docs/...`. Never commit or push while `git branch --show-current` prints the base branch.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
-- Comment on the issue that you started, with the branch name, so that a second session does not start the same work. If you build on another issue's branch, name that branch and its issue too.
-- Move the issue to the state that means work has started, such as "In progress". Use the states this tracker already has, and do not make a new label or column. If the tracker has no such state, the comment is enough. If you cannot change the state, go on, and say so in your final reply.
+- Comment on the issue that you started, with the branch name, so that a second session does not start the same work.
+- Move the issue to the state that means work has started, such as "In progress". Use the states this tracker already has, and do not make a new label or column. If the tracker has no such state, the comment is enough. If you cannot change the state, go on.
 
 ## 3. Product questions
 
