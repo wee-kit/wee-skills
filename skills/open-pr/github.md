@@ -34,6 +34,8 @@ gh api -X PATCH repos/{owner}/{repo}/pulls/PR_NUMBER -F body=@BODY_FILE --jq .ht
 
 `Closes #N` in the body closes the issue when the pull request merges. Use `Part of #N` when an acceptance criterion is not met.
 
+GitHub closes the issue only on a merge into the default branch. A stacked pull request still closes it if it targets the default branch by then: GitHub retargets it when the pull request below is merged and its branch deleted.
+
 ## Milestone
 
 If the issue has a milestone, set it on the pull request:
@@ -49,4 +51,43 @@ gh api -X PATCH repos/{owner}/{repo}/issues/PR_NUMBER -F milestone=NUMBER
 gh api repos/{owner}/{repo}/issues/N
 gh api repos/{owner}/{repo}/issues/N/comments
 gh api -X POST repos/{owner}/{repo}/issues/N/comments -f body='TEXT'
+```
+
+## The branch of another issue
+
+The open pull requests that name issue N, each with its branch and the branch it targets:
+
+```
+gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' --jq '.[] | select(.body // "" | test("#N\\b")) | "\(.number) \(.head.ref) \(.base.ref)"'
+```
+
+If there is none, read the issue's comments for a session that named its branch, and check that the branch exists:
+
+```
+gh api repos/{owner}/{repo}/branches/BRANCH --jq .name
+```
+
+A stacked pull request is opened like any other, with the other issue's branch as `base`.
+
+## Issue state
+
+A GitHub issue is only open or closed. A repository shows more with labels or with the "Status" field of a project. Look at which one its recent issues use.
+
+Labels:
+
+```
+gh api repos/{owner}/{repo}/labels --jq '.[].name'
+gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=NEW_LABEL'
+gh api -X DELETE repos/{owner}/{repo}/issues/N/labels/OLD_LABEL
+```
+
+In the last command, write a space in the label's name as `%20`.
+
+A project's "Status" field can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then say in your final reply that you could not move the issue.
+
+```
+gh project list --owner OWNER --format json --jq '.projects[] | "\(.number) \(.id) \(.title)"'
+gh project field-list PROJECT_NUMBER --owner OWNER --format json --jq '.fields[] | select(.name == "Status") | .id, (.options[] | "\(.id) \(.name)")'
+gh project item-list PROJECT_NUMBER --owner OWNER --limit 500 --format json --jq '.items[] | select(.content.number == N) | .id'
+gh project item-edit --project-id PROJECT_ID --id ITEM_ID --field-id FIELD_ID --single-select-option-id OPTION_ID
 ```

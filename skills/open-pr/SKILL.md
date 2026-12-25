@@ -23,6 +23,7 @@ Write the description for a person who has not read the code: plain words, with 
 - End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `github.md` in this folder has the recipe for GitHub.
 - Delete every placeholder comment, and every heading with nothing under it.
 - Say that the pull request closes the issue only when every acceptance criterion is met. Otherwise say it is part of the issue.
+- If the base branch is not the repository's default branch, the pull request is stacked. "Why" then starts with one line: which pull request or branch this one is built on, and that it is to be merged after that one.
 - Under "How it was verified" give the commands with their results, the list of mutations (what you broke, which test failed), one line on what the independent review found and what you applied, or that none was run, and every finding you skipped, with the reason.
 - "Beyond the issue" lists each problem you fixed that the issue did not name, with its commit. Follow-ups you propose and things you only noticed do not go in the body. They go in your final reply (step 3).
 - The full account of each decision goes in your final reply (step 3).
@@ -33,15 +34,17 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 Push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
 
+If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. If it has no such state, leave the issue as it is. Never close the issue or move it to a state that means done: the merge does that, or the owner.
+
 ## 3. The final reply
 
 End with a reply to whoever started the session, headed `Handoff`. A person reads it from the top and may stop early. So what needs their attention comes first, and what they expect comes last.
 
-Start with one line: the pull request's address, and whether it closes the issue or is only part of it.
+Start with one line: the pull request's address, and whether it closes the issue or is only part of it. If it is stacked, add which pull request must be merged first.
 
 Then these lists, in this order. Leave out a list that has nothing in it. Inside a list, the line that matters most comes first.
 
-1. **Not done.** Each acceptance criterion that is not met, each check that fails, and each review finding you skipped, with the reason.
+1. **Not done.** Each acceptance criterion that is not met, each check that fails, and each review finding you skipped, with the reason. Also the issue's state, if you could not move it.
 2. **Decided.** Each decision you took, product questions first: the question, what you chose, the alternative, and what it costs if you are wrong. Then explain it, in two to four full sentences: what in the work raised the question, and why you chose this over the alternative. The reader has not followed your work and does not know the code, so a title with a few labelled fragments is not enough. They should be able to agree or disagree without asking you anything. Say where each is recorded and which commit to revert to undo it. A recorded decision you think should change goes here too: you did not change it.
 3. **Proposed follow-ups.** Each follow-up you would open, not opened, and that no open issue already covers (search the tracker first; one that an issue covers goes under "Also noticed", with a link to the issue): a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues. Also each note you left on another issue.
 4. **Beyond the issue.** Each problem you fixed that the issue did not name: what it was, why it is a problem, and its commit.
