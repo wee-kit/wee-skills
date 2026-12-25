@@ -104,6 +104,8 @@ The other two run inside `work-on-issue`. They add nothing to a conversation unt
 ## Good to know
 
 - **Your project's instruction file does half the work.** The skills name no language and no tool. They read how code and tests are written, and which commands check a change, from the file your agent loads (`AGENTS.md`, `CLAUDE.md` or the like). The better that file, the better the result. A project also needs git, an issue tracker and pull requests.
+- **Tickets move by themselves.** `work-on-issue` moves a ticket to "In progress" when it starts and to "In review" when the pull request is open, in whatever way your tracker shows state: a status field, a board column or a label. It uses the states the tracker already has. It never closes a ticket.
+- **A ticket need not wait for the one before it.** If a ticket depends on one that is not merged yet, the agent builds on that ticket's branch and opens a stacked pull request, which you merge after the first. If that ticket has no branch yet, the agent asks whether it should wait and start by itself once the branch exists.
 - **Agents never merge.** You do. They also open no issues you did not ask for: follow-ups are proposed in the handoff, and you decide which become tickets.
 - **A ticket takes several agents.** One implementer and three reviewers run beside the session you talk to. The implementer runs one tier below your session's model, and never below a mid-tier model such as Sonnet or Terra. Reviewers run on your session's model, and never on a frontier-class model such as Fable or Astra unless you say so. All run at your session's effort.
 - **Tickets and pull request descriptions follow the skills' own templates,** also in a project that has its own.

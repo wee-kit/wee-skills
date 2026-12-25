@@ -33,6 +33,8 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 Push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
 
+If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. If it has no such state, leave the issue as it is. Never close the issue or move it to a state that means done: the merge does that, or the owner.
+
 ## 3. The final reply
 
 End with a reply to whoever started the session, headed `Handoff`. A person reads it from the top and may stop early. So what needs their attention comes first, and what they expect comes last.
