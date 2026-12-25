@@ -43,7 +43,7 @@ Then these lists, in this order. Leave out a list that has nothing in it. Inside
 
 1. **Not done.** Each acceptance criterion that is not met, each check that fails, and each review finding you skipped, with the reason.
 2. **Decided.** Each decision you took, product questions first: the question, what you chose, the alternative, why, and what it costs if you are wrong. Say where each is recorded and which commit to revert to undo it. A recorded decision you think should change goes here too: you did not change it.
-3. **Proposed follow-ups.** Each follow-up you would open, not opened: a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues. Also each note you left on another issue.
+3. **Proposed follow-ups.** Each follow-up you would open, not opened, and that no open issue already covers (search the tracker first; one that an issue covers goes under "Also noticed", with a link to the issue): a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues. Also each note you left on another issue.
 4. **Beyond the issue.** Each problem you fixed that the issue did not name: what it was, why it is a problem, and its commit.
 5. **Outdated docs elsewhere.** Each documentation page outside the repository that the change made outdated: where it is, what on it is no longer true, and what it should say. You did not change them.
 6. **Also noticed.** What you saw and neither fixed nor propose, one line each.

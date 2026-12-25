@@ -102,6 +102,7 @@ Run `../open-pr/SKILL.md`.
 ## 9. Decisions and follow-ups
 
 - A decision is recorded where the project records decisions, next to what it decides, in the same pull request as the code.
+- Before you list a follow-up, search the tracker's open issues for it. If one already covers it, it is not a follow-up: name and link that issue in your final reply under "also noticed", with what you saw.
 - Do not open follow-up issues. List each follow-up you would open in your final reply, not in the pull request description: a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues.
 - A note for a later task is a comment on that task's issue.
 
