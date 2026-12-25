@@ -69,6 +69,42 @@ gh api repos/{owner}/{repo}/branches/BRANCH --jq .name
 
 A stacked pull request is opened like any other, with the other issue's branch as `base`.
 
+## After the pull request is open
+
+For a session that watches the pull request. GitHub does not send its events to a session by itself: the session's tool has to deliver them.
+
+The checks of the last commit, each with its result and the address of its output:
+
+```
+gh api repos/{owner}/{repo}/commits/SHA/check-runs --jq '.check_runs[] | "\(.name) \(.conclusion) \(.details_url)"'
+```
+
+The output of a failed job of GitHub Actions. `JOB_ID` is the number at the end of its address:
+
+```
+gh api repos/{owner}/{repo}/actions/jobs/JOB_ID/logs
+```
+
+The reviews, the comments on lines of the diff, and the comments on the pull request as a whole:
+
+```
+gh api 'repos/{owner}/{repo}/pulls/PR_NUMBER/reviews?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.state) \(.body)"'
+gh api 'repos/{owner}/{repo}/pulls/PR_NUMBER/comments?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.path):\(.line) \(.body)"'
+gh api 'repos/{owner}/{repo}/issues/PR_NUMBER/comments?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.body)"'
+```
+
+An answer to a comment on a line of the diff:
+
+```
+gh api -X POST repos/{owner}/{repo}/pulls/PR_NUMBER/comments/COMMENT_ID/replies -f body='TEXT'
+```
+
+Whether the pull request is merged or closed, and whether it still merges into its base branch (`dirty` means it does not):
+
+```
+gh api repos/{owner}/{repo}/pulls/PR_NUMBER --jq '.state, .merged, .mergeable_state'
+```
+
 ## Issue state
 
 A GitHub issue is only open or closed. A repository shows more with labels or with the "Status" field of a project. Look at which one its recent issues use.
