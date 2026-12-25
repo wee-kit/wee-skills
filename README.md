@@ -15,7 +15,7 @@ You call two skills. The other two run inside `work-on-issue`.
 | You say | What starts | What the agents do |
 |---|---|---|
 | "Break this design into tickets", or "Create a ticket for …" | `create-issue` | Write tickets that a session can work from alone, in the order to work on them. |
-| "Work on #42" | `work-on-issue` | Plan, implement, test and update the docs. Then it runs `review-diff`, where three reviewers check the change and what they find is fixed, and `open-pr`, which opens the pull request and hands off to you. |
+| "Work on #42" | `work-on-issue` | Plan, implement, test and update the docs. Then it runs `review-diff`, where three reviewers check the change and what they find is fixed, and `open-pr`, which opens the pull request and hands off to you. After that it watches the pull request and fixes failed checks and review comments. |
 
 The usual way to work:
 
@@ -23,7 +23,7 @@ The usual way to work:
 2. **Break it down.** Ask for the design to be broken into tickets. `create-issue` writes one ticket per outcome, each small enough for one pull request, and links each to the tickets it waits for.
 3. **Work on a ticket.** Tell an agent to work on one. It ends with a pull request and a handoff.
 4. **Read the handoff.** It is not a summary of what was done. It starts with what needs you: what is not finished, each decision the agent took for you and how to undo it, the follow-ups it proposes, and the docs elsewhere that are now outdated. Some of that is in no other place.
-5. **Review and merge.** Review the pull request, merge it, and take the next ticket.
+5. **Review and merge.** Review the pull request. What you ask for in a review, and a check that fails, the agent fixes by itself where its tool delivers the pull request's events. Merge it, and take the next ticket.
 
 The aim is the most autonomy for the least input. After the design, your input is a sentence per ticket and a review per pull request.
 
@@ -91,7 +91,7 @@ Create a ticket for rate limiting on the login endpoint.
 Work on #42.
 ```
 
-`create-issue` replies with the ticket's link and its acceptance criteria, or for a breakdown with the tickets in the order to work on them. `work-on-issue` names the session after the issue, such as `[#42] Rate limit the login endpoint`, where your tool lets a session rename itself. It tells you what it understood, does the work, and ends with a pull request and a handoff.
+`create-issue` replies with the ticket's link and its acceptance criteria, or for a breakdown with the tickets in the order to work on them. `work-on-issue` names the session after the issue, such as `[#42] Rate limit the login endpoint`, where your tool lets a session rename itself. It tells you what it understood, does the work, and ends with a pull request and a handoff. The handoff's second line says whether the session goes on watching the pull request.
 
 The other two run inside `work-on-issue`. They add nothing to a conversation until they are called, and you can call them alone: `review-diff` to get a branch reviewed, `open-pr` to open a pull request for it.
 
@@ -106,6 +106,7 @@ The other two run inside `work-on-issue`. They add nothing to a conversation unt
 - **Your project's instruction file does half the work.** The skills name no language and no tool. They read how code and tests are written, and which commands check a change, from the file your agent loads (`AGENTS.md`, `CLAUDE.md` or the like). The better that file, the better the result. A project also needs git, an issue tracker and pull requests.
 - **Tickets move by themselves.** `work-on-issue` moves a ticket to "In progress" when it starts and to "In review" when the pull request is open, in whatever way your tracker shows state: a status field, a board column or a label. It uses the states the tracker already has. It never closes a ticket.
 - **A ticket need not wait for the one before it.** If a ticket depends on one that is not merged yet, the agent builds on that ticket's branch and opens a stacked pull request, which you merge after the first. If that ticket has no branch yet, the agent asks whether it should wait and start by itself once the branch exists.
+- **The pull request is watched after the handoff.** The session subscribes to the pull request's events as soon as it is open. A failed check, a review or a comment wakes it, and it fixes what its branch caused, pushes, and tells you. It asks you first when a review would make the pull request larger than the ticket. It does this only where the tool delivers the events by itself, as Claude Code's cloud sessions do. It never checks on a timer: where a timer is the only way, the pull request is not watched, and the handoff says so.
 - **Agents never merge.** You do. They also open no issues you did not ask for: follow-ups are proposed in the handoff, and you decide which become tickets.
 - **A ticket takes several agents.** One implementer and three reviewers run beside the session you talk to. The implementer runs one tier below your session's model, and never below a mid-tier model such as Sonnet or Terra. Reviewers run on your session's model, and never on a frontier-class model such as Fable or Astra unless you say so. All run at your session's effort.
 - **Tickets and pull request descriptions follow the skills' own templates,** also in a project that has its own.
