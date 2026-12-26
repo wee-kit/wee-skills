@@ -107,19 +107,39 @@ gh api repos/{owner}/{repo}/pulls/PR_NUMBER --jq '.state, .merged, .mergeable_st
 
 ## Issue state
 
-A GitHub issue is only open or closed. A repository shows more with labels or with the "Status" field of a project. Look at which one its recent issues use.
+A GitHub issue is only open or closed. A repository shows more with the "Status" field of a project, or with labels. Use the project's field if the issue is in a project and the commands for it work. In every other case use labels: the issue must not stay unmarked.
 
-Labels:
+### Labels
+
+Look first for a label that already means the state under another spelling, such as `in-progress`, `status: in progress` or `wip`, and use that one:
 
 ```
-gh api repos/{owner}/{repo}/labels --jq '.[].name'
-gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=NEW_LABEL'
-gh api -X DELETE repos/{owner}/{repo}/issues/N/labels/OLD_LABEL
+gh api 'repos/{owner}/{repo}/labels?per_page=100' --jq '.[].name'
 ```
 
-In the last command, write a space in the label's name as `%20`.
+If there is none, make it. A `422` answer means that it exists already:
 
-A project's "Status" field can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then leave the issue as it is.
+```
+gh api -X POST repos/{owner}/{repo}/labels -f name='in progress' -f color=FBCA04 -f description='Someone is working on this'
+gh api -X POST repos/{owner}/{repo}/labels -f name='in review' -f color=0E8A16 -f description='A pull request for this waits for review'
+```
+
+Put the label on the issue. When the issue moves on, take the old label off: write a space in its name as `%20`.
+
+```
+gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=in progress'
+gh api -X DELETE 'repos/{owner}/{repo}/issues/N/labels/in%20progress'
+```
+
+Check what the issue shows now:
+
+```
+gh api repos/{owner}/{repo}/issues/N --jq '[.labels[].name] | join(", ")'
+```
+
+### The "Status" field of a project
+
+It can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these, and so does a token without that scope: then use labels.
 
 ```
 gh project list --owner OWNER --format json --jq '.projects[] | "\(.number) \(.id) \(.title)"'
@@ -127,3 +147,5 @@ gh project field-list PROJECT_NUMBER --owner OWNER --format json --jq '.fields[]
 gh project item-list PROJECT_NUMBER --owner OWNER --limit 500 --format json --jq '.items[] | select(.content.number == N) | .id'
 gh project item-edit --project-id PROJECT_ID --id ITEM_ID --field-id FIELD_ID --single-select-option-id OPTION_ID
 ```
+
+If the list of projects is empty, or no project holds the issue, use labels.
