@@ -107,39 +107,44 @@ gh api repos/{owner}/{repo}/pulls/PR_NUMBER --jq '.state, .merged, .mergeable_st
 
 ## Issue state
 
-A GitHub issue is only open or closed. A repository shows more with the "Status" field of a project, or with labels. Use the project's field if the issue is in a project and the commands for it work. In every other case use labels: the issue must not stay unmarked.
+GitHub can hold an issue's state in three places: the issue's own status, a label, or the "Status" field of a project. Look in this order and use the first one the repository has. Never make a new label or a new status.
+
+### The issue's own status
+
+A repository with issue statuses shows one on each issue, such as `Backlog`. Read it:
+
+```
+gh api repos/{owner}/{repo}/issues/N --jq '.status.name // "none"'
+```
+
+If this prints a name, such as `Backlog`, the repository has statuses, and this is where the state lives. If it prints `none`, go on to the labels.
+
+Set it. GitHub accepts `Draft`, `Backlog`, `Todo`, `In progress` and `In review` for an open issue:
+
+```
+gh api -X PATCH repos/{owner}/{repo}/issues/N -f status='In progress' --jq '.status.name // "none"'
+```
+
+The command prints the status the issue has now. If that is not the one you set, the change was not saved.
+
+Never set `Done`, `Not planned` or `Duplicate`: they close the issue. An issue that a merge closes shows `Done` by itself.
 
 ### Labels
 
-Look first for a label that already means the state under another spelling, such as `in-progress`, `status: in progress` or `wip`, and use that one:
+Only labels the repository already has:
 
 ```
 gh api 'repos/{owner}/{repo}/labels?per_page=100' --jq '.[].name'
-```
-
-If there is none, make it. A `422` answer means that it exists already:
-
-```
-gh api -X POST repos/{owner}/{repo}/labels -f name='in progress' -f color=FBCA04 -f description='Someone is working on this'
-gh api -X POST repos/{owner}/{repo}/labels -f name='in review' -f color=0E8A16 -f description='A pull request for this waits for review'
-```
-
-Put the label on the issue. When the issue moves on, take the old label off: write a space in its name as `%20`.
-
-```
-gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=in progress'
-gh api -X DELETE 'repos/{owner}/{repo}/issues/N/labels/in%20progress'
-```
-
-Check what the issue shows now:
-
-```
+gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=NEW_LABEL'
+gh api -X DELETE repos/{owner}/{repo}/issues/N/labels/OLD_LABEL
 gh api repos/{owner}/{repo}/issues/N --jq '[.labels[].name] | join(", ")'
 ```
 
+In the `DELETE` command, write a space in the label's name as `%20`. The last command shows the labels the issue has now.
+
 ### The "Status" field of a project
 
-It can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these, and so does a token without that scope: then use labels.
+It can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then you could not move the issue, and you say so.
 
 ```
 gh project list --owner OWNER --format json --jq '.projects[] | "\(.number) \(.id) \(.title)"'
@@ -147,5 +152,3 @@ gh project field-list PROJECT_NUMBER --owner OWNER --format json --jq '.fields[]
 gh project item-list PROJECT_NUMBER --owner OWNER --limit 500 --format json --jq '.items[] | select(.content.number == N) | .id'
 gh project item-edit --project-id PROJECT_ID --id ITEM_ID --field-id FIELD_ID --single-select-option-id OPTION_ID
 ```
-
-If the list of projects is empty, or no project holds the issue, use labels.
