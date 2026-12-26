@@ -69,6 +69,16 @@ gh api repos/{owner}/{repo}/branches/BRANCH --jq .name
 
 A stacked pull request is opened like any other, with the other issue's branch as `base`.
 
+## Waiting for the branch of another issue
+
+A script for the background. It checks every 5 minutes and ends when issue N is closed or an open pull request names it:
+
+```
+until [ "$(gh api repos/{owner}/{repo}/issues/N --jq .state)" = closed ] || gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' --jq '.[] | select(.body // "" | test("#N\\b")) | .head.ref' | grep -q .; do sleep 300; done
+```
+
+Run it from the repository's folder, so that `gh api` can fill in `{owner}/{repo}`. When it ends, read the issue and its pull request again: the commands above give the branch.
+
 ## After the pull request is open
 
 For a session that watches the pull request. GitHub does not send its events to a session by itself: the session's tool has to deliver them.

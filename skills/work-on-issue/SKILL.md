@@ -48,10 +48,13 @@ Your work then needs code that the default branch does not have. Find that issue
 
 - **It has a branch.** Build on it. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it goes in your final reply.
 - **It has no branch.** You cannot start yet. Do not ask: wait for the branch, and start by yourself as soon as it exists.
-  - Watch for it the way your tool can. Events that the tool delivers to this session come first, such as a subscription to the repository's new pull requests.
-  - If your tool has none, check on a timer, every 30 minutes: a schedule, or a one-time check that sets the next one where the tool allows no schedule that short. The rule against timers in step 9 is about a pull request, not about this wait.
+  - Watch for it in the first of these ways that your tool has:
+    1. Events that the tool delivers to this session, such as a subscription to the repository's new pull requests.
+    2. A script that runs in the background, checks every 5 minutes and ends when the branch exists, so that its end wakes this session. It must keep running after the turn ends. If the tool stops it before the branch exists, start it again. For GitHub, "Waiting for the branch of another issue" in `../open-pr/github.md` has the script.
+    3. A check that you make yourself, every 30 minutes: a schedule, or a one-time check that sets the next one where the tool allows no schedule that short.
+  - The rule against timers in step 9 is about a pull request, not about this wait.
   - Tell the user in a line or two which issue you wait for and how you watch. Then end the turn. If your tool can do neither, say so and stop.
-  - When the branch exists, or the issue was merged in the meantime, end the timer, read the issue again and go on from here.
+  - When the branch exists, or the issue was merged in the meantime, end the script or the timer, read the issue again and go on from here.
   - Until you start, do not move the issue and do not comment that you started.
 - **Several are not merged.** If their branches are stacked on each other, build on the top one. If they are not, ask the user which one to build on: a branch has one base.
 
