@@ -33,7 +33,7 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 
 - The issue and all its comments.
 - Name the session `[<the issue's number or key>] <the issue's title>`, such as `[#42] Rate limit the login endpoint` or `[APP-15] Add refresh token rotation`, if your tool lets a session rename itself. Write the number as the tracker shows it. If the name must be shorter, cut the end of the title, never the number. If your tool has no way to do it, go on, and do not ask the user to rename it.
-- If the issue's state or a comment says that another session started this issue, and its branch or pull request is still open, stop and say so. Its branch is the one whose name starts with the issue's number, or the one a comment names.
+- If the issue is already in the state that means work has started, or in a later one such as "In review", or a comment from an agent says that it started the issue, treat the work as in progress somewhere else. Tell the user what you found: the state, the comment, and the branch or the pull request if there is one. Then wait for their instruction, and do not go on before you have it.
 - The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. Note each one that is not merged yet: step 2 says what to do about it.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
@@ -63,8 +63,8 @@ If the branch you built on gets new commits while you work, take them into yours
 ### Make the branch
 
 - Update the base branch from the remote and make a branch from it. Never commit or push while `git branch --show-current` prints the base branch.
-- Name the branch with the issue's number or key, then two or three words that say what the work is, all in lower case and joined with `-`: `42-rate-limit-login`, or `app-15-refresh-token-rotation` for the key `APP-15`. Never put a `/` in a branch name, so no `feat/...` and no `fix/...`.
-- Use this name also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
+- Name the branch the way the project's instructions say. Only if they say nothing, name it with the issue's number or key, then two or three words that say what the work is, all in lower case and joined with `-`: `42-rate-limit-login`, or `app-15-refresh-token-rotation` for the key `APP-15`.
+- Use the name these rules give also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
 - Move the issue to the state that means work has started, such as "In progress". Use the states this tracker already has, and do not make a new label or column. A tracker can hold a state in more than one place, so look in each before you decide that it has none: for GitHub, "Issue state" in `../open-pr/github.md` lists them. Then read the issue again and check that it shows the new state. The state tells a second session not to start the same work, so do not comment that you started.
