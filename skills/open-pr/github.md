@@ -61,13 +61,29 @@ The open pull requests that name issue N, each with its branch and the branch it
 gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' --jq '.[] | select(.body // "" | test("#N\\b")) | "\(.number) \(.head.ref) \(.base.ref)"'
 ```
 
-If there is none, read the issue's comments for a session that named its branch, and check that the branch exists:
+If there is none, look for a branch whose name starts with the issue's number:
+
+```
+gh api 'repos/{owner}/{repo}/git/matching-refs/heads/N-' --jq '.[].ref | sub("^refs/heads/"; "")'
+```
+
+If there is none either, read the issue's comments for one that names a branch, and check that the branch exists:
 
 ```
 gh api repos/{owner}/{repo}/branches/BRANCH --jq .name
 ```
 
 A stacked pull request is opened like any other, with the other issue's branch as `base`.
+
+## Waiting for the branch of another issue
+
+A script for the background. It checks every 5 minutes and ends when issue N is closed or an open pull request names it:
+
+```
+until [ "$(gh api repos/{owner}/{repo}/issues/N --jq .state)" = closed ] || gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' --jq '.[] | select(.body // "" | test("#N\\b")) | .head.ref' | grep -q .; do sleep 300; done
+```
+
+Run it from the repository's folder, so that `gh api` can fill in `{owner}/{repo}`. When it ends, read the issue and its pull request again: the commands above give the branch.
 
 ## After the pull request is open
 
@@ -107,19 +123,44 @@ gh api repos/{owner}/{repo}/pulls/PR_NUMBER --jq '.state, .merged, .mergeable_st
 
 ## Issue state
 
-A GitHub issue is only open or closed. A repository shows more with labels or with the "Status" field of a project. Look at which one its recent issues use.
+GitHub can hold an issue's state in three places: the issue's own status, a label, or the "Status" field of a project. Look in this order and use the first one the repository has. Never make a new label or a new status.
 
-Labels:
+### The issue's own status
+
+A repository with issue statuses shows one on each issue, such as `Backlog`. Read it:
 
 ```
-gh api repos/{owner}/{repo}/labels --jq '.[].name'
+gh api repos/{owner}/{repo}/issues/N --jq '.status.name // "none"'
+```
+
+If this prints a name, such as `Backlog`, the repository has statuses, and this is where the state lives. If it prints `none`, go on to the labels.
+
+Set it. GitHub accepts `Draft`, `Backlog`, `Todo`, `In progress` and `In review` for an open issue:
+
+```
+gh api -X PATCH repos/{owner}/{repo}/issues/N -f status='In progress' --jq '.status.name // "none"'
+```
+
+The command prints the status the issue has now. If that is not the one you set, the change was not saved.
+
+Never set `Done`, `Not planned` or `Duplicate`: they close the issue. An issue that a merge closes shows `Done` by itself.
+
+### Labels
+
+Only labels the repository already has:
+
+```
+gh api 'repos/{owner}/{repo}/labels?per_page=100' --jq '.[].name'
 gh api -X POST repos/{owner}/{repo}/issues/N/labels -f 'labels[]=NEW_LABEL'
 gh api -X DELETE repos/{owner}/{repo}/issues/N/labels/OLD_LABEL
+gh api repos/{owner}/{repo}/issues/N --jq '[.labels[].name] | join(", ")'
 ```
 
-In the last command, write a space in the label's name as `%20`.
+In the `DELETE` command, write a space in the label's name as `%20`. The last command shows the labels the issue has now.
 
-A project's "Status" field can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then leave the issue as it is.
+### The "Status" field of a project
+
+It can only be changed through GraphQL, with the `gh project` commands and a token that has the `project` scope. A sandbox that refuses GraphQL refuses these: then you could not move the issue, and you say so.
 
 ```
 gh project list --owner OWNER --format json --jq '.projects[] | "\(.number) \(.id) \(.title)"'

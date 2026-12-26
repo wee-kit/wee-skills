@@ -33,7 +33,7 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 
 - The issue and all its comments.
 - Name the session `[<the issue's number or key>] <the issue's title>`, such as `[#42] Rate limit the login endpoint` or `[APP-15] Add refresh token rotation`, if your tool lets a session rename itself. Write the number as the tracker shows it. If the name must be shorter, cut the end of the title, never the number. If your tool has no way to do it, go on, and do not ask the user to rename it.
-- If a comment says another session started this issue and its branch or pull request is still open, stop and say so.
+- If the issue is already in the state that means work has started, or in a later one such as "In review", or a comment from an agent says that it started the issue, treat the work as in progress somewhere else. Tell the user what you found: the state, the comment, and the branch or the pull request if there is one. Then wait for their instruction, and do not go on before you have it.
 - The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. Note each one that is not merged yet: step 2 says what to do about it.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
@@ -44,21 +44,31 @@ Before you go on, tell the user in two or three lines what you understood: the g
 
 ### When an issue it depends on is not merged yet
 
-Your work then needs code that the default branch does not have. Find that issue's branch: the open pull request that names the issue, or the comment on it in which a session says that it started.
+Your work then needs code that the default branch does not have. Find that issue's branch: the open pull request that names the issue, a branch whose name starts with the issue's number, or a comment on the issue that names a branch.
 
 - **It has a branch.** Build on it. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it goes in your final reply.
-- **It has no branch.** You cannot start. Ask the user whether you should wait and start by yourself as soon as that branch exists. If they say yes, watch for it the way your tool can: a subscription to the repository's new pull requests, or a check on a schedule. If your tool can do neither, say so. When the branch exists, read the issue again and go on from here. If they say no, stop. Until you start, do not move the issue and do not comment that you started.
+- **It has no branch.** You cannot start yet. Do not ask: wait for the branch, and start by yourself as soon as it exists.
+  - Watch for it in the first of these ways that your tool has:
+    1. Events that the tool delivers to this session, such as a subscription to the repository's new pull requests.
+    2. A script that runs in the background, checks every 5 minutes and ends when the branch exists, so that its end wakes this session. It must keep running after the turn ends. If the tool stops it before the branch exists, start it again. For GitHub, "Waiting for the branch of another issue" in `../open-pr/github.md` has the script.
+    3. A check that you make yourself, every 30 minutes: a schedule, or a one-time check that sets the next one where the tool allows no schedule that short.
+  - The rule against timers in step 9 is about a pull request, not about this wait.
+  - Tell the user in a line or two which issue you wait for and how you watch. Then end the turn. If your tool can do neither, say so and stop.
+  - When the branch exists, or the issue was merged in the meantime, end the script or the timer, read the issue again and go on from here.
+  - Until you start, do not move the issue and do not comment that you started.
 - **Several are not merged.** If their branches are stacked on each other, build on the top one. If they are not, ask the user which one to build on: a branch has one base.
 
 If the branch you built on gets new commits while you work, take them into yours before the review, the way the project updates a branch. If it was merged in the meantime, your base branch is the default branch.
 
 ### Make the branch
 
-- Update the base branch from the remote and make a branch from it. Name it the way the project's instructions say. Only if they say nothing, name it for the work: `feat/...`, `fix/...` or `docs/...`. Never commit or push while `git branch --show-current` prints the base branch.
+- Update the base branch from the remote and make a branch from it. Never commit or push while `git branch --show-current` prints the base branch.
+- Name the branch the way the project's instructions say. Only if they say nothing, name it with the issue's number or key, then two or three words that say what the work is, all in lower case and joined with `-`: `42-rate-limit-login`, or `app-15-refresh-token-rotation` for the key `APP-15`.
+- Use the name these rules give also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
-- Comment on the issue that you started, with the branch name, so that a second session does not start the same work.
-- Move the issue to the state that means work has started, such as "In progress". Use the states this tracker already has, and do not make a new label or column. If the tracker has no such state, the comment is enough. If you cannot change the state, go on.
+- Move the issue to the state that means work has started, such as "In progress". Use the states this tracker already has, and do not make a new label or column. A tracker can hold a state in more than one place, so look in each before you decide that it has none: for GitHub, "Issue state" in `../open-pr/github.md` lists them. Then read the issue again and check that it shows the new state. The state tells a second session not to start the same work, so do not comment that you started.
+- Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, also say so in the chat at once, in a line, with the command that was refused. Then go on.
 
 ## 3. Product questions
 

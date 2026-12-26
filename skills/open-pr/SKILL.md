@@ -33,7 +33,7 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 Push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
 
-If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. If it has no such state, leave the issue as it is. Never close the issue or move it to a state that means done: the merge does that, or the owner.
+If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` lists them for GitHub. Then read the issue again and check that it shows the new state. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused. Never close the issue or move it to a state that means done: the merge does that, or the owner.
 
 ## 3. The final reply
 
@@ -43,7 +43,7 @@ Start with one line: the pull request's address, and whether it closes the issue
 
 Then these lists, in this order. Leave out a list that has nothing in it. Inside a list, the line that matters most comes first.
 
-1. **Not done.** Each acceptance criterion that is not met, each check that fails, and each review finding you skipped, with the reason.
+1. **Not done.** Each acceptance criterion that is not met, each check that fails, and each review finding you skipped, with the reason. Also the issue's state, if you could not move it.
 2. **Decided.** Each decision you took, product questions first: the question, what you chose, the alternative, and what it costs if you are wrong. Then explain it, in two to four full sentences: what in the work raised the question, and why you chose this over the alternative. The reader has not followed your work and does not know the code, so a title with a few labelled fragments is not enough. They should be able to agree or disagree without asking you anything. Say where each is recorded and which commit to revert to undo it. A recorded decision you think should change goes here too: you did not change it.
 3. **Proposed follow-ups.** Each follow-up you would open, not opened, and that no open issue already covers (search the tracker first; one that an issue covers goes under "Also noticed", with a link to the issue): a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues. Also each note you left on another issue.
 4. **Beyond the issue.** Each problem you fixed that the issue did not name: what it was, why it is a problem, and its commit.
