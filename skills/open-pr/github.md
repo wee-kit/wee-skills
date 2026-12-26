@@ -61,7 +61,13 @@ The open pull requests that name issue N, each with its branch and the branch it
 gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' --jq '.[] | select(.body // "" | test("#N\\b")) | "\(.number) \(.head.ref) \(.base.ref)"'
 ```
 
-If there is none, read the issue's comments for a session that named its branch, and check that the branch exists:
+If there is none, look for a branch whose name starts with the issue's number:
+
+```
+gh api 'repos/{owner}/{repo}/git/matching-refs/heads/N-' --jq '.[].ref | sub("^refs/heads/"; "")'
+```
+
+If there is none either, read the issue's comments for one that names a branch, and check that the branch exists:
 
 ```
 gh api repos/{owner}/{repo}/branches/BRANCH --jq .name
