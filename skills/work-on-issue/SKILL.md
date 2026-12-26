@@ -47,7 +47,12 @@ Before you go on, tell the user in two or three lines what you understood: the g
 Your work then needs code that the default branch does not have. Find that issue's branch: the open pull request that names the issue, or the comment on it in which a session says that it started.
 
 - **It has a branch.** Build on it. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it goes in your final reply.
-- **It has no branch.** You cannot start. Ask the user whether you should wait and start by yourself as soon as that branch exists. If they say yes, watch for it the way your tool can: a subscription to the repository's new pull requests, or a check on a schedule. If your tool can do neither, say so. When the branch exists, read the issue again and go on from here. If they say no, stop. Until you start, do not move the issue and do not comment that you started.
+- **It has no branch.** You cannot start yet. Do not ask: wait for the branch, and start by yourself as soon as it exists.
+  - Watch for it the way your tool can. Events that the tool delivers to this session come first, such as a subscription to the repository's new pull requests.
+  - If your tool has none, check on a timer, every 30 minutes: a schedule, or a one-time check that sets the next one where the tool allows no schedule that short. The rule against timers in step 9 is about a pull request, not about this wait.
+  - Tell the user in a line or two which issue you wait for and how you watch. Then end the turn. If your tool can do neither, say so and stop.
+  - When the branch exists, or the issue was merged in the meantime, end the timer, read the issue again and go on from here.
+  - Until you start, do not move the issue and do not comment that you started.
 - **Several are not merged.** If their branches are stacked on each other, build on the top one. If they are not, ask the user which one to build on: a branch has one base.
 
 If the branch you built on gets new commits while you work, take them into yours before the review, the way the project updates a branch. If it was merged in the meantime, your base branch is the default branch.
