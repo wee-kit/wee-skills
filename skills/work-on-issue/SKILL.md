@@ -117,7 +117,7 @@ Every extra is named in the pull request, and every extra and every decision you
 
 ## 7. Independent review
 
-Run `../review-diff/SKILL.md`. It reviews in rounds, five at most, and says what you fix in each: every blocker and should-fix in the first two, only blockers after that, and nothing after the fifth. List what you did not fix, with the reason, for the pull request body and your final reply.
+Run `../review-diff/SKILL.md`. It reviews in rounds, three at most, and says what you fix in each: every blocker and should-fix in the first two, and nothing after the third. List what you did not fix, with the reason, for the pull request body and your final reply.
 
 ## 8. Pull request and handoff
 

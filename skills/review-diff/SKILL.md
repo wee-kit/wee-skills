@@ -1,6 +1,6 @@
 ---
 name: review-diff
-description: Gets an independent review of the current branch's diff from readers who do not know your reasoning, then applies what they find. Three reviewers, one angle each, then up to four more rounds on the fixes. Invoke it by hand before a pull request is opened, after a fix round, or to review any branch.
+description: Gets an independent review of the current branch's diff from readers who do not know your reasoning, then applies what they find. Three reviewers, one angle each, then up to two more rounds on the fixes. Invoke it by hand before a pull request is opened, after a fix round, or to review any branch.
 disable-model-invocation: true
 ---
 
@@ -44,23 +44,22 @@ Each reviewer returns a list. Every finding has a severity, a file and line, a f
 
 ## What you do with it
 
-The review runs in rounds, five at most. The first round is the reviewers above, on the whole diff. Each later round is one reviewer, on the fixes of the round before it. So every fix is reviewed by the round after it.
+The review runs in rounds, three at most. The first round is the reviewers above, on the whole diff. Each later round is one reviewer, on the fixes of the round before it. So every fix is reviewed by the round after it.
 
 What you must fix depends on the round:
 
 - **Rounds 1 and 2:** every blocker and should-fix.
-- **Rounds 3 and 4:** only the blockers. The should-fixes go to the owner (point 5).
-- **Round 5:** nothing, not even a blocker, because no round is left to review that fix. Every finding goes to the owner (point 5).
+- **Round 3:** nothing, not even a blocker, because no round is left to review that fix. Every finding goes to the owner (point 5).
 
 1. If the round found nothing that you fix, the review is over: go to point 4. Otherwise fix it, as a separate fix commit. A finding about behaviour gets a test, made from the reviewer's probe.
 2. Run the reviewers' probes again on the fix commit, once. A probe that still fails gets one more fix. If it fails after that, stop: say so in the pull request body and in your final reply.
 3. Start the next round. Run one reviewer on the fixes only (`git diff <commit before these fixes>..HEAD`), with the angle that had the most findings in the first round. It looks for what the fixes broke, and whether their own tests can fail. Then go back to point 1 with what it found.
 4. A blocker about an acceptance criterion that is still open when the review is over means the pull request is part of the issue, not that it closes it.
-5. Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, the should-fixes of the third and the fourth round, and everything the fifth round found. Do not drop one silently.
+5. Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, and everything the third round found. Do not drop one silently.
 6. Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only if it is in the files the task touches and small next to the task, and only in the first or the second round. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them.
 7. Check the author's mutation list against what the reviewers found. A mutation a reviewer says survives means the test cannot fail: fix the test.
 
-No fix commit is left without a review, and there is no sixth round. Whatever is still open goes to the owner, not into another round.
+No fix commit is left without a review, and there is no fourth round. Whatever is still open goes to the owner, not into another round.
 
 ## Keep
 
