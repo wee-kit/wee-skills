@@ -109,7 +109,7 @@ While you work you will see problems the issue does not name, and the implemente
 
 - **Boundary.** Only in the files the issue names. If it names none, only in the files the task's own commits change. A problem anywhere else is a proposed follow-up.
 - **Budget.** The extras together should add no more source lines than the task's own commits (`git diff --numstat`, test files left out). The budget decides what you start, not what you keep: before you brief an extra, estimate its size, and do not start one that would take the extras past the budget. Start with the ones that matter most. An extra that is started is finished, even if it comes out larger than you estimated: say so in your final reply. Never throw away finished, checked work to meet the budget. What you did not start is a proposed follow-up.
-- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, or in the first fix commit, so that they are reviewed. What you find after the second look is a proposed follow-up.
+- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, or with the fixes of the first or the second review round, so that the next round reviews them. What you find after the second round is a proposed follow-up.
 - **Not a reason to add checks.** Do not guard against an input that only another layer lets through (the database, the caller) unless an acceptance criterion asks for it. Name it under "also noticed" in your final reply instead.
 - **Recorded decisions stand.** Do not reverse a decision the project already records. Say in your final reply that you think it should change, and why.
 
@@ -117,7 +117,7 @@ Every extra is named in the pull request, and every extra and every decision you
 
 ## 7. Independent review
 
-Run `../review-diff/SKILL.md`. Fix every blocker and should-fix. List what you skip, with the reason, for the pull request body.
+Run `../review-diff/SKILL.md`. It reviews in rounds, five at most, and says what you fix in each: every blocker and should-fix in the first two, only blockers after that, and nothing after the fifth. List what you did not fix, with the reason, for the pull request body and your final reply.
 
 ## 8. Pull request and handoff
 
