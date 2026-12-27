@@ -101,7 +101,7 @@ A page takes what its reader meets in normal use: the rule, not each case of it.
 - How the code stores or orders something inside, and why it has this shape: a comment at the code.
 - An edge case that takes unusual input, and a case that follows from a rule the page already states: a test.
 
-For each sentence you add to a page, name the mistake its reader makes without it. If you cannot, it does not go on the page. Where the project has its own rule for how much a page holds, that rule wins.
+For each sentence you add to a page, name the mistake its reader makes without it. If you cannot, it does not go on the page. The exception is what a page needs to say what the thing is: its opening, an example, the names of its parts. Where the project has its own rule for how much a page holds, that rule wins.
 
 What you do then depends on where the page lives:
 
