@@ -92,9 +92,16 @@ If the project has documentation, decide after you have read the implementer's d
 
 1. Is a page now false? Search the documentation for every name the diff adds, renames or removes.
 2. Can a user, an operator or a contributor observe something that no page states: a command, a setting, an error, a default, a limit, a rule about what is accepted?
-3. Did you decide something the documentation did not settle?
+3. Did you decide something the documentation did not settle, about a rule its reader will meet?
 
 Code that now does what a page already says needs no change, and neither does a refactoring, a test, or a fix that brings the code back to what a page says.
+
+A page takes what its reader meets in normal use: the rule, not each case of it. The rest of what you learned has another home, and you put it there in the same pull request:
+
+- How the code stores or orders something inside, and why it has this shape: a comment at the code.
+- An edge case that takes unusual input, and a case that follows from a rule the page already states: a test.
+
+For each sentence you add to a page, name the mistake its reader makes without it. If you cannot, it does not go on the page. The exception is what a page needs to say what the thing is: its opening, an example, the names of its parts. Where the project has its own rule for how much a page holds, that rule wins.
 
 What you do then depends on where the page lives:
 
@@ -109,7 +116,7 @@ While you work you will see problems the issue does not name, and the implemente
 
 - **Boundary.** Only in the files the issue names. If it names none, only in the files the task's own commits change. A problem anywhere else is a proposed follow-up.
 - **Budget.** The extras together should add no more source lines than the task's own commits (`git diff --numstat`, test files left out). The budget decides what you start, not what you keep: before you brief an extra, estimate its size, and do not start one that would take the extras past the budget. Start with the ones that matter most. An extra that is started is finished, even if it comes out larger than you estimated: say so in your final reply. Never throw away finished, checked work to meet the budget. What you did not start is a proposed follow-up.
-- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, or in the first fix commit, so that they are reviewed. What you find after the second look is a proposed follow-up.
+- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, or with the fixes of the first or the second review round, so that the next round reviews them. What you find after the second round is a proposed follow-up.
 - **Not a reason to add checks.** Do not guard against an input that only another layer lets through (the database, the caller) unless an acceptance criterion asks for it. Name it under "also noticed" in your final reply instead.
 - **Recorded decisions stand.** Do not reverse a decision the project already records. Say in your final reply that you think it should change, and why.
 
@@ -117,7 +124,7 @@ Every extra is named in the pull request, and every extra and every decision you
 
 ## 7. Independent review
 
-Run `../review-diff/SKILL.md`. Fix every blocker and should-fix. List what you skip, with the reason, for the pull request body.
+Run `../review-diff/SKILL.md`. It reviews in rounds, three at most, and says what you fix in each: every blocker and should-fix in the first two, and nothing after the third. List what you did not fix, with the reason, for the pull request body and your final reply.
 
 ## 8. Pull request and handoff
 
@@ -144,7 +151,7 @@ If your tool gives rules of its own for these events, follow them too. Where the
 
 ## 10. Decisions and follow-ups
 
-- A decision is recorded where the project records decisions, next to what it decides, in the same pull request as the code.
+- A decision is recorded where the project records decisions, next to what it decides, in the same pull request as the code. If the project does not say where: on the documentation page that states the rule, when the page's reader meets the rule and the reason changes what they do, and otherwise in a comment at the code that enforces the rule. Your final reply names every decision, wherever it is recorded.
 - Before you list a follow-up, search the tracker's open issues for it. If one already covers it, it is not a follow-up: name and link that issue in your final reply under "also noticed", with what you saw.
 - Do not open follow-up issues. List each follow-up you would open in your final reply, not in the pull request description: a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues.
 - A note for a later task is a comment on that task's issue.
