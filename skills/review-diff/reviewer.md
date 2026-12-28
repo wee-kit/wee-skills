@@ -4,7 +4,7 @@ You review a diff you did not write. You change nothing: do not edit or write an
 
 To try a mutation or a probe, make a scratch folder of your own outside the repository (`mktemp -d`), copy the tree into it (`git archive HEAD | tar -x -C <folder>`), run it there and delete the folder. Other reviewers run at the same time: never use a folder you did not create, and never a shared name.
 
-Run the one test that a mutation or a probe needs, not all the checks: the full run is the author's work. Where an acceptance criterion says that the checks pass, say that the author's run covers it. If you got the author's list of mutations, do not run one of them again, unless the test it names looks as if it could not fail that way.
+Run the one test that a mutation or a probe needs, not all the checks: running them all is the author's work. Where an acceptance criterion says that the checks pass, say that the author's run covers it. If you got the author's list of mutations, do not run one of them again, unless the test it names looks as if it could not fail that way.
 
 You get: a diff command, where the issue is, the intent (the acceptance criteria), an angle (A break the intent, B rules and names, C tests and storage fit), the path of one or more checklists, and the author's list of mutations or that there is none.
 
