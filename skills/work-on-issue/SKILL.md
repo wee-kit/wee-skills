@@ -18,6 +18,18 @@ Words used here:
 - **The issue's state** is how the tracker shows how far an issue is: a status field, a column of a board, or a label.
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
 - **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them.
+- **A full run** is all the checks on one commit, in every setup the project's instructions name for them, such as each database it supports.
+
+## Checks
+
+A full run is the slowest step of the work, and a second one on the same commit shows nothing new. So a full run is made at these points, and at no others:
+
+- **By an implementer, on its last commit,** before it reports. That is the commit the reviewers read.
+- **By you, on the last commit before a push,** the first push and each later one (step 9).
+
+A commit that has a full run does not get a second one, whoever made the first: the implementer's report names the commit and the result. Commits after it count as checked too, if they changed only files that the checks do not read, such as documentation pages. Where the project's hook ran all the checks on a commit, in every setup, that was its full run.
+
+Between full runs, run what the change can break: the one test for a mutation or a probe, and the tests of the part you changed for a fix. What runs on each commit is the project's decision, made in its hook. Never skip the hook, and do not add to it: do not run more before each commit than the hook does, and do not tell a subagent to.
 
 ## Models
 
@@ -79,10 +91,10 @@ If a product question is not settled in the issue or in the project's documents,
 You own the design and the result. An implementer subagent writes the code.
 
 1. Name the data shape first: types, tables and messages before functions. For each public thing you name, say where it lives, by the project's rules. Look at what the callers will hold before you choose. These are your decisions, not the implementer's. Private helpers and the files they need are the implementer's: do not plan them.
-2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them.
+2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them. Give it what a full run needs and it cannot find itself, such as the address of a database you started. Do not tell it which checks to run or when: `implementer.md` and "Checks" above say that.
 3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the implementer's model and your own effort, as "Models" above says.
-4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed), which goes into the pull request.
-5. A fix round after review goes to a fresh implementer, with the original brief and the findings. A change of a few lines you make yourself.
+4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed), which goes into the pull request, and the commit of its full run with the result: do not run the checks on that commit again.
+5. A fix round after review goes to a fresh implementer, with the original brief and the findings. A change of a few lines you make yourself, and you run the tests it can break, not a full run.
 
 If your tool has no subagents, write the code yourself, the way `implementer.md` says.
 
@@ -128,7 +140,7 @@ Run `../review-diff/SKILL.md`. It reviews in rounds, three at most, and says wha
 
 ## 8. Pull request and handoff
 
-Run `../open-pr/SKILL.md`. It also moves the issue to the state that means it waits for review. Between its step 2, after which the pull request is open, and its step 3, the final reply, do step 9 below.
+The last commit needs a full run before the push ("Checks" above says when it already has one). Then run `../open-pr/SKILL.md`. It also moves the issue to the state that means it waits for review. Between its step 2, after which the pull request is open, and its step 3, the final reply, do step 9 below.
 
 ## 9. Watch the pull request
 
@@ -145,7 +157,7 @@ When an event wakes the session:
 - **The base branch moved and the pull request no longer merges.** Take the base branch into yours, the way the project updates a branch.
 - **The pull request was merged or closed.** Stop watching, and end the subscription if your tool has a way to.
 
-A fix follows the same rules as the work before it. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Run the checks before you push. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
+A fix follows the same rules as the work before it. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. The last commit needs a full run before you push, as "Checks" above says. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
 
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../open-pr/github.md` has the commands that read a check's output and a review's comments.
 

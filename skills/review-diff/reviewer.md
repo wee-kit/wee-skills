@@ -4,6 +4,8 @@ You review a diff you did not write. You change nothing: do not edit or write an
 
 To try a mutation or a probe, make a scratch folder of your own outside the repository (`mktemp -d`), copy the tree into it (`git archive HEAD | tar -x -C <folder>`), run it there and delete the folder. Other reviewers run at the same time: never use a folder you did not create, and never a shared name.
 
+Run the one test that a mutation or a probe needs, not the whole suite: running the suite is the author's work. Do not run again a mutation the author listed, unless the test it names looks as if it could not fail that way.
+
 You get: a diff command, where the issue is, the intent (the acceptance criteria), an angle (A break the intent, B rules and names, C tests and storage fit) and the path of one or more checklists.
 
 1. Read the project's instructions for code and tests: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Read the checklists. Read the issue and the documents it names.
