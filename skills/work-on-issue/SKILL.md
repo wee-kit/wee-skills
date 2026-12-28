@@ -18,18 +18,19 @@ Words used here:
 - **The issue's state** is how the tracker shows how far an issue is: a status field, a column of a board, or a label.
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
 - **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them.
-- **A full run** is all the checks on one commit, in every setup the project's instructions name for them, such as each database it supports.
+- **A full run** is all the checks on one commit, in every setup the project's instructions name for them, such as each database it supports. It counts only when every check ran and passed.
 
 ## Checks
 
 A full run is the slowest step of the work, and a second one on the same commit shows nothing new. So a full run is made at these points, and at no others:
 
 - **By an implementer, on its last commit,** before it reports. That is the commit the reviewers read.
+- **By you, before the first review round,** only if code changed after the implementer's full run: you changed it, or you took new commits of the base branch into yours.
 - **By you, on the last commit before a push,** the first push and each later one (step 9).
 
-A commit that has a full run does not get a second one, whoever made the first: the implementer's report names the commit and the result. Commits after it count as checked too, if they changed only files that the checks do not read, such as documentation pages. Where the project's hook ran all the checks on a commit, in every setup, that was its full run.
+A commit that has a full run does not get a second one, whoever made the first: the implementer's report names the commit and the result. If the report says that a check failed or did not run, run only that check. Commits after it count as checked too, if they changed only files that no check reads. A documentation page is such a file only if no format, link or example check covers it. Where a hook of the project ran all the checks on a commit, in every setup, that was its full run. Where a hook runs them at the push, that is the full run before the push.
 
-Between full runs, run what the change can break: the one test for a mutation or a probe, and the tests of the part you changed for a fix. What runs on each commit is the project's decision, made in its hook. Never skip the hook, and do not add to it: do not run more before each commit than the hook does, and do not tell a subagent to.
+Between full runs, run what the change can break: the one test for a mutation or a probe, and before a commit the tests of the part you changed, with format and lint, unless the hook runs them. What else runs on each commit is the project's decision, made in its hook or its instructions. Never skip the hook, and do not add to what the project asks for: do not make a full run before each commit, and do not tell a subagent to.
 
 ## Models
 
@@ -140,7 +141,7 @@ Run `../review-diff/SKILL.md`. It reviews in rounds, three at most, and says wha
 
 ## 8. Pull request and handoff
 
-The last commit needs a full run before the push ("Checks" above says when it already has one). Then run `../open-pr/SKILL.md`. It also moves the issue to the state that means it waits for review. Between its step 2, after which the pull request is open, and its step 3, the final reply, do step 9 below.
+The last commit needs a full run before the push ("Checks" above says when it already has one). If it fails, fix it and run it again. If a review round is left, it reviews that fix. If none is left, say in the pull request body and in your final reply that this fix was not reviewed. Then run `../open-pr/SKILL.md`. It also moves the issue to the state that means it waits for review. Between its step 2, after which the pull request is open, and its step 3, the final reply, do step 9 below.
 
 ## 9. Watch the pull request
 
@@ -170,7 +171,7 @@ If your tool gives rules of its own for these events, follow them too. Where the
 
 ## If you cannot finish
 
-Push the branch and comment on the issue: what is done, what is left, and what the next session must know. Leave the issue in the state it is in. Do not open a pull request for work that does not pass the checks.
+Push the branch and comment on the issue: what is done, what is left, and what the next session must know. This push needs no full run: say in the comment which checks fail and which did not run. Leave the issue in the state it is in. Do not open a pull request for work that does not pass the checks.
 
 ## Do not
 
