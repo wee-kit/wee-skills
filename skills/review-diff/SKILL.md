@@ -45,23 +45,23 @@ Each reviewer returns a list. Every finding has a severity, a file and line, a f
 
 ## What you do with it
 
-The review runs in rounds, three at most. The first round is the reviewers above, on the whole diff. Each later round is one reviewer, on the fixes of the round before it. So every fix to the code is reviewed by the round after it. A round whose fixes changed only comments and documentation pages is the last: point 3 says what you do with them.
+The review runs in rounds, three at most. The first round is the reviewers above, on the whole diff. Each later round is one reviewer, on the fixes of the round before it. So the fixes of the first and the second round are each reviewed by the round after them. The fixes of the third round are not reviewed, because there is no fourth round. A round whose fixes changed only comments and documentation pages is the last: point 3 says what you do with them.
 
-What you must fix depends on the round:
+In every round you fix every blocker and should-fix. What comes after the fix depends on the round:
 
-- **Rounds 1 and 2:** every blocker and should-fix.
-- **Round 3:** nothing, not even a blocker, because no round is left to review that fix. Every finding goes to the owner (point 5).
+- **Rounds 1 and 2:** the next round reviews the fixes (point 3).
+- **Round 3:** no round reviews them. Fix each finding with the smallest change that closes it, and run the reviewer's probes again (point 2). Then say in the pull request body and in your final reply that the fixes of the third round were not reviewed, with their commit.
 
 1. If the round found nothing that you fix, the review is over: go to point 4. Otherwise fix it, apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, not by adding the exception to the page, unless its reader meets the exception in normal use.
 2. Run the reviewers' probes again on the fix commit, once. Run the probes and the tests the fixes can break, not all the checks. A probe that still fails gets one more fix, in a commit of its own. If it fails after that, stop: say so in the pull request body and in your final reply.
-3. If everything committed since this round's review changed only comments and documentation pages, do not start a round for it: it cannot break the code. Read each changed line once more against its finding, and go to point 4. A line of code, a test, a message the program prints, a comment that a tool reads, and a text file that a program or an agent reads are none of these. If the commits changed any of those, start the next round. Run one reviewer on the fixes only (`git diff <commit before these fixes>..HEAD`), with the angle that had the most findings in the first round. It looks for what the fixes broke, and whether their own tests can fail. Then go back to point 1 with what it found.
+3. After the third round, start no round: go to point 4. After the first and the second, if everything committed since this round's review changed only comments and documentation pages, do not start a round for it: it cannot break the code. Read each changed line once more against its finding, and go to point 4. A line of code, a test, a message the program prints, a comment that a tool reads, and a text file that a program or an agent reads are none of these. If the commits changed any of those, start the next round. Run one reviewer on the fixes only (`git diff <commit before these fixes>..HEAD`), with the angle that had the most findings in the first round. It looks for what the fixes broke, and whether their own tests can fail. Then go back to point 1 with what it found.
 4. A blocker about an acceptance criterion that is still open when the review is over means the pull request is part of the issue, not that it closes it.
-5. Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, and everything the third round found. Do not drop one silently.
+5. Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits and findings you disagree with. Do not drop one silently.
 6. Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only if it is in the files the task touches and small next to the task, and only in the first or the second round, in a commit of its own. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them.
 7. Check the author's mutation list against what the reviewers found. A mutation a reviewer says survives means the test cannot fail: fix the test.
 
-No fix to the code is left without a review, and there is no fourth round. Whatever is still open goes to the owner, not into another round.
+There is no fourth round. No reviewer reads the fixes of the third round, and the pull request says so. Whatever is still open goes to the owner, not into another round.
 
 ## Keep
 
-The reviewers' reports are evidence. Summarize them in the pull request's "How it was verified" part: how many rounds ran, what each found, what you applied, and what is still open. Do not paste them whole.
+The reviewers' reports are evidence. Summarize them in the pull request's "How it was verified" part: how many rounds ran, what each found, what you applied, what is still open, and the commit of the third round's fixes, if there is one, as not reviewed. Do not paste them whole.
