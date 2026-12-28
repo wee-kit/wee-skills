@@ -17,7 +17,7 @@ Words used here:
 - **The base branch** is the branch the pull request will target: the repository's default branch, or the branch of an open issue that this one depends on (step 2).
 - **The issue's state** is how the tracker shows how far an issue is: a status field, a column of a board, or a label.
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
-- **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them.
+- **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them, in every setup the instructions name for them, such as each database the project supports.
 
 ## Models
 
@@ -79,9 +79,9 @@ If a product question is not settled in the issue or in the project's documents,
 You own the design and the result. An implementer subagent writes the code.
 
 1. Name the data shape first: types, tables and messages before functions. For each public thing you name, say where it lives, by the project's rules. Look at what the callers will hold before you choose. These are your decisions, not the implementer's. Private helpers and the files they need are the implementer's: do not plan them.
-2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them.
+2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them. Give it what the checks need and it cannot find itself, such as the address of a database you started. It makes one commit: ask for more only if the user asked for them, or for an extra of step 6.
 3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the implementer's model and your own effort, as "Models" above says.
-4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed), which goes into the pull request.
+4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed), which goes into the pull request, and the checks it ran with their results: do not run again what passed on that commit.
 5. A fix round after review goes to a fresh implementer, with the original brief and the findings. A change of a few lines you make yourself.
 
 If your tool has no subagents, write the code yourself, the way `implementer.md` says.
@@ -105,7 +105,7 @@ For each sentence you add to a page, name the mistake its reader makes without i
 
 What you do then depends on where the page lives:
 
-- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself: it is not the implementer's. Make it its own commit before the review, so that the reviewers read it too.
+- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself: it is not the implementer's. Before you commit it, read each line you added or changed against the code. Make it its own commit before the review, so that the reviewers read it too.
 - **Outside this repository,** such as a wiki, a shared document or another repository: do not change it. List each page that is now outdated: where it is, what on it is no longer true, and what it should say. Change those pages only if the user asks.
 
 The pull request and your final reply say which pages you changed, which pages outside the repository are now outdated, or that none had to change and why.
@@ -124,7 +124,7 @@ Every extra is named in the pull request, and every extra and every decision you
 
 ## 7. Independent review
 
-Run `../review-diff/SKILL.md`. It reviews in rounds, three at most, and says what you fix in each: every blocker and should-fix in the first two, and nothing after the third. List what you did not fix, with the reason, for the pull request body and your final reply.
+Run `../review-diff/SKILL.md`. It reviews in rounds, four at most, and says what you fix in each: every blocker and should-fix in the first two, only blockers and text in the third, and nothing in the fourth. Each round after the first checks only the fixes of the round before. List what you did not fix, with the reason, for the pull request body and your final reply.
 
 ## 8. Pull request and handoff
 
@@ -145,7 +145,7 @@ When an event wakes the session:
 - **The base branch moved and the pull request no longer merges.** Take the base branch into yours, the way the project updates a branch.
 - **The pull request was merged or closed.** Stop watching, and end the subscription if your tool has a way to.
 
-A fix follows the same rules as the work before it. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Run the checks before you push. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
+A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Before you push, run only the checks that the hook did not run on the last commit. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
 
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../open-pr/github.md` has the commands that read a check's output and a review's comments.
 

@@ -46,7 +46,7 @@ Otherwise one line per type or rule, answering what the reviewer should look at:
 <!-- Commands run, with results. Also what you probed beyond the tests (empty input, other line
 endings, huge input) with a throwaway example you then deleted.
 One line on what else uses the code you changed, and whether it still works.
-Then what the independent review found, what you applied, and each finding you skipped with the
-reason.
+Then what the independent review found, what you applied, each finding you skipped with the
+reason, and each commit of fixes to the code that no reviewer read.
 Last, the documentation: the pages this pull request changes, each page outside the repository
 that is now outdated with what on it is no longer true, or "no docs change" and why. -->
