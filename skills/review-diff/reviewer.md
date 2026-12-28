@@ -24,10 +24,10 @@ Severity is decided by these rules, not by how likely the input seems:
 
 ## In a later round
 
-When the prompt says that this is a later round, you do not review the diff afresh. You get the diff of the fixes and the findings that they answer, each with its probe. You get no angle, no checklist and no list of mutations. Do steps 1 and 2 above. Then report only these three things:
+When the prompt says that this is a later round, you do not review the diff afresh. You get the diff of the fixes and the findings that they answer, each with its probe. You get no angle, no checklist and no list of mutations. Do step 1 without the checklists, and step 2. Then report only these three things, in the form of step 5:
 
 - **A finding that its fix did not close.** Run its probe again. It keeps the severity it had.
 - **Something the fix broke:** an input that gave the right output before the fix and gives a wrong one now, with the probe that shows it, or a test the fix added that cannot fail. Its severity follows the rules above.
 - **A comment, a message or a documentation line that the fix added or changed and that says more than the code does.** Should fix.
 
-Report no nits, and nothing about code that the fixes did not touch. If you find none of the three, say "no findings" and list what you ran.
+Report no nits, and no problem that was there before the fixes, unless it is one of the findings you were given. If you find none of the three, say "no findings" and list what you ran.

@@ -1,6 +1,6 @@
 ---
 name: review-diff
-description: Gets an independent review of the current branch's diff from readers who do not know your reasoning, then applies what they find. Three reviewers, one angle each, then up to three more rounds, each of which checks the fixes of the round before. Invoke it by hand before a pull request is opened, after a fix round, or to review any branch.
+description: Gets an independent review of the current branch's diff from readers who do not know your reasoning, then applies what they find. Three reviewers, one angle each, then up to three more rounds, each of which checks the fixes of the round before. Invoke it by hand before a pull request is opened, or to review any branch.
 disable-model-invocation: true
 ---
 
@@ -55,14 +55,14 @@ What you fix depends on the round:
 - **Round 3:** every blocker. A should-fix only if its fix changes nothing but text. Every other finding goes to the owner (point 6).
 - **Round 4:** nothing. It runs only when the fixes of the third round changed code, and it says whether they hold. Everything it finds goes to the owner.
 
-1. If the round found nothing that you fix, the review is over: go to point 5. Otherwise fix it, apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, not by adding the exception to the page, unless its reader meets the exception in normal use.
-2. Before a fix is committed, whoever wrote it reads each comment, message and documentation line it adds or changes against the code. Each says what the code does, and no more. Most of what a later round finds is such a line.
-3. Run the reviewers' probes again on the fix commit, once. A probe that still fails gets one more fix. If it fails after that, stop fixing that finding: it stays open, and you say so in the pull request body and in your final reply. Then go on to point 4.
+1. Decide first which problems of point 7 you fix in this round: they count as its fixes. If the round then leaves nothing that you fix, the review is over: go to point 5. Otherwise fix it, apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, not by adding the exception to the page, unless its reader meets the exception in normal use.
+2. Before the fixes are committed, the checks pass, and whoever wrote a fix reads each comment, message and documentation line it adds or changes against the code. Each says what the code does, and no more. Most of what a later round finds is such a line.
+3. Run the reviewers' probes again on the fixes, once, before you commit them. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: take the failed fix out, and say in the pull request body and in your final reply that the finding is open. Then go on to point 4.
 4. If the fixes changed only text, the review is over: they cannot break the code. Go to point 5. If they changed code, start the next round, as "Later rounds" says, and go back to point 1 with what it found.
 5. A blocker about an acceptance criterion that is still open when the review is over means the pull request is part of the issue, not that it closes it.
 6. Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, findings your fix did not close, the should-fix findings of the third round that needed a change to the code, and everything the fourth round found. Do not drop one silently.
 7. Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only if it is in the files the task touches and small next to the task, and only in the first or the second round, in a commit of its own. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them.
-8. Check the author's mutation list against what the reviewers found. A mutation a reviewer says survives means the test cannot fail: fix the test with that round's fixes (point 1).
+8. Check the author's mutation list against what the reviewers found. A mutation a reviewer says survives means the test cannot fail. It is a should-fix, and the round decides what you do with it, as for any other.
 
 Every fix to the code is checked by the round after it, and there is no fifth round. Whatever is still open goes to the owner, not into another round.
 
@@ -73,7 +73,7 @@ A later round does not review the change afresh. It checks that the fixes of the
 1. As its first line: `Read <absolute path of this folder>/reviewer.md before anything else.`
 2. That this is a later round, and the diff command for the fixes only: `git diff <commit before these fixes>..HEAD`.
 3. Where the issue is, if there is one, and the intent: the acceptance criteria.
-4. The findings that these fixes answer, as the reviewers wrote them, each with its probe.
+4. The findings that these fixes answer, as the reviewers wrote them, each with its probe. For a problem of point 7 that you fixed, a line on what it was.
 
 Do not say how you fixed a finding, and do not say that you think it is closed.
 

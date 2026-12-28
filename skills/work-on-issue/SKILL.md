@@ -17,7 +17,7 @@ Words used here:
 - **The base branch** is the branch the pull request will target: the repository's default branch, or the branch of an open issue that this one depends on (step 2).
 - **The issue's state** is how the tracker shows how far an issue is: a status field, a column of a board, or a label.
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
-- **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them.
+- **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them, in every setup the instructions name for them, such as each database the project supports.
 
 ## Models
 
@@ -105,7 +105,7 @@ For each sentence you add to a page, name the mistake its reader makes without i
 
 What you do then depends on where the page lives:
 
-- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself: it is not the implementer's. Make it its own commit before the review, so that the reviewers read it too.
+- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself: it is not the implementer's. Before you commit it, read each line you added or changed against the code. Make it its own commit before the review, so that the reviewers read it too.
 - **Outside this repository,** such as a wiki, a shared document or another repository: do not change it. List each page that is now outdated: where it is, what on it is no longer true, and what it should say. Change those pages only if the user asks.
 
 The pull request and your final reply say which pages you changed, which pages outside the repository are now outdated, or that none had to change and why.
