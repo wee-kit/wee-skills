@@ -31,7 +31,7 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 ## 2. Push and open
 
-Before you push, the project's checks (format, lint, tests) must have passed on the last commit, in every setup the project's instructions name for them. Do not run again what already passed on it, in the hook or in a run of your own. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
+Before you push, do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
 
 If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` lists them for GitHub. Then read the issue again and check that it shows the new state. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused. Never close the issue or move it to a state that means done: the merge does that, or the owner.
 

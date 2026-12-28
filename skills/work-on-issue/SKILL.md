@@ -145,7 +145,7 @@ When an event wakes the session:
 - **The base branch moved and the pull request no longer merges.** Take the base branch into yours, the way the project updates a branch.
 - **The pull request was merged or closed.** Stop watching, and end the subscription if your tool has a way to.
 
-A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. The checks pass on the last commit before you push. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
+A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Before you push, run only the checks that the hook did not run on the last commit. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
 
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../open-pr/github.md` has the commands that read a check's output and a review's comments.
 
