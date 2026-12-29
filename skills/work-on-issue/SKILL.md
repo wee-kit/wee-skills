@@ -9,11 +9,11 @@ One issue is one branch and one pull request. This file holds the order of work.
 
 The project's rules for code and tests are in its own instructions: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Where they and this file disagree, the project's instructions win.
 
-The other skills of this set sit beside this one: `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../address-feedback/SKILL.md`, seen from this file's folder. Not every one can be called by name. Where a step says to run one, read that file and follow it.
+The other skills of this set sit beside this one: `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../address-feedback/SKILL.md`, seen from this file's folder. `../shared/` holds what more than one of them uses. Not every one can be called by name. Where a step says to run one, read that file and follow it.
 
 Words used here:
 
-- **The tracker** is where the issue lives. **The host** is where the repository and its pull requests live. Use the command-line tool or the connector your session has for each. For GitHub, `../open-pr/github.md` has commands that also work where a sandbox refuses some of them.
+- **The tracker** is where the issue lives. **The host** is where the repository and its pull requests live. Use the command-line tool or the connector your session has for each. For GitHub, `../shared/github.md` has commands that also work where a sandbox refuses some of them.
 - **The base branch** is the branch the pull request will target: the repository's default branch, or the branch of an open issue that this one depends on (step 2).
 - **The issue's state** is how the tracker shows how far an issue is: a status field, a column of a board, or a label.
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
@@ -50,7 +50,7 @@ Your work then needs code that the default branch does not have. Find that issue
 - **It has no branch.** You cannot start yet. Do not ask: wait for the branch, and start by yourself as soon as it exists.
   - Watch for it in the first of these ways that your tool has:
     1. Events that the tool delivers to this session, such as a subscription to the repository's new pull requests.
-    2. A script that runs in the background, checks every 5 minutes and ends when the branch exists, so that its end wakes this session. It must keep running after the turn ends. If the tool stops it before the branch exists, start it again. For GitHub, "Waiting for the branch of another issue" in `../open-pr/github.md` has the script.
+    2. A script that runs in the background, checks every 5 minutes and ends when the branch exists, so that its end wakes this session. It must keep running after the turn ends. If the tool stops it before the branch exists, start it again. For GitHub, "Waiting for the branch of another issue" in `../shared/github.md` has the script.
     3. A check that you make yourself, every 30 minutes: a schedule, or a one-time check that sets the next one where the tool allows no schedule that short.
   - The rule against timers in step 9 is about a pull request, not about this wait.
   - Tell the user in a line or two which issue you wait for and how you watch. Then end the turn. If your tool can do neither, say so and stop.
@@ -67,7 +67,7 @@ If the branch you built on gets new commits while you work, take them into yours
 - Use the name these rules give also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
-- Move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../open-pr/SKILL.md` says. The state tells a second session not to start the same work, so do not comment that you started.
+- Move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../shared/tracker.md` says. The state tells a second session not to start the same work, so do not comment that you started.
 - Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, also say so in the chat at once, in a line, with the command that was refused. Then go on.
 
 ## 3. Product questions
@@ -147,7 +147,7 @@ When an event wakes the session:
 
 A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
 
-If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../open-pr/github.md` has the commands that read a check's output and a review's comments.
+If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../shared/github.md` has the commands that read a check's output and a review's comments.
 
 ## 10. When the user answers the handoff
 

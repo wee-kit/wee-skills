@@ -20,7 +20,7 @@ Before you write, search for the callers of everything the diff changes. Then "W
 
 Write the description for a person who has not read the code: plain words, with a link where the reader should look. Then:
 
-- End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `github.md` in this folder has the recipe for GitHub.
+- End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `../shared/github.md`, seen from this file's folder, has the recipe for GitHub.
 - Delete every placeholder comment, and every heading with nothing under it.
 - Say that the pull request closes the issue only when every acceptance criterion is met. Otherwise say it is part of the issue.
 - Under "How it was verified" give the commands with their results, the list of mutations (what you broke, which test failed), one line on how many rounds the independent review ran, what it found and what you applied, or that none was run, every finding you did not apply, with the reason, and each commit of fixes to the code that no reviewer read.
@@ -31,9 +31,9 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 ## 2. Push and open
 
-Run the checks as "Before a push" below says. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
+Run the checks as "Before a push" below says. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `../shared/github.md` has the commands for GitHub.
 
-If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review", as "Moving an issue" below says. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused.
+If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review", as "Moving an issue" in `../shared/tracker.md` says. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused.
 
 ## 3. The final reply
 
@@ -61,12 +61,3 @@ This holds for every push to the branch, the first one and each later one. The o
 
 - Do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them.
 - Push new commits and never rewrite what is pushed, so that whoever read it sees what changed since they looked.
-
-## Moving an issue
-
-This holds each time an issue is moved to another state.
-
-- A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one.
-- A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` in this file's folder lists them for GitHub.
-- After you moved the issue, read it again and check that it shows the new state.
-- Never close the issue or move it to a state that means done: the merge does that, or the owner.
