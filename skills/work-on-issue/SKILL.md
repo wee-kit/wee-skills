@@ -9,7 +9,7 @@ One issue is one branch and one pull request. This file holds the order of work.
 
 The project's rules for code and tests are in its own instructions: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Where they and this file disagree, the project's instructions win.
 
-The other skills of this set sit beside this one: `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../address-feedback/SKILL.md`, seen from this file's folder. They cannot be called by name. Where a step says to run one, read that file and follow it.
+The other skills of this set sit beside this one: `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../address-feedback/SKILL.md`, seen from this file's folder. Not every one can be called by name. Where a step says to run one, read that file and follow it.
 
 Words used here:
 
