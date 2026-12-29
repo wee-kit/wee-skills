@@ -71,9 +71,9 @@ Each round goes in this order:
    - If the round then leaves nothing that you fix, the review is over: go to "When the review is over".
 2. **Fix.** Keep the fixes apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, as `../shared/documentation.md` says.
 3. **Check the fixes before they are committed.** Whoever writes the fixes does this, you or an implementer. An implementer makes the commit itself, so its brief carries the findings with their probes and asks for all three:
-   - The checks that the project's hook does not run pass.
+   - Run the checks that the project's hook does not run. They must pass.
    - Each comment, message and documentation line that a fix adds or changes is read against the code. Each says what the code does, and no more. Most of what a later round finds is such a line.
-   - The reviewers' probes run again on the fixes, once. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: the failed fix stays out of the commit, and the finding is open.
+   - The reviewers' probes run again on the fixes, once. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: undo the failed fix and its test, so that neither is in the commit or in the working tree, and the finding is open.
 4. **Go on or end.** If the fixes changed only text, the review is over: they cannot break the code. If they changed code, start the next round, as "Later rounds" says, and go back to point 1 with what it found.
 
 Every fix to the code is checked by the round after it, and there is no fifth round. Whatever is still open goes to the owner, not into another round.

@@ -4,7 +4,7 @@ Commands for the skills of this set when the host and the tracker are GitHub and
 
 `gh pr create`, `gh issue create`, `gh issue view` and `gh issue list` use GitHub's GraphQL API, which some sandboxes refuse. The commands below use `gh api` (REST), which works in both. Type `{owner}/{repo}` literally: `gh api` fills both in from the git remote.
 
-A command that lists something returns one page, of 100 at most. Where the repository has more, ask for the next page with `&page=2`.
+A command that lists something returns one page, of 100 at most. Where the repository has more, ask for the next page with `&page=2`, or with `-f page=2` in a search.
 
 ## Links into the diff
 
@@ -72,7 +72,7 @@ Use the second form for a comment of more than a line: write it to a file outsid
 The issues that have some words, in the whole tracker. Add `is:open` to the query for open issues only:
 
 ```
-gh api -X GET search/issues -f q="repo:$(gh api repos/{owner}/{repo} --jq .full_name) is:issue WORDS" --jq '.items[] | "\(.number) \(.state) \(.title)"'
+gh api -X GET search/issues -f q="repo:$(gh api repos/{owner}/{repo} --jq .full_name) is:issue WORDS" -f per_page=100 --jq '.items[] | "\(.number) \(.state) \(.title)"'
 ```
 
 The most recent issues, to see the labels and the naming this tracker uses. The list also holds pull requests; the `select` leaves them out:
@@ -144,12 +144,18 @@ The output of a failed job of GitHub Actions. `JOB_ID` is the number at the end 
 gh api repos/{owner}/{repo}/actions/jobs/JOB_ID/logs
 ```
 
-The reviews, the comments on lines of the diff, and the comments on the pull request as a whole. The word after the author's name says who they are to the repository: `OWNER`, `MEMBER` and `COLLABORATOR` may write to it, anyone else is an outsider:
+The reviews, the comments on lines of the diff, and the comments on the pull request as a whole. The word after the author's name says who they are to the repository: `OWNER`, `MEMBER` and `COLLABORATOR` belong to it, anyone else is an outsider:
 
 ```
 gh api 'repos/{owner}/{repo}/pulls/PR_NUMBER/reviews?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.author_association) \(.state) \(.body)"'
 gh api 'repos/{owner}/{repo}/pulls/PR_NUMBER/comments?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.author_association) \(.path):\(.line) \(.body)"'
 gh api 'repos/{owner}/{repo}/issues/PR_NUMBER/comments?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.author_association) \(.body)"'
+```
+
+What a person may do in the repository, where the word above does not settle it. It prints `admin`, `write`, `read` or `none`:
+
+```
+gh api repos/{owner}/{repo}/collaborators/LOGIN/permission --jq .permission
 ```
 
 An answer to a comment on a line of the diff:
