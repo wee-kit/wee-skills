@@ -67,7 +67,7 @@ A line that still waits is not applied by a go. Name it in the reply of step 5, 
 
 ## 4. Apply
 
-Everything in one round, so that the round is one commit for the code and one for the documentation.
+Everything in one round, so that the round is one commit for the code and one for the documentation, and after them only the fixes of its review.
 
 - **Who writes it.** A change of a few lines you make yourself. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says, on the model that its "Models" section names. The brief has the lines of the plan word for word. You read the whole diff before you push: you answer for it.
 - **Tests.** A change of behaviour changes its test, or gets one.
@@ -75,9 +75,14 @@ Everything in one round, so that the round is one commit for the code and one fo
 - **Docs.** Step 5 of `../work-on-issue/SKILL.md` says when a page must change and what goes on it.
 - **The tracker.** A follow-up that the user takes becomes an issue, written as `../create-issue/SKILL.md` says. A note for another issue is a comment on that issue.
 - **A line that does not work as planned.** If a change turns out to be much larger than its line in the plan says, or to break something else, do not improvise. Leave that line out, finish the others, and report it.
-- **Review.** The round starts no independent review: the user asked for these changes and will read them. Run `../review-diff/SKILL.md` on them only if the user asks.
+- **Review.** A round that changed code is reviewed before the push, also when the change is a few lines of your own. Run `../review-diff/SKILL.md` on the round's commits, with these differences:
+  - The reviewers' diff command is `git diff <the commit before the round>..HEAD`, not the diff against the base branch. They review what the round changed, not the whole pull request again.
+  - The intent is the lines of the plan that you applied, word for word, and after them the issue's acceptance criteria, which must still hold.
+  - Where that file names the pull request body and your final reply, it means the pull request description and the reply of step 5.
+
+  A round that changed only text, as that file defines text, gets no review: it cannot break the code.
 - **Checks and push.** Before you push, run only the checks that the hook did not run on the last commit. Push new commits. Never rewrite what is pushed, so that the user sees what changed since they looked.
-- **The pull request description.** Correct each line that the round made false. Add the round's code commits under "How it was verified", as commits that no reviewer read.
+- **The pull request description.** Correct each line that the round made false. Add a line on the round's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that is still open.
 
 ## 5. Reply
 
@@ -85,7 +90,7 @@ Head the reply `Applied`. It is not a second handoff: it says only what changed 
 
 1. Each line of the plan that you applied, with its number, what changed in a few words, and its commit or its link.
 2. Each line that you did not apply, with the reason: a proposal with no answer, a line that waits, a line that did not work as planned.
-3. The checks you ran, with their results, and the commits that no reviewer read.
+3. The checks you ran, with their results. Then the review: how many rounds ran, what they found, what you applied, and each finding that you did not apply, with the reason.
 
 Then end the turn. The user's next message is handled the same way, from step 1.
 
