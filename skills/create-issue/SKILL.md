@@ -11,7 +11,7 @@ One issue is one outcome, small enough for one branch and one pull request.
 
 Create an issue only when the user asked for one. A problem you noticed yourself is something you propose in your reply, not something you file.
 
-**The tracker** is where the project's issues live. Use the command-line tool or the connector your session has for it. For GitHub, `github.md` in this folder has the commands.
+**The tracker** is where the project's issues live. Use the command-line tool or the connector your session has for it. For GitHub, `../shared/github.md`, seen from this file's folder, has the commands.
 
 ## 1. Understand what is asked
 
@@ -46,7 +46,7 @@ When the user asks you to break a design document or a project into issues, the 
 
 ## 4. Write it
 
-The issue follows `issue-template.md` in this folder, with its sections in order. Use it also when the project has a template of its own. Read it now; do not write it from memory. Delete a section that has nothing under it, except "Done when".
+The issue follows `issue-template.md` in this folder, with its sections in order. Use it also when the project has a template of its own. If the project's instructions ask for that one, still use this one, and say so in your reply. Read it now; do not write it from memory. Delete a section that has nothing under it, except "Done when".
 
 - **Title.** The outcome, not the activity: "Refresh tokens expire after 30 days", not "Work on token expiry".
 - **What to do.** What must be true afterwards, and the constraints that are already decided. It is not a design: the session that takes the issue plans how. Name a solution only where one is already decided, and say where that decision is recorded.
