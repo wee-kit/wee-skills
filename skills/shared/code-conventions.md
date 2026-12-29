@@ -35,10 +35,12 @@ Before you add a constant, a helper or a rule such as "is this order paid", sear
 A value from a closed set, such as a status, a scope or a kind, is checked against the set once, on the way in. After that it is never passed on as free text.
 
 - Where the language has a type for such a set, use it: an enum, a union of literal values, or a named type with its constants. Where that type does not check a value by itself, as a union in TypeScript or a named string in Go does not, add the check on the way in.
-- Where the language has no such type, keep one list of the values and one function that checks a value against it.
+- Where the language has no such type, keep one list of the values and one function that checks a value against it. Code that compares a value uses the names from that list and does not write the text again.
 - The text that a value is stored or sent as has one home, next to the type or the list.
 
-A set is closed only if the project alone decides what is in it. The codes of an outside API, the names of plugins and the values that a newer version of the program may write are not closed. Do not turn such a value into one of a closed set: keep a value that you do not know as it is, so that it can be passed on and written back.
+A set is closed only if the project alone decides what is in it. The codes of an outside API and the names of plugins are not closed: others can add to them. You can still name the values that the code acts on, but keep a value that you do not know as it is, so that it can be passed on and written back.
+
+A closed set can still grow with a later version of the program. Where an older version may read what a newer one wrote, a value that it does not know must not make the rest unreadable, and must not be overwritten.
 
 What is written can always be read back. This holds for every value that is stored or sent, from a closed set or not.
 
