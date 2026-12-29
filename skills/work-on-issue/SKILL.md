@@ -7,7 +7,7 @@ description: Use when the user tells you to work on, implement or fix an issue o
 
 One issue is one branch and one pull request. This file holds the order of work. Nothing the next session needs lives only in chat.
 
-The project's rules for code and tests are in its own instructions: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Where they and this file disagree, the project's instructions win. Where they say nothing about a point of how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder.
+The project's rules for code and tests are in its own instructions: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Where they and this file disagree, the project's instructions win. For how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder. Its rules are the default: where the project says something else about a point, the project wins on that point.
 
 The other skills of this set sit beside this one: `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../address-feedback/SKILL.md`, seen from this file's folder. Not every one can be called by name. Where a step says to run one, read that file and follow it. `../shared/` holds what more than one of them uses.
 
