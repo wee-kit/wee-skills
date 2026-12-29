@@ -11,7 +11,7 @@ One issue is one outcome, small enough for one branch and one pull request.
 
 Create an issue only when the user asked for one. A problem you noticed yourself is something you propose in your reply, not something you file.
 
-**The tracker** is where the project's issues live. Use the command-line tool or the connector your session has for it. For GitHub, `github.md` in this folder has the commands.
+**The tracker** is where the project's issues live. Use the command-line tool or the connector your session has for it. For GitHub, `../shared/github.md`, seen from this file's folder, has the commands.
 
 ## 1. Understand what is asked
 

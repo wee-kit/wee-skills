@@ -1,6 +1,6 @@
 # Reviewer checklist
 
-Each line is a kind of defect that independent reviewers found on real pull requests. They hold for any language. Probe each one with a real input before you report it. A project can keep a checklist of its own for the kinds of defect its reviews find: read that one too.
+Each line is a kind of defect that independent reviewers found on real pull requests. They hold for any language. Show each one before you report it: with a real input where it is about behaviour, with the line itself where it is about a name, a place or a sentence. A project can keep a checklist of its own for the kinds of defect its reviews find: read that one too.
 
 ## Values and text
 
@@ -43,6 +43,8 @@ Each line is a kind of defect that independent reviewers found on real pull requ
 
 ## Documentation
 
-- A documentation page in the repository that the diff makes false, or something a reader can now observe that no page states: a command, a setting, a status, an error, a default. Search the documentation for each public name the diff adds, renames or removes. A page needs the rule, not each case of it.
-- A sentence the diff adds to a documentation page that its reader cannot observe or would not act on: how something is stored inside, the order of internal steps, an edge case that takes unusual input, a case that follows from a rule the page already states, the reason for a rule its reader never meets. Read the lines the diff adds to the documentation, and name for each such sentence the home it should have: a comment at the code or a test.
-- A page that promises more than the code does, in a sentence the diff added. The smallest fix says less. It adds the exception to the page only if the reader meets it in normal use.
+Where the project keeps documentation, read `../shared/documentation.md`, seen from this file's folder. It says when a page must change and what a page holds.
+
+- A documentation page in the repository that the diff makes false, or something a reader can now observe that no page states. Search the documentation for each public name the diff adds, renames or removes.
+- A sentence the diff adds to a page that the page should not hold: its reader cannot observe it or would not act on it. Read the lines the diff adds to the documentation, and name for each such sentence the home it should have: a comment at the code or a test.
+- A page that promises more than the code does, in a sentence the diff added. The smallest fix says less.

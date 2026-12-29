@@ -43,10 +43,14 @@ Otherwise one line per type or rule, answering what the reviewer should look at:
 
 ## How it was verified
 
-<!-- Commands run, with results. Also what you probed beyond the tests (empty input, other line
-endings, huge input) with a throwaway example you then deleted.
+<!-- Commands run, with results. A check that could not run here, or that fails the same way on
+the base branch: the command, what it printed, and why it is not this branch.
+The list of mutations: what you broke, which test failed.
+Also what you probed beyond the tests (empty input, other line endings, huge input) with a
+throwaway example you then deleted.
 One line on what else uses the code you changed, and whether it still works.
-Then what the independent review found, what you applied, each finding you skipped with the
-reason, and each commit of fixes to the code that no reviewer read.
+Then the independent review: how many rounds ran, what each found, what you applied, each
+finding you did not apply with the reason, and each commit of fixes to the code that no
+reviewer read.
 Last, the documentation: the pages this pull request changes, each page outside the repository
 that is now outdated with what on it is no longer true, or "no docs change" and why. -->

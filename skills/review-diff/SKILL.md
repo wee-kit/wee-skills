@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The author cannot see their own blind spots. A review counts only when the reader did not see your reasoning. Give each reviewer the things listed below and nothing else. Do not tell them what you think is right or what you already checked.
 
-Words used here: **the base branch** is the branch the pull request will target. **Acceptance criteria** are the issue's lines that say when it is done. **The checks** are the project's format, lint and test commands.
+Words used here: **the base branch** is the branch the pull request will target. **Acceptance criteria** are the issue's lines that say when it is done. **The checks** are the project's format, lint and test commands. **Text** is comments and documentation pages. A line of code, a test, a message the program prints, a comment that a tool reads, and a text file that a program or an agent reads, such as configuration or a prompt, are **code**.
 
 ## Before you start anyone
 
@@ -17,7 +17,12 @@ Words used here: **the base branch** is the branch the pull request will target.
 
 ## Reviewers
 
-Start three subagents in parallel, each with one angle. A change with no code (docs, configuration) gets one reviewer with angle B. If your tool can limit a subagent to read-only tools, do so.
+Start three subagents in parallel, each with one angle. Two kinds of change get one reviewer:
+
+- A change that is only text: angle B.
+- A code change of a few lines, of the size that you write yourself and do not hand to an implementer: all three angles, which it takes one after another.
+
+If your tool can limit a subagent to read-only tools, do so.
 
 Reviewers run on your own model and at your own effort, where the tool lets you set them. One exception: if you run on a frontier-class model (Fable, Astra or an equivalent), they run one tier lower, on a higher-tier model (Opus, Sol or an equivalent). No reviewer runs on a frontier-class model unless the user said so. If the tool does not let you choose a model, leave the choice to the tool.
 
@@ -27,7 +32,7 @@ Each prompt has exactly these:
 2. The diff command: `git diff <remote>/<base branch>...HEAD`.
 3. Where the issue is, if there is one.
 4. The intent: the acceptance criteria.
-5. The angle (below).
+5. The angle (below), or all three for a change of a few lines.
 6. The checklist: `<absolute path of this folder>/checklist.md`, and the project's own reviewer checklist if it has one.
 7. The author's list of mutations (what was broken, which test failed), or that there is none. It is the one thing you say about what was already checked.
 
@@ -35,36 +40,49 @@ Angles:
 
 - **A. Break the intent.** Try to make the change fail each acceptance criterion, with real inputs run against the real code: an input the change should refuse and accepts, the same data in another order giving another output, a case the issue names that the diff does not cover. Then the edges of what the diff handles: empty, huge, listed twice, the item itself, an item that belongs to someone else, and for text LF and CRLF, a byte-order mark and control characters. A round trip of everything that is saved: save it, load it, compare.
 - **B. Rules and names.** The project's instructions for code and tests, rule by rule, and the shared code conventions that `reviewer.md` names, apart from a rule that the project contradicts. Names, where each new file and each new function lives (go through them one by one, and look at what each caller passes), one home per rule, closed sets checked on the way in and not passed on as free text, text forms that do not read back, public items with no caller, errors that tell what to do. Claims in commit messages and comments, and every place the diff departs from the issue's text. The lines the diff adds to documentation: would the page's reader act on each?
-- **C. Tests and storage fit.** Can each test fail? Break the code and see, with your own mutations for every branch, sort key and tie-break the diff adds. The author has run the mutations they listed, so do not run those again. Read the list for a class of bug it leaves out, and run a listed mutation only when the test it names looks as if it could not fail that way. Does each random test's generator draw every value of the closed sets it uses? Only when the diff touches storage, a wire format or a migration: is anything saved that cannot be loaded back, and does it work on every database and platform the project supports, with several processes at once, and with the previous release still running? Otherwise say that part does not apply.
+- **C. Tests and storage fit.** Can each test fail? Break the code and see, with your own mutations for every branch, sort key and tie-break the diff adds, and for each class of bug that the author's list leaves out. `reviewer.md` says when a listed mutation is run again. Does each random test's generator draw every value of the closed sets it uses? Only when the diff touches storage, a wire format or a migration: is anything saved that cannot be loaded back, and does it work on every database and platform the project supports, with several processes at once, and with the previous release still running? Otherwise say that part does not apply.
 
 If your tool has no subagents, do the three passes yourself, one after another, each the way `reviewer.md` says. A later round is then one more pass of your own, on the fixes, for the three things that "In a later round" of `reviewer.md` names. Write each pass's findings into a list before you fix anything, and read the diff fresh each time. The reader still knows your reasoning, so say in the pull request body that the review was done by the author alone.
 
 ## What comes back
 
-Each reviewer returns a list. Every finding has a severity, a file and line, a failing example with the probe that shows it (test code or a command, so that you can run it again), and the smallest fix. `reviewer.md` says what each severity means. Do not lower one because another layer would stop the input, and do not close a blocker about an acceptance criterion with a comment. If you disagree with it, the pull request says it is part of the issue, not that it closes it, and your final reply says why. A finding without a probe is a guess: ask for the probe or drop it.
+Each reviewer returns a list. Every finding has a severity, a file and line, its evidence and the smallest fix. `reviewer.md` says what each severity means.
+
+- For a finding about behaviour, the evidence is a failing example with the probe that shows it: test code or a command, so that you can run it again. Without a probe it is a guess. Ask the reviewer for the probe, if your tool lets you continue a subagent. If it does not, do not apply the finding, and list it with those you did not apply.
+- For a finding about a name, a place, a rule written twice or a sentence, the evidence is the line itself with the rule it breaks, and the search that finds the other copy where there is one.
+
+Do not lower a severity because another layer would stop the input, and do not close a blocker about an acceptance criterion with a comment. If you disagree with it, the pull request says it is part of the issue, not that it closes it, and your final reply says why.
 
 ## What you do with it
 
 The review runs in rounds, four at most. The first round is the reviewers above, on the whole diff. Each later round is one reviewer that checks the fixes of the round before it, and nothing else ("Later rounds" below). The review is over when a round leaves you no code to fix.
 
-Text means comments and documentation pages here. A line of code, a test, a message the program prints, a comment that a tool reads, and a text file that a program or an agent reads are code.
-
 What you fix depends on the round:
 
 - **Rounds 1 and 2:** every blocker and should-fix.
-- **Round 3:** every blocker. A should-fix only if its fix changes nothing but text. Every other finding goes to the owner (point 6).
-- **Round 4:** nothing. It runs only when the fixes of the third round changed code, and it says whether they hold. Everything it finds goes to the owner.
+- **Round 3:** every blocker. A should-fix only if its fix changes nothing but text. Every other finding goes to the owner.
+- **Round 4:** nothing. It runs only when the fixes of the third round changed code, and it says whether they hold. Everything it finds goes to the owner. One thing you still do: where it shows that a fix of the third round broke something, take that fix out again, in a commit of its own, and say that its blocker is open.
 
-1. Decide first which problems of point 7 you fix in this round: they count as its fixes. If the round then leaves nothing that you fix, the review is over: go to point 5. Otherwise fix it, apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, not by adding the exception to the page, unless its reader meets the exception in normal use.
-2. Before the fixes are committed, the checks that the project's hook does not run pass, and whoever wrote a fix reads each comment, message and documentation line it adds or changes against the code. Each says what the code does, and no more. Most of what a later round finds is such a line.
-3. Run the reviewers' probes again on the fixes, once, before you commit them. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: take the failed fix out, and say in the pull request body and in your final reply that the finding is open. Then go on to point 4.
-4. If the fixes changed only text, the review is over: they cannot break the code. Go to point 5. If they changed code, start the next round, as "Later rounds" says, and go back to point 1 with what it found.
-5. A blocker about an acceptance criterion that is still open when the review is over means the pull request is part of the issue, not that it closes it.
-6. Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, findings your fix did not close, the should-fix findings of the third round that needed a change to the code, and everything the fourth round found. Do not drop one silently.
-7. Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only if it is in the files the task touches and small next to the task, and only in the first or the second round, in a commit of its own. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them.
-8. Check the author's mutation list against what the reviewers found. A mutation a reviewer says survives means the test cannot fail. It is a should-fix, and the round decides what you do with it, as for any other.
+Each round goes in this order:
+
+1. **Sort what came back.**
+   - Check the author's mutation list against what the reviewers found. A mutation that a reviewer says survives means the test cannot fail. It is a should-fix, and the round decides what you do with it, as for any other.
+   - Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only in the first or the second round, in a commit of its own, and only inside a guard. If you run this file from `work-on-issue`, the guard is step 6 of `../work-on-issue/SKILL.md`, with its boundary and its budget. If you run it alone, the problem is in the files the diff changes and small next to the diff. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them. The ones you fix here count as fixes of the round.
+   - If the round then leaves nothing that you fix, the review is over: go to "When the review is over".
+2. **Fix.** Keep the fixes apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, as `../shared/documentation.md` says.
+3. **Check the fixes before they are committed.** Whoever writes the fixes does this, you or an implementer. An implementer makes the commit itself, so its brief carries the findings with their probes and asks for all three:
+   - The checks that the project's hook does not run pass.
+   - Each comment, message and documentation line that a fix adds or changes is read against the code. Each says what the code does, and no more. Most of what a later round finds is such a line.
+   - The reviewers' probes run again on the fixes, once. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: the failed fix stays out of the commit, and the finding is open.
+4. **Go on or end.** If the fixes changed only text, the review is over: they cannot break the code. If they changed code, start the next round, as "Later rounds" says, and go back to point 1 with what it found.
 
 Every fix to the code is checked by the round after it, and there is no fifth round. Whatever is still open goes to the owner, not into another round.
+
+## When the review is over
+
+- A blocker about an acceptance criterion that is still open means the pull request is part of the issue, not that it closes it.
+- Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, findings your fix did not close, findings about behaviour that came without a probe, the should-fix findings of the third round that needed a change to the code, and everything the fourth round found. Do not drop one silently.
+- A fix that you took out after the fourth round leaves a commit that no reviewer read. Name it there too.
 
 ## Later rounds
 
@@ -73,7 +91,7 @@ A later round does not review the change afresh. It checks that the fixes of the
 1. As its first line: `Read <absolute path of this folder>/reviewer.md before anything else.`
 2. That this is a later round, and the diff command for the fixes only: `git diff <commit before these fixes>..HEAD`.
 3. Where the issue is, if there is one, and the intent: the acceptance criteria.
-4. The findings that these fixes answer, as the reviewers wrote them, each with its probe. For a problem of point 7 that you fixed, a line on what it was.
+4. The findings that these fixes answer, as the reviewers wrote them, each with its probe. For a problem that this diff did not cause and that you fixed, a line on what it was.
 
 Do not say how you fixed a finding, and do not say that you think it is closed.
 

@@ -23,9 +23,8 @@ Write the description for a person who has not read the code: plain words, with 
 - End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `../shared/github.md`, seen from this file's folder, has the recipe for GitHub.
 - Delete every placeholder comment, and every heading with nothing under it.
 - Say that the pull request closes the issue only when every acceptance criterion is met. Otherwise say it is part of the issue.
-- Under "How it was verified" give the commands with their results, the list of mutations (what you broke, which test failed), one line on how many rounds the independent review ran, what it found and what you applied, or that none was run, every finding you did not apply, with the reason, and each commit of fixes to the code that no reviewer read.
-- "Beyond the issue" lists each problem you fixed that the issue did not name, with its commit. Follow-ups you propose and things you only noticed do not go in the body. They go in your final reply (step 3).
-- The full account of each decision goes in your final reply (step 3).
+- "How it was verified" takes everything that its placeholder lists. If no independent review was run, say so.
+- Follow-ups you propose, things you only noticed and the full account of each decision do not go in the body. They go in your final reply (step 3).
 
 The title follows the project's convention. If it has none, use `type(scope): subject`.
 
@@ -43,8 +42,8 @@ Start with one line: the pull request's address, and whether it closes the issue
 
 Then these lists, in this order. Leave out a list that has nothing in it. Inside a list, the line that matters most comes first.
 
-1. **Not done.** Each acceptance criterion that is not met, each check that fails, and each review finding you did not apply, with the reason. Each commit of fixes to the code that no reviewer read, such as a fix made after the review was over. Also the issue's state, if you could not move it.
-2. **Decided.** Each decision you took, product questions first: the question, what you chose, the alternative, and what it costs if you are wrong. Then explain it, in two to four full sentences: what in the work raised the question, and why you chose this over the alternative. The reader has not followed your work and does not know the code, so a title with a few labelled fragments is not enough. They should be able to agree or disagree without asking you anything. Say where each is recorded and which commit to revert to undo it. A recorded decision you think should change goes here too: you did not change it.
+1. **Not done.** Each acceptance criterion that is not met, each check that fails or could not run, and each review finding you did not apply, with the reason. Each commit of fixes to the code that no reviewer read, such as a fix made after the review was over. Also the issue's state, if you could not move it.
+2. **Decided.** Each decision you took, product questions first: the question, what you chose, the alternative, and what it costs if you are wrong. Then explain it, in two to four full sentences: what in the work raised the question, and why you chose this over the alternative. The reader has not followed your work and does not know the code, so a title with a few labelled fragments is not enough. They should be able to agree or disagree without asking you anything. Say where each is recorded and how to undo it: the commit to revert where the decision has a commit of its own, otherwise the lines to change. A recorded decision you think should change goes here too: you did not change it.
 3. **Proposed follow-ups.** Each follow-up you would open, not opened, and that no open issue already covers (search the tracker first; one that an issue covers goes under "Also noticed", with a link to the issue): a title, why it matters, why it is not in this pull request, what you would do about it, and what that costs or risks. The owner decides which become issues. Also each note you left on another issue.
 4. **Beyond the issue.** Each problem you fixed that the issue did not name: what it was, why it is a problem, and its commit.
 5. **Outdated docs elsewhere.** Each documentation page outside the repository that the change made outdated: where it is, what on it is no longer true, and what it should say. You did not change them.
@@ -60,4 +59,5 @@ The reply is for the person in front of you. Everything a later session needs is
 This holds for every push to the branch, the first one and each later one. The one exception is unfinished work that you push to hand it over, as "If you cannot finish" in `../work-on-issue/SKILL.md` says: it is pushed also when a check fails.
 
 - Do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them.
+- A check stops the push only when the branch makes it fail. One that cannot run in this session, because a service or a tool is not there, or that fails the same way on the base branch, does not stop it. Change no code to get around such a check, and never skip, disable or weaken it. Show which of the two it is: the command and what it printed, on the branch, and for a failure also on the base branch. The pull request says so under "How it was verified", and the final reply under "Not done".
 - Push new commits and never rewrite what is pushed, so that whoever read it sees what changed since they looked.

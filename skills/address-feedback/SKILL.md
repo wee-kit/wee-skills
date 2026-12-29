@@ -1,13 +1,15 @@
 ---
 name: address-feedback
-description: Use when the user answers your handoff, or reviews a pull request or other finished work of yours, in the chat, with changes they want, questions, or both ("rename X, drop follow-up 2, and why did you choose Y?"). Answers the questions first and changes nothing, lists each request and decision in a numbered plan, and waits for the user's go. Applies the plan at once only when the message leaves nothing open. Not for a review that arrives as an event of the pull request.
+description: Use when the user answers your handoff, or reviews a pull request or other work that you handed over as finished, in the chat, with changes they want, questions, or both ("rename X, drop follow-up 2, and why did you choose Y?"). Answers the questions first and changes nothing, lists each request and decision in a numbered plan, and waits for the user's go. Applies the plan at once only when the message leaves nothing open. Not for a review that arrives as an event of the pull request.
 ---
 
 # Address feedback
 
 The user has read your handoff, the pull request and the docs changes. Now they tell you what they want changed and ask what they want to know. An answer takes a minute, and the changes can take an hour. An answer can also change what they ask for. So the answers come first, and the changes wait until nothing is open. Then everything is applied in one round.
 
-The project's rules for code and tests are in its own instructions. Where they and this file disagree, the project's instructions win. For how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder. Its rules are the default: where the project contradicts one of them, in its instructions, its linter or its existing code, the project wins on that point.
+This file is for work that you handed over as finished: a handoff, or another task that you reported as done. A correction in the middle of a task is not feedback on finished work: do what the user says there, without this file.
+
+The project's rules are in its own instructions. They win over this file on how code and tests are written, which commands check a change, and how a commit is named. The order of this file, with its wait for the user's go, and its "Do not" list hold in every project. For how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder. Its rules are the default: where the project contradicts one of them, the project wins on that point.
 
 The other skills of this set sit beside this one: `../work-on-issue/SKILL.md`, `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../create-issue/SKILL.md`, seen from this file's folder. Where a step names one, read that part of the file and follow it.
 
@@ -70,7 +72,8 @@ A line keeps its number for the whole conversation, and a new line takes the nex
 Sort it as in step 1. Put new requests and decisions into the plan, settle what the user's answers settle, and answer new questions. Then:
 
 - **The user says go,** in any words ("go", "apply it", "do it"). Apply what your last line said a go applies, and each line that this message adds or settles and that is not open. Leave out the lines that it drops or holds. If the message also has a new question, the go still holds: write the answer first and send it before you start the work, so that the user reads it while you work. Hold back only the lines that the question is about.
-- **The message leaves nothing open, and no hold covers everything.** It has no new question, and it settles everything that was open. Apply, as in step 2, without the lines that are held. If that leaves nothing to apply, change nothing, and say in a line what is still held. A message that only takes note of your answers ("ok, makes sense") is such a message. It is not a yes to a proposal: without a go, apply a proposal only if the message says yes to it.
+- **The message has no go, but it tells you to work, and it leaves nothing open.** It settles a line that was open or adds a request, it has no new question, and no hold covers everything. Apply, as in step 2, without the lines that are held. If that leaves nothing to apply, change nothing, and say in a line what is still held. Without a go, apply a proposal only if the message says yes to it.
+- **The message only takes note of your answers** ("ok, makes sense", "thanks"). It settles nothing and asks for nothing, so it is not a go. Apply nothing, and reply with one line that says what a go will apply.
 - **Something is still open, or a hold covers everything** and the message has no go. Apply nothing. Reply again as above, and wait.
 
 A line that still waits is not applied by a go. Name it in the reply of step 5, with each proposal that you did not apply.
@@ -82,8 +85,8 @@ Everything in one round, so that the round is one commit for the code and one fo
 - **Who writes it.** A change of a few lines you make yourself. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says, on the model that its "Models" section names. The brief has the lines of the plan word for word, without your reasons against them. You read the whole diff before you push: you answer for it.
 - **Tests.** A change of behaviour changes its test, or gets one.
 - **A decision that the user reversed.** Change the code and the place where the decision is recorded, in the same round. A record that still gives the old choice is a bug.
-- **Docs.** Step 5 of `../work-on-issue/SKILL.md` says when a page must change and what goes on it.
-- **The tracker.** A follow-up that the user takes becomes an issue, written as `../create-issue/SKILL.md` says. A note for another issue is a comment on that issue.
+- **Docs.** `../shared/documentation.md` says when a page must change and what goes on it, and step 5 of `../work-on-issue/SKILL.md` what you do with a page in the repository and with one outside it.
+- **The tracker.** A follow-up that the user takes becomes an issue, written and created as steps 2, 4 and 5 of `../create-issue/SKILL.md` say. Its other steps do not hold here: the user already said that they want the issue, and you do not stop after it. Its link goes into the reply of step 5. A question that the file would have you ask the user before you create the issue makes this a line that does not work as planned (below). A note for another issue is a comment on that issue.
 - **A line that does not work as planned.** If a change turns out to be much larger than its line in the plan says, or to break something else, do not improvise. Leave that line out, finish the others, and report it.
 - **Review.** A round that changed code is reviewed before the push, also when the change is a few lines of your own. Run `../review-diff/SKILL.md` on the round's commits, with these differences:
   - The reviewers' diff command is `git diff <the commit before the round>..HEAD`, not the diff against the base branch. They review what the round changed, not the whole pull request again.
@@ -91,7 +94,7 @@ Everything in one round, so that the round is one commit for the code and one fo
   - A problem that the round did not cause is not fixed in it, also not a small one: the user's go did not cover it. It goes into the reply of step 5 as a proposal.
   - Where that file names the pull request body and your final reply, it means the pull request description and the reply of step 5.
 
-  A round that changed only text, as that file defines text, gets no review: it cannot break the code.
+  A round whose code is a few lines that you wrote yourself gets the one reviewer with all three angles, as that file says for a change of that size. A round that changed only text, as that file defines text, gets no review: it cannot break the code.
 - **Checks and push.** Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says.
 - **The pull request description.** Correct each line that the round made false. If the user changed an acceptance criterion, say so there, with the old and the new form. Add a line on the round's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that is still open.
 
@@ -107,11 +110,11 @@ Then end the turn. The user's next message is handled the same way, from step 1.
 
 ## Without a pull request
 
-The same order holds for any finished work that the user reviews in the chat: answer, plan, wait, apply. What step 4 says about the pull request and the tracker applies only where there is one. Commit only where the work is already committed, and push only where it is already pushed. New code is reviewed there too. Where the round is not committed, no git command shows what it changed: before the round, copy the files that it will change to a folder outside the repository, and give the reviewers of each review round a diff against that copy.
+The same order holds for any finished work that the user reviews in the chat: answer, plan, wait, apply. What step 4 says about the pull request and the tracker applies only where there is one. Commit only where the work is already committed, and push only where it is already pushed. New code is reviewed there too. Where the round is not committed, no git command shows what it changed: before the round, copy the files that it will change to a folder outside the repository, and give the reviewers of each review round a diff against that copy. Tell them that the change is not committed, so that they copy the working tree for their probes.
 
 ## Do not
 
 - Do not apply a part of the plan while a question is open, also not the part that looks safe, unless the user said go. One round is cheaper than two, and an answer may change that part.
-- Do not ask for a go when nothing is open and no hold covers everything. The user's message was the go.
+- Do not ask for a go when a message with requests leaves nothing open and no hold covers everything. That message was the go.
 - Do not take a go as a yes to more than your last line named and the message itself adds or settles: not to a line that still waits, and not to a change that you thought of after it.
 - Do not merge, and do not turn on auto-merge. The owner merges.
