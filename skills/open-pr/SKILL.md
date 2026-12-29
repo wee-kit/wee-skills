@@ -12,7 +12,7 @@ Words used here: **the host** is where the repository and its pull requests live
 
 ## 1. The description
 
-The description follows `pull-request-template.md` in this folder, with every section in its order. Use it also when the project has a template of its own. Read it now; do not write it from memory.
+The description follows `pull-request-template.md` in this folder, with every section in its order. Use it also when the project has a template of its own. If the project's instructions ask for that one, still use this one, and say so in your final reply. Read it now; do not write it from memory.
 
 If you open the pull request with a shell command, write the body to a file and pass the file, never a quoted argument: the backticks, `$` signs and line breaks of a description break shell quoting. Keep the file outside the repository, so that it is never committed.
 

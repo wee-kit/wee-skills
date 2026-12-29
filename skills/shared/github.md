@@ -83,10 +83,10 @@ gh api 'repos/{owner}/{repo}/issues?state=all&per_page=100' --jq '.[] | select(.
 
 ## Choosing the next issue
 
-The open issues, oldest first, each with its labels, milestone, assignees and type:
+The open issues, oldest first, each with its status, labels, milestone, assignees and type:
 
 ```
-gh api 'repos/{owner}/{repo}/issues?state=open&sort=created&direction=asc&per_page=100' --jq '.[] | select(.pull_request | not) | "\(.number) \(.title) [\([.labels[].name] | join(", "))] milestone=\(.milestone.title // "none") assigned=\([.assignees[].login] | join(",")) type=\(.type.name // "none")"'
+gh api 'repos/{owner}/{repo}/issues?state=open&sort=created&direction=asc&per_page=100' --jq '.[] | select(.pull_request | not) | "\(.number) \(.title) status=\(.status.name // "none") [\([.labels[].name] | join(", "))] milestone=\(.milestone.title // "none") assigned=\([.assignees[].login] | join(",")) type=\(.type.name // "none")"'
 ```
 
 "Issue state" below reads an issue's state, and "The pull request of another issue" says whether it has an open pull request.
@@ -103,6 +103,14 @@ The milestones with their due dates:
 
 ```
 gh api 'repos/{owner}/{repo}/milestones?per_page=100' --jq '.[] | "\(.number) \(.due_on // "no date") \(.title)"'
+```
+
+The claim. The first command prints the ID of your comment. The second lists the comments in the order they were made, so that you see whether another claim stands before yours. The third takes your comment back:
+
+```
+gh api -X POST repos/{owner}/{repo}/issues/N/comments -f body='TEXT' --jq .id
+gh api 'repos/{owner}/{repo}/issues/N/comments?per_page=100' --jq '.[] | "\(.id) \(.created_at) \(.user.login) \(.body)"'
+gh api -X DELETE repos/{owner}/{repo}/issues/comments/COMMENT_ID
 ```
 
 ## Creating an issue
@@ -176,7 +184,7 @@ gh api 'repos/{owner}/{repo}/pulls/PR_NUMBER/comments?per_page=100' --jq '.[] | 
 gh api 'repos/{owner}/{repo}/issues/PR_NUMBER/comments?per_page=100' --jq '.[] | "\(.id) \(.user.login) \(.author_association) \(.body)"'
 ```
 
-What a person may do in the repository, where the word above does not settle it. It prints `admin`, `write`, `read` or `none`:
+The word does not say what a person may do: a `MEMBER` or a `COLLABORATOR` can be read-only. This prints it, as `admin`, `write`, `read` or `none`:
 
 ```
 gh api repos/{owner}/{repo}/collaborators/LOGIN/permission --jq .permission

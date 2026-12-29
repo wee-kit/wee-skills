@@ -38,19 +38,24 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 1. **Scope.** If the user named a group ("the next one in the 1.2 milestone", "the next bug"), only that group counts. Otherwise every open issue of the tracker does.
 2. **Candidates.** An open issue is a candidate unless one of these holds:
    - Work on it has started: its state says so, a comment from an agent says so, or it has an open pull request.
-   - It is assigned to someone other than the user, as far as you can tell.
+   - It is assigned to someone, unless you know that this is the user.
    - Its state or a label says that it is not to be worked on yet: a draft, blocked, on hold, waiting for a decision.
    - It is not a piece of work: an issue that only groups others, a question, a discussion.
-3. **Ready.** A candidate is ready when every issue it depends on is merged or has an open pull request, on which step 2 then builds. Read what a candidate depends on from its "Depends on" part and from the tracker's own links between issues.
+3. **Ready.** A candidate is ready when step 2 ("Branch") can start on it without waiting and without asking. Every issue it depends on is merged, or those that are not merged have open pull requests: one of them, or several that are stacked on each other. Read what a candidate depends on from its "Depends on" part and from the tracker's links that say one issue blocks another. A link to a parent issue is not such a link.
 4. **Order.** Among the ready candidates, the first of these that tells two apart decides:
-   1. The tracker's own order, where it has one: a priority, a state that means next ("Todo") before one that means later ("Backlog"), the earlier milestone, the position under a parent issue or on a board.
+   1. The tracker's own order, where it has one, in this order: a priority, then a state that means next ("Todo") before one that means later ("Backlog"), then the earlier milestone, with an issue that has none last, then the position under a parent issue or on a board.
    2. One whose dependencies are all merged comes before one that builds on an open pull request.
    3. The one that more open issues wait for.
    4. The lowest number: the issues of a breakdown are created in the order to work on them.
-5. **Claim it** before you read on, so that a second session that chooses at the same moment passes it over. Do now what the last two points of "Make the branch" in step 2 say: the state, or the comment where the tracker shows none.
-6. Tell the user in a line or two which issue you took and why it came first, and each issue that the order put before it and that you passed over, with the reason. Do not wait for an answer. Go on with step 1.
+5. **Claim it** before you read on. A second session may choose at the same moment, and the order gives it the same issue.
+   - Read the issue's state and its comments once more. If work on it has started by now, choose again without it.
+   - Comment on the issue that you take it, and move it to the state that means work has started, as "Moving an issue" in `../shared/tracker.md` says.
+   - Then read the comments again. If another session's comment that it takes the issue stands before yours, the issue is theirs. Take your comment back: delete it, or say in a second comment that you do not take the issue. Leave the state as it is, and choose again without that issue.
+6. Tell the user in a line or two which issue you took and why it came first, and each issue that would have come before it but is not ready, with what it waits for. Do not wait for an answer. Go on with step 1 ("Read").
 
 If no candidate is ready, do not start one and do not wait: tell the user what each candidate waits for, and stop. If there is no candidate, say so. For GitHub, "Choosing the next issue" in `../shared/github.md` has the commands.
+
+If step 1 shows, before you made a branch, that you cannot work on the issue after all, give it back: move it to the state it had, take your comment back, tell the user why, and choose again without it.
 
 ## 1. Read
 
@@ -92,6 +97,7 @@ If the branch you built on gets new commits while you work, take them into yours
 - Stage exact paths with `git add <path>`, never `git add -A`.
 - Move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../shared/tracker.md` says. The state tells a second session not to start the same work, so do not comment that you started.
 - Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, also say so in the chat at once, in a line, with the command that was refused. Then go on.
+- An issue that you claimed when you chose it is already moved, and has your comment. Only where it does not show that state, add a comment with the branch name.
 
 ## 3. Product questions
 
@@ -177,7 +183,9 @@ These hold from step 3 on. They are not a step of their own.
 
 ## If you cannot finish
 
-Push the branch and comment on the issue: what is done, what is left, and what the next session must know. Say the same in your final reply, with the branch. If a hook keeps you from committing, for a reason that is not in your work, do not skip it: the work stays uncommitted in this session, and the comment and your final reply say which check it is, what it printed, and that the work is not on the branch. Leave the issue in the state it is in. Do not open a pull request for work that fails a check because of the branch. A check that cannot run in this session, or that fails the same way on the base branch, does not stop the pull request: "Before a push" in `../open-pr/SKILL.md` says what to do with it.
+Push the branch and comment on the issue: what is done, what is left, and what the next session must know. Say the same in your final reply, with the branch. Leave the issue in the state it is in. Do not open a pull request for work that fails a check because of the branch.
+
+A check that cannot run in this session, or that fails the same way on the base branch, does not stop the pull request: "Before a push" in `../open-pr/SKILL.md` says what to do with it. The exception is such a check in a hook that keeps you from committing. Do not skip the hook. The work then stays uncommitted in this session, and the comment and your final reply say which check it is, what it printed, and that the work is not on the branch.
 
 ## Do not
 
