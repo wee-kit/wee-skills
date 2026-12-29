@@ -95,9 +95,8 @@ If the branch you built on gets new commits while you work, take them into yours
 - Use the name these rules give also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
-- Move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../shared/tracker.md` says. The state tells a second session not to start the same work, so do not comment that you started.
+- An issue that you claimed when you chose it is already moved: skip this point. Otherwise move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../shared/tracker.md` says. The state tells a second session not to start the same work, so do not comment that you started.
 - Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, also say so in the chat at once, in a line, with the command that was refused. Then go on.
-- An issue that you claimed when you chose it is already moved, and has your comment. Only where it does not show that state, add a comment with the branch name.
 
 ## 3. Product questions
 

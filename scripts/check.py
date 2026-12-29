@@ -35,7 +35,7 @@ NUMBERS = r"(\d+(?:(?:, | and )\d+)*)"
 STEPS_OF_FILE = re.compile(rf"\b[Ss]teps? {NUMBERS} of `({PATH})`")
 # "its step 3" is a step of the file that the same line names last before it.
 ITS_STEP = re.compile(rf"\bits [Ss]teps? {NUMBERS}")
-STEPS_IN_SAME_FILE = re.compile(rf"(?<!its )\b([Ss]tep|[Pp]oint)s? {NUMBERS}\b(?! of [`\"])")
+STEPS_IN_SAME_FILE = re.compile(rf"(?<!its )\b([Ss]tep|[Pp]oint)s? {NUMBERS}\b(?!(?:, | and )\d)(?! of [`\"])")
 POINT_OF_STEP = re.compile(r"\b[Pp]oint (\d+) of step (\d+)\b(?! of `)")
 POINT_OF_HEADING = re.compile(rf'\b[Pp]oint (\d+) of "([^"\n]+)" in `({PATH})`')
 
