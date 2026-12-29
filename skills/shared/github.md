@@ -1,6 +1,6 @@
 # GitHub
 
-Commands for `open-pr` when the host is GitHub and the session has the `gh` command-line tool.
+Commands for `work-on-issue` and `open-pr` when the host is GitHub and the session has the `gh` command-line tool.
 
 `gh pr create` and `gh issue view` use GitHub's GraphQL API, which some sandboxes refuse. The commands below use `gh api` (REST), which works in both. Type `{owner}/{repo}` literally: `gh api` fills both in from the git remote.
 

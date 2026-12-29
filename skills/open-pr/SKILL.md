@@ -20,7 +20,7 @@ Before you write, search for the callers of everything the diff changes. Then "W
 
 Write the description for a person who has not read the code: plain words, with a link where the reader should look. Then:
 
-- End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `github.md` in this folder has the recipe for GitHub.
+- End each line of "Where to spend your review" with a link to that place in the diff, with the name as the link text, if the host can link into a diff. `../shared/github.md`, seen from this file's folder, has the recipe for GitHub.
 - Delete every placeholder comment, and every heading with nothing under it.
 - Say that the pull request closes the issue only when every acceptance criterion is met. Otherwise say it is part of the issue.
 - Under "How it was verified" give the commands with their results, the list of mutations (what you broke, which test failed), one line on how many rounds the independent review ran, what it found and what you applied, or that none was run, every finding you did not apply, with the reason, and each commit of fixes to the code that no reviewer read.
@@ -31,9 +31,9 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 ## 2. Push and open
 
-Before you push, do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
+Run the checks as "Before a push" below says. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `../shared/github.md` has the commands for GitHub.
 
-If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` lists them for GitHub. Then read the issue again and check that it shows the new state. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused. Never close the issue or move it to a state that means done: the merge does that, or the owner.
+If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review", as "Moving an issue" in `../shared/tracker.md` says. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused.
 
 ## 3. The final reply
 
@@ -51,4 +51,13 @@ Then these lists, in this order. Leave out a list that has nothing in it. Inside
 6. **Also noticed.** What you saw and neither fixed nor propose, one line each.
 7. **Done.** What now works, each with its evidence: a test name, or a command and its result.
 
+End with one line that says how to answer: the reader can send the changes they want and their questions in one message, and you answer the questions first and apply the changes when nothing is open, or when they say go. When they do, read `../address-feedback/SKILL.md`, seen from this file's folder, and follow it.
+
 The reply is for the person in front of you. Everything a later session needs is already in the repository, the issues or the pull request body. Then stop. Do not merge, do not turn on auto-merge, and do not wait for CI.
+
+## Before a push
+
+This holds for every push to the branch, the first one and each later one. The one exception is unfinished work that you push to hand it over, as "If you cannot finish" in `../work-on-issue/SKILL.md` says: it is pushed also when a check fails.
+
+- Do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them.
+- Push new commits and never rewrite what is pushed, so that whoever read it sees what changed since they looked.
