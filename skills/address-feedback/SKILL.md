@@ -7,7 +7,7 @@ description: Use when the user answers your handoff, or reviews a pull request o
 
 The user has read your handoff, the pull request and the docs changes. Now they tell you what they want changed and ask what they want to know. An answer takes a minute, and the changes can take an hour. An answer can also change what they ask for. So the answers come first, and the changes wait until nothing is open. Then everything is applied in one round.
 
-The project's rules for code and tests are in its own instructions. Where they and this file disagree, the project's instructions win.
+The project's rules for code and tests are in its own instructions. Where they and this file disagree, the project's instructions win. For how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder. Its rules are the default: where the project contradicts one of them, in its instructions, its linter or its existing code, the project wins on that point.
 
 The other skills of this set sit beside this one: `../work-on-issue/SKILL.md`, `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../create-issue/SKILL.md`, seen from this file's folder. Where a step names one, read that part of the file and follow it.
 

@@ -6,7 +6,7 @@ Each line is a kind of defect that independent reviewers found on real pull requ
 
 - A value that is saved but cannot be loaded back, or loads as a different value. Parse the saved text of every accepted input again: it must give the same value. Try a byte-order mark after a line break, not only at the start.
 - Text the code accepts and a later step refuses or drops: NUL and other control characters, Unicode line separators. A rule that holds inside a line but not at its ends.
-- A value whose text form is prose that no parser reads back. Whoever stores or sends it will store the prose. The stored text of a closed set has one home, next to its type.
+- A value whose text form is prose that no parser reads back. Whoever stores or sends it will store the prose. The stored text of a closed set has one home, next to its type or its list.
 - A limit checked at the wrong time. A stored value over a limit that was lowered later must still be readable. Check the limit on write, not on read.
 - A setting of zero or an empty value that makes an error message give advice that cannot work.
 

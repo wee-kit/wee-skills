@@ -8,7 +8,7 @@ Run the one test that a mutation or a probe needs, not all the checks: running t
 
 In the first round you get: a diff command, where the issue is, the intent (the acceptance criteria), an angle (A break the intent, B rules and names, C tests and storage fit), the path of one or more checklists, and the author's list of mutations or that there is none.
 
-1. Read the project's instructions for code and tests: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Read the checklists. Read the issue and the documents it names.
+1. Read the project's instructions for code and tests: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Read `../shared/code-conventions.md`, seen from this file's folder: its rules are the default, and the project wins on each point where it contradicts one of them. Read the checklists. Read the issue and the documents it names.
 2. Run the diff command. Read the changed code in full, not only the changed lines.
 3. Judge the diff against the intent first. For each acceptance criterion say whether the diff meets it, with the run that shows it.
 4. Then review from your angle. Run real inputs and mutations. Do not report what you only suspect.

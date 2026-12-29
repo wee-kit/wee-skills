@@ -35,7 +35,7 @@ Otherwise one line per type or rule, answering what the reviewer should look at:
 - Where it lives, and why there.
 - A new file, or a new function that stands on its own: why it is not in an existing file or
   on an existing type.
-- A value from a closed set (status, kind, scope): its own type, not free text.
+- A value from a closed set (status, kind, scope): its type, or the one list it is checked against, and where the check is.
 - Its rules sit next to it and are written once. Name the old copies you removed.
 - Names that you were unsure about, if any.
 - Public with no caller yet: say who will call it, or leave it out.
