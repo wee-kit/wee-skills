@@ -32,7 +32,7 @@ A request or a decision is open in two cases:
 - **You cannot apply it as it is written.** You do not know what it means, it names something that is not there, or it contradicts another one.
 - **It has a cost the user probably did not see.** It breaks an acceptance criterion, it reverses a decision that the project recorded before this pull request, or it breaks something that works now. Say which, and let the user confirm it. A decision that your handoff named is not such a cost: the user read it there, with what it costs, and may reverse it with a word.
 
-A message that tells you to wait, or says that more is coming ("don't start yet", "let me read the page again first"), keeps everything open, whatever else it has. Put its requests into the plan and wait.
+A message that tells you to wait, or says that more is coming ("don't start yet", "let me read the page again first"), holds the start. It is not a go, also when nothing in it is open: put its requests into the plan and wait. That does not make its lines open, so the user's later go applies them. If the same message also says go, the go wins. A hold on lines that it names ("go, but not 4 yet") holds only those lines.
 
 A request that you would only have done another way is not open. It is the user's call. If you have a reason against it that they may not know, give it in one line with the plan, and apply the request anyway.
 
@@ -63,7 +63,7 @@ Sort it as in step 1. Put new requests and decisions into the plan, settle what 
 
 - **The user says go,** in any words ("go", "apply it", "do it"). Apply what your last line said a go applies, and each line that this message adds or settles and that is not open. Leave out the lines that it drops. If the message also has a new question, the go still holds: write the answer first and send it before you start the work, so that the user reads it while you work. Hold back only the lines that the question is about.
 - **The message leaves nothing open.** It has no new question, it settles everything that was open, and it does not tell you to wait. Apply, as in step 2. A message that only takes note of your answers ("ok, makes sense") is such a message. It is not a yes to a proposal: without a go, apply a proposal only if the message says yes to it.
-- **Something is still open,** or the message tells you to wait. Reply again as above, and wait.
+- **Something is still open,** or the message holds the start and has no go. Reply again as above, and wait.
 
 A line that still waits is not applied by a go. Name it in the reply of step 5, with each proposal that you did not apply.
 
@@ -99,7 +99,7 @@ Then end the turn. The user's next message is handled the same way, from step 1.
 
 ## Without a pull request
 
-The same order holds for any finished work that the user reviews in the chat: answer, plan, wait, apply. What step 4 says about the pull request and the tracker applies only where there is one. Commit only where the work is already committed, and push only where it is already pushed. New code is reviewed there too: the reviewers' diff command is then the one that shows what the round changed, such as `git diff` for work that is not committed.
+The same order holds for any finished work that the user reviews in the chat: answer, plan, wait, apply. What step 4 says about the pull request and the tracker applies only where there is one. Commit only where the work is already committed, and push only where it is already pushed. New code is reviewed there too. Where the round is not committed, no git command shows what it changed: before the round, copy the files that it will change to a folder outside the repository, and give the reviewers of each review round a diff against that copy.
 
 ## Do not
 
