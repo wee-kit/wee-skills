@@ -20,7 +20,7 @@ Write a comment for the next reader of the code. It is not a record of what you 
 - Inside a function, comment only to say why, not what.
 - A test's name says what it checks. Comment in a test only what the name cannot say, such as why this input.
 - A rule that a page of the project's documentation states is held by a test and is not repeated in a comment: the comment points to the page. A rule or an edge case that is too small for a page is held by its test, and the comment keeps only the reason for it.
-- Why one piece of code has its shape is said in a comment at that code, not on a page. So is a decision that no page records: at the code that enforces it. A rule that code in more than one place must hold to, such as the order of locks, is stated once, on a page where the project has documentation, and each comment points to it.
+- Why one piece of code has its shape is said in a comment at that code, not on a page. So is a decision that no page records: at the code that enforces it. A rule that code in more than one place must hold to, such as the order of locks, is stated once: on a page if the project has one for the people who change its code, otherwise in a comment at one of those places. The other comments point to it.
 
 **Why:** a comment is neither compiled nor tested, so a long one goes out of date and nothing fails. And a reader who meets ten lines of comment skips the one that matters.
 
@@ -36,8 +36,10 @@ Write a comment for the next reader of the code. It is not a record of what you 
 |---|---|
 | works on a value of one of the project's types | with that type: a method where the type can have one, otherwise a function in the type's file |
 | builds one of the project's types | with that type: a constructor where the type can have one, otherwise a function in the type's file |
-| works on plain text, numbers or lists, or its callers do not hold a value of the type | a free function in the module of its concept, or a static one where the language has no free functions |
+| works on plain text, numbers or lists, or its callers do not hold a value of the type | a free function in the module of its concept |
 | is a step of a larger job, such as rendering a page or applying an edit | a free function in that job's file, even if it reads one of the project's types |
+
+Where the language has no free functions, a free function is a static one.
 
 ## One home per rule
 
