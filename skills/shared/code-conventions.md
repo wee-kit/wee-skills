@@ -1,6 +1,8 @@
 # Code conventions
 
-The rules for code that hold in any language, for the skills of this set that write code or review it. They are the default: follow each of them, also in a project that has rules of its own. Where the project says something else about a point, the project wins on that point, and the other rules still hold. The project says it in its instructions, in the settings of its linter, in the conventions of its language or in the code around yours. The names below show what a name says, not how it is spelled.
+The rules for code that hold in any language, for the skills of this set that write code or review it. They are the default: follow each of them, also in a project that has rules of its own. Where the project contradicts one of these rules, the project wins on that point, and the other rules still hold. A rule of the project that only adds to one of these does not switch it off: follow both. If the project wants a comment on every public function, write one, and the rules under Comments still say what goes in it.
+
+The project speaks through its instructions, the settings of its linter, the conventions of its language and the way the code around yours is consistently written. Where these disagree, its instructions come first. The names below show what a name says, not how it is spelled.
 
 Write plain code, not clever code. When a case is covered neither here nor by the project, choose the form that is easiest to read.
 
