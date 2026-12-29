@@ -1,6 +1,6 @@
 ---
 name: work-on-issue
-description: Use when the user tells you to work on, implement or fix an issue or a ticket ("work on #42"). Takes one issue from reading to an opened pull request and a handoff reply, and moves it through the tracker's states on the way. Then it watches the pull request and fixes what its checks and reviews bring up, where the tool delivers those events. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it.
+description: Use when the user tells you to work on, implement or fix an issue or a ticket ("work on #42"). Takes one issue from reading to an opened pull request and a handoff reply, and moves it through the tracker's states on the way. Then it watches the pull request and fixes what its checks and reviews bring up, where the tool delivers those events, and answers the user's questions about the handoff before it applies their changes. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it.
 ---
 
 # Work on an issue
@@ -9,7 +9,7 @@ One issue is one branch and one pull request. This file holds the order of work.
 
 The project's rules for code and tests are in its own instructions: the instruction file your tool loads (`AGENTS.md`, `CLAUDE.md` or the like) and the documents it points to. Where they and this file disagree, the project's instructions win.
 
-The other skills of this set sit beside this one: `../review-diff/SKILL.md` and `../open-pr/SKILL.md`, seen from this file's folder. They cannot be called by name. Where a step says to run one, read that file and follow it.
+The other skills of this set sit beside this one: `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../address-feedback/SKILL.md`, seen from this file's folder. They cannot be called by name. Where a step says to run one, read that file and follow it.
 
 Words used here:
 
@@ -149,7 +149,13 @@ A fix follows the same rules as the work before it, but it starts no new review 
 
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../open-pr/github.md` has the commands that read a check's output and a review's comments.
 
-## 10. Decisions and follow-ups
+## 10. When the user answers the handoff
+
+The user reads the handoff, the pull request and the docs changes, and answers in the chat: changes they want, decisions on what you left to them, and questions. Run `../address-feedback/SKILL.md`. Do not start on the changes first: it answers the questions and waits for the user's go, and applies at once only a message that leaves nothing open.
+
+This is about a message in the chat. A review or a comment on the pull request reaches you as an event, and step 9 says what to do with it.
+
+## 11. Decisions and follow-ups
 
 - A decision is recorded where the project records decisions, next to what it decides, in the same pull request as the code. If the project does not say where: on the documentation page that states the rule, when the page's reader meets the rule and the reason changes what they do, and otherwise in a comment at the code that enforces the rule. Your final reply names every decision, wherever it is recorded.
 - Before you list a follow-up, search the tracker's open issues for it. If one already covers it, it is not a follow-up: name and link that issue in your final reply under "also noticed", with what you saw.

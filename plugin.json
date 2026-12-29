@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wee-skills",
-  "version": "0.8.0",
-  "description": "Four skills that take a coding agent from a request to an issue, and from an issue to a reviewed pull request: create-issue, work-on-issue, review-diff and open-pr.",
+  "version": "0.9.0",
+  "description": "Five skills that take a coding agent from a request to an issue, from an issue to a reviewed pull request, and through the owner's feedback on it: create-issue, work-on-issue, review-diff, open-pr and address-feedback.",
   "author": {
     "name": "wee-kit"
   },

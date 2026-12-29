@@ -51,4 +51,6 @@ Then these lists, in this order. Leave out a list that has nothing in it. Inside
 6. **Also noticed.** What you saw and neither fixed nor propose, one line each.
 7. **Done.** What now works, each with its evidence: a test name, or a command and its result.
 
+End with one line that says how to answer: the reader can send the changes they want and their questions in one message, and you answer the questions first and apply the changes when nothing is open, or when they say go. When they do, read `../address-feedback/SKILL.md`, seen from this file's folder, and follow it.
+
 The reply is for the person in front of you. Everything a later session needs is already in the repository, the issues or the pull request body. Then stop. Do not merge, do not turn on auto-merge, and do not wait for CI.
