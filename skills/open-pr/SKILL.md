@@ -57,16 +57,16 @@ The reply is for the person in front of you. Everything a later session needs is
 
 ## Before a push
 
-This holds for every push to the branch, the first one and each later one. The other skills of this set point here.
+This holds for every push to the branch, the first one and each later one. The one exception is unfinished work that you push to hand it over, as "If you cannot finish" in `../work-on-issue/SKILL.md` says: it is pushed also when a check fails.
 
 - Do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them.
-- Once the pull request is open, push new commits and never rewrite what is pushed, so that its reader sees what changed since they looked.
+- Push new commits and never rewrite what is pushed, so that whoever read it sees what changed since they looked.
 
 ## Moving an issue
 
-This holds each time an issue is moved to another state. The other skills of this set point here.
+This holds each time an issue is moved to another state.
 
 - A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one.
-- A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` lists them for GitHub.
+- A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` in this file's folder lists them for GitHub.
 - After you moved the issue, read it again and check that it shows the new state.
 - Never close the issue or move it to a state that means done: the merge does that, or the owner.
