@@ -26,23 +26,6 @@ Write a comment for the next reader of the code. It is not a record of what you 
 
 **Why:** a comment is neither compiled nor tested, so a long one goes out of date and nothing fails. And a reader who meets ten lines of comment skips the one that matters.
 
-## Where files live
-
-- Split files by job, not by size.
-- Put a helper in the file that already does that job. If there is none, make a new file in the folder of its concept, however small.
-- Do not put a helper in a new file at the top of the source folder, next to the folders of the concepts, or in a file whose description would then need an "and". A project with no such folders keeps its helpers where its other files are.
-
-## Where functions live
-
-| The function | Where it goes |
-|---|---|
-| works on a value of one of the project's types | with that type: a method where the type can have one, otherwise a function in the type's file |
-| builds one of the project's types | with that type: a constructor where the type can have one, otherwise a function in the type's file |
-| works on plain text, numbers or lists, or its callers do not hold a value of the type | a free function in the module of its concept |
-| is a step of a larger job, such as rendering a page or applying an edit | a free function in that job's file, even if it reads one of the project's types |
-
-Where the language has no free functions, a free function is a static one.
-
 ## One home per rule
 
 Before you add a constant, a helper or a rule such as "is this order paid", search for an existing one. A rule needed in two places is one function, next to the type it is about. Do not add a second type that only translates another.
