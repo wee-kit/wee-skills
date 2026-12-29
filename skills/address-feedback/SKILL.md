@@ -18,6 +18,7 @@ Words used here:
 - **A question** is something the user wants to know before they decide.
 - **The plan** is the numbered list of what you will do when the user says go.
 - **Open** is what stands between the message and the work: a question that has no answer yet, or a request or a decision that step 1 calls open.
+- **A hold** is the user's word not to start yet, on everything or on the lines they name. Step 1 says how long it lasts.
 
 ## 1. Sort the message
 
@@ -32,15 +33,21 @@ A request or a decision is open in two cases:
 - **You cannot apply it as it is written.** You do not know what it means, it names something that is not there, or it contradicts another one.
 - **It has a cost the user probably did not see.** It breaks an acceptance criterion, it reverses a decision that the project recorded before this pull request, or it breaks something that works now. Say which, and let the user confirm it. A decision that your handoff named is not such a cost: the user read it there, with what it costs, and may reverse it with a word.
 
-A message that tells you to wait, or says that more is coming ("don't start yet", "let me read the page again first"), holds the start. It is not a go, also when nothing in it is open: put its requests into the plan and wait. That does not make its lines open, so the user's later go applies them. If the same message also says go, the go wins. A hold on lines that it names ("go, but not 4 yet") holds only those lines.
+A message that tells you to wait, or says that more is coming ("don't start yet", "let me read the page again first"), sets a hold. A hold on lines that the message names ("go, but not 4 yet") covers only those lines. Every other hold covers everything.
+
+- A hold is in force until the user next says go, in a later message. No other message ends it, also not one that leaves nothing open.
+- While a hold covers everything, the message is handled as step 3 says, also when nothing in it is open: put its requests into the plan and wait.
+- A hold on named lines keeps only those lines back. The rest of the plan goes on as if there were no hold.
+- A hold does not make a line open. The go that ends it applies the line.
+- If the message that sets a hold on everything also says go, the go wins, and there is no hold.
 
 A request that you would only have done another way is not open. It is the user's call. If you have a reason against it that they may not know, give it in one line with the plan, and apply the request anyway.
 
 ## 2. If nothing is open: apply
 
-The message has no question, nothing in it is open, and it does not tell you to wait. Write the plan, as point 3 of step 3 says, and send it to the user before you start. Then go to step 4. Do not wait for a go.
+The message has no question, nothing in it is open, and no hold covers everything. Write the plan, as point 3 of step 3 says, and send it to the user before you start. Then go to step 4, without the lines that are held. Do not wait for a go.
 
-## 3. If something is open: answer and wait
+## 3. If something is open, or a hold covers everything: answer and wait
 
 Change nothing: no edit to a file, no commit, no push, nothing in the tracker or on the pull request, and no subagent that prepares a change. You may read the code, run a test and try an input, and you should: an answer that you checked is worth more than one from memory. One thing goes on while you wait: an event of the pull request, such as a failed check, is handled as step 9 of `../work-on-issue/SKILL.md` says.
 
@@ -51,6 +58,7 @@ Reply in this order. Leave out a part that has nothing in it.
 3. **The plan.** Each request and each decision in one line, as you understood it: what will change, and where. The user reads it to catch a misunderstanding before the work, so do not copy their words: say what you will do. Mark each line that is not settled:
    - *proposal*: a change that you propose, from an answer. The user did not ask for it.
    - *waits*: a line that is open, or depends on one that is, with what it waits for.
+   - *held*: a line under a hold. The next go applies it.
 4. **The last line** says what a go will do, and names the proposals among it: "Say go, and I apply 1 to 4 and my proposal 6. 5 waits for your answer on the error text."
 
 Then end the turn.
@@ -61,9 +69,9 @@ A line keeps its number for the whole conversation, and a new line takes the nex
 
 Sort it as in step 1. Put new requests and decisions into the plan, settle what the user's answers settle, and answer new questions. Then:
 
-- **The user says go,** in any words ("go", "apply it", "do it"). Apply what your last line said a go applies, and each line that this message adds or settles and that is not open. Leave out the lines that it drops. If the message also has a new question, the go still holds: write the answer first and send it before you start the work, so that the user reads it while you work. Hold back only the lines that the question is about.
-- **The message leaves nothing open.** It has no new question, it settles everything that was open, and it does not tell you to wait. Apply, as in step 2. A message that only takes note of your answers ("ok, makes sense") is such a message. It is not a yes to a proposal: without a go, apply a proposal only if the message says yes to it.
-- **Something is still open,** or the message holds the start and has no go. Reply again as above, and wait.
+- **The user says go,** in any words ("go", "apply it", "do it"). Apply what your last line said a go applies, and each line that this message adds or settles and that is not open. Leave out the lines that it drops or holds. If the message also has a new question, the go still holds: write the answer first and send it before you start the work, so that the user reads it while you work. Hold back only the lines that the question is about.
+- **The message leaves nothing open, and no hold covers everything.** It has no new question, and it settles everything that was open. Apply, as in step 2, without the lines that are held. If that leaves nothing to apply, change nothing, and say in a line what is still held. A message that only takes note of your answers ("ok, makes sense") is such a message. It is not a yes to a proposal: without a go, apply a proposal only if the message says yes to it.
+- **Something is still open, or a hold covers everything** and the message has no go. Apply nothing. Reply again as above, and wait.
 
 A line that still waits is not applied by a go. Name it in the reply of step 5, with each proposal that you did not apply.
 
@@ -92,7 +100,7 @@ Everything in one round, so that the round is one commit for the code and one fo
 Head the reply `Applied`. It is not a second handoff: it says only what changed since the user's message.
 
 1. Each line of the plan that you applied, with its number, what changed in a few words, and its commit or its link.
-2. Each line that you did not apply, with the reason: a proposal with no answer, a line that waits, a line that did not work as planned. Then each new proposal: a problem that the review found and the round did not cause.
+2. Each line that you did not apply, with the reason: a proposal with no answer, a line that waits, a line that is held, a line that did not work as planned. Then each new proposal: a problem that the review found and the round did not cause.
 3. The checks you ran, with their results. Then the review: how many rounds ran, what they found, what you applied, and each finding that you did not apply, with the reason.
 
 Then end the turn. The user's next message is handled the same way, from step 1.
@@ -104,6 +112,6 @@ The same order holds for any finished work that the user reviews in the chat: an
 ## Do not
 
 - Do not apply a part of the plan while a question is open, also not the part that looks safe, unless the user said go. One round is cheaper than two, and an answer may change that part.
-- Do not ask for a go when nothing is open. The user's message was the go.
+- Do not ask for a go when nothing is open and no hold covers everything. The user's message was the go.
 - Do not take a go as a yes to more than your last line named and the message itself adds or settles: not to a line that still waits, and not to a change that you thought of after it.
 - Do not merge, and do not turn on auto-merge. The owner merges.
