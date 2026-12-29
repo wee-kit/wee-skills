@@ -30,9 +30,15 @@ Write a comment for the next reader of the code. It is not a record of what you 
 
 Before you add a constant, a helper or a rule such as "is this order paid", search for an existing one. A rule needed in two places is one function, next to the type it is about. Do not add a second type that only translates another.
 
-## Closed sets are types
+## Closed sets
 
-A value from a closed set, such as a status, a scope or a kind, has a type of its own, and it is parsed into that type on the way in. It is never free text. The text that it is stored or sent as has one home, next to the type.
+A value from a closed set, such as a status, a scope or a kind, is checked against the set once, on the way in. After that it is never passed on as free text.
+
+- Where the language has a type for such a set, use it: an enum, a union of literal values, or a named type with its constants. Where that type does not check a value by itself, as a union in TypeScript or a named string in Go does not, add the check on the way in.
+- Where the language has no such type, keep one list of the values and one function that checks a value against it.
+- The text that a value is stored or sent as has one home, next to the type or the list.
+
+A set is closed only if the project alone decides what is in it. The codes of an outside API, the names of plugins and the values that a newer version of the program may write are not closed. Do not turn such a value into one of a closed set: keep a value that you do not know as it is, so that it can be passed on and written back.
 
 What is written can always be read back. This holds for every value that is stored or sent, from a closed set or not.
 
