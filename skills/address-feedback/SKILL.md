@@ -9,7 +9,7 @@ The user has read your handoff, the pull request and the docs changes. Now they 
 
 The project's rules for code and tests are in its own instructions. Where they and this file disagree, the project's instructions win.
 
-The other skills of this set sit beside this one: `../work-on-issue/SKILL.md`, `../review-diff/SKILL.md` and `../create-issue/SKILL.md`, seen from this file's folder. Where a step names one, read that part of the file and follow it.
+The other skills of this set sit beside this one: `../work-on-issue/SKILL.md`, `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../create-issue/SKILL.md`, seen from this file's folder. Where a step names one, read that part of the file and follow it.
 
 Words used here:
 
@@ -92,7 +92,7 @@ Everything in one round, so that the round is one commit for the code and one fo
   - Where that file names the pull request body and your final reply, it means the pull request description and the reply of step 5.
 
   A round that changed only text, as that file defines text, gets no review: it cannot break the code.
-- **Checks and push.** Before you push, run only the checks that the hook did not run on the last commit. Push new commits. Never rewrite what is pushed, so that the user sees what changed since they looked.
+- **Checks and push.** As "Before a push" in `../open-pr/SKILL.md` says.
 - **The pull request description.** Correct each line that the round made false. If the user changed an acceptance criterion, say so there, with the old and the new form. Add a line on the round's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that is still open.
 
 ## 5. Reply

@@ -67,7 +67,7 @@ If the branch you built on gets new commits while you work, take them into yours
 - Use the name these rules give also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
-- Move the issue to the state that means work has started, such as "In progress". Use the states this tracker already has, and do not make a new label or column. A tracker can hold a state in more than one place, so look in each before you decide that it has none: for GitHub, "Issue state" in `../open-pr/github.md` lists them. Then read the issue again and check that it shows the new state. The state tells a second session not to start the same work, so do not comment that you started.
+- Move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../open-pr/SKILL.md` says. The state tells a second session not to start the same work, so do not comment that you started.
 - Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, also say so in the chat at once, in a line, with the command that was refused. Then go on.
 
 ## 3. Product questions
@@ -145,7 +145,7 @@ When an event wakes the session:
 - **The base branch moved and the pull request no longer merges.** Take the base branch into yours, the way the project updates a branch.
 - **The pull request was merged or closed.** Stop watching, and end the subscription if your tool has a way to.
 
-A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Before you push, run only the checks that the hook did not run on the last commit. Push new commits and never rewrite what is pushed, so that the reviewer sees what changed since they looked. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
+A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. After each push, tell the user in a line or two what the event was and what you pushed.
 
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../open-pr/github.md` has the commands that read a check's output and a review's comments.
 

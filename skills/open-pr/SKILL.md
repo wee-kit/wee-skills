@@ -31,9 +31,9 @@ The title follows the project's convention. If it has none, use `type(scope): su
 
 ## 2. Push and open
 
-Before you push, do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
+Run the checks as "Before a push" below says. Then push the branch and open the pull request against the base branch. If the issue has a milestone, set it on the pull request. `github.md` has the commands for GitHub.
 
-If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review". A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one. A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` lists them for GitHub. Then read the issue again and check that it shows the new state. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused. Never close the issue or move it to a state that means done: the merge does that, or the owner.
+If the pull request is for an issue, move the issue to the state that means it waits for review, such as "In review", as "Moving an issue" below says. If the tracker has no such state, leave the issue as it is. If it has one and you could not move the issue to it, say so under "Not done" in the final reply, with the command that was refused.
 
 ## 3. The final reply
 
@@ -54,3 +54,19 @@ Then these lists, in this order. Leave out a list that has nothing in it. Inside
 End with one line that says how to answer: the reader can send the changes they want and their questions in one message, and you answer the questions first and apply the changes when nothing is open, or when they say go. When they do, read `../address-feedback/SKILL.md`, seen from this file's folder, and follow it.
 
 The reply is for the person in front of you. Everything a later session needs is already in the repository, the issues or the pull request body. Then stop. Do not merge, do not turn on auto-merge, and do not wait for CI.
+
+## Before a push
+
+This holds for every push to the branch, the first one and each later one. The other skills of this set point here.
+
+- Do not run a check that already passed on the last commit, in its hook or in a run of your own. Run only what is left: by the push, each of the project's checks (format, lint, tests) has passed on that commit, in every setup the project's instructions name for them.
+- Once the pull request is open, push new commits and never rewrite what is pushed, so that its reader sees what changed since they looked.
+
+## Moving an issue
+
+This holds each time an issue is moved to another state. The other skills of this set point here.
+
+- A state is how the tracker shows how far an issue is: a status field, a column of a board, or a label. Use the states this tracker already has, and do not make a new one.
+- A tracker can hold a state in more than one place, so look in each before you decide that it has none: "Issue state" in `github.md` lists them for GitHub.
+- After you moved the issue, read it again and check that it shows the new state.
+- Never close the issue or move it to a state that means done: the merge does that, or the owner.
