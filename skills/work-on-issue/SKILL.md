@@ -1,6 +1,6 @@
 ---
 name: work-on-issue
-description: "Use when the user tells you to work on, implement or fix an issue or a ticket, such as 'work on #42'. Takes one issue from reading to an opened pull request and a handoff reply, and moves it through the tracker's states on the way. Then it watches the pull request and fixes what its checks and reviews bring up, where the tool delivers those events, and answers the user's questions about the handoff before it applies their changes. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it."
+description: "Use when the user tells you to work on, implement or fix an issue or a ticket, such as 'work on #42', or to take the next one ('work on the next ticket'). Chooses the issue where the user names none. Takes one issue from reading to an opened pull request and a handoff reply, and moves it through the tracker's states on the way. Then it watches the pull request and fixes what its checks and reviews bring up, where the tool delivers those events, and answers the user's questions about the handoff before it applies their changes. You plan and answer for the result, an implementer subagent writes the code, independent reviewers check it."
 ---
 
 # Work on an issue
@@ -31,11 +31,32 @@ These rules name three tiers: a mid tier (Sonnet, Terra or an equivalent model),
 
 So no subagent runs on a frontier-class model, unless the user said so. If the tool does not let you choose a model, or you cannot tell which one you run on, leave the choice to the tool.
 
+## When the user names no issue
+
+"Work on the next ticket" leaves the choice to you. Choose, say what you chose, and start. Do not ask which one.
+
+1. **Scope.** If the user named a group ("the next one in the 1.2 milestone", "the next bug"), only that group counts. Otherwise every open issue of the tracker does.
+2. **Candidates.** An open issue is a candidate unless one of these holds:
+   - Work on it has started: its state says so, a comment from an agent says so, or it has an open pull request.
+   - It is assigned to someone other than the user, as far as you can tell.
+   - Its state or a label says that it is not to be worked on yet: a draft, blocked, on hold, waiting for a decision.
+   - It is not a piece of work: an issue that only groups others, a question, a discussion.
+3. **Ready.** A candidate is ready when every issue it depends on is merged or has an open pull request, on which step 2 then builds. Read what a candidate depends on from its "Depends on" part and from the tracker's own links between issues.
+4. **Order.** Among the ready candidates, the first of these that tells two apart decides:
+   1. The tracker's own order, where it has one: a priority, a state that means next ("Todo") before one that means later ("Backlog"), the earlier milestone, the position under a parent issue or on a board.
+   2. One whose dependencies are all merged comes before one that builds on an open pull request.
+   3. The one that more open issues wait for.
+   4. The lowest number: the issues of a breakdown are created in the order to work on them.
+5. **Claim it** before you read on, so that a second session that chooses at the same moment passes it over. Do now what the last two points of "Make the branch" in step 2 say: the state, or the comment where the tracker shows none.
+6. Tell the user in a line or two which issue you took and why it came first, and each issue that the order put before it and that you passed over, with the reason. Do not wait for an answer. Go on with step 1.
+
+If no candidate is ready, do not start one and do not wait: tell the user what each candidate waits for, and stop. If there is no candidate, say so. For GitHub, "Choosing the next issue" in `../shared/github.md` has the commands.
+
 ## 1. Read
 
 - The issue and all its comments.
 - Name the session `[<the issue's number or key>] <the issue's title>`, such as `[#42] Rate limit the login endpoint` or `[APP-15] Add refresh token rotation`, if your tool lets a session rename itself. Write the number as the tracker shows it. If the name must be shorter, cut the end of the title, never the number. If your tool has no way to do it, go on, and do not ask the user to rename it.
-- If the issue is already in the state that means work has started, or in a later one such as "In review", or a comment from an agent says that it started the issue, treat the work as in progress somewhere else. Tell the user what you found: the state, the comment, and the branch or the pull request if there is one. Then wait for their instruction, and do not go on before you have it. If they tell you to go on with that work, do not start again: check out its branch, read its commits and the comment that the earlier session left on the issue, and go on at the step where it stopped. A pull request that it opened is the one you go on with.
+- If the issue is already in the state that means work has started, or in a later one such as "In review", or a comment from an agent says that it started the issue, treat the work as in progress somewhere else. The exception is an issue that you claimed yourself a moment ago, when you chose it. Tell the user what you found: the state, the comment, and the branch or the pull request if there is one. Then wait for their instruction, and do not go on before you have it. If they tell you to go on with that work, do not start again: check out its branch, read its commits and the comment that the earlier session left on the issue, and go on at the step where it stopped. A pull request that it opened is the one you go on with.
 - The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. Note each one that is not merged yet: step 2 says what to do about it.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.

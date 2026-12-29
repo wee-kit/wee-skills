@@ -81,6 +81,30 @@ The most recent issues, to see the labels and the naming this tracker uses. The 
 gh api 'repos/{owner}/{repo}/issues?state=all&per_page=100' --jq '.[] | select(.pull_request | not) | "\(.number) \(.state) \(.title) [\([.labels[].name] | join(", "))]"'
 ```
 
+## Choosing the next issue
+
+The open issues, oldest first, each with its labels, milestone, assignees and type:
+
+```
+gh api 'repos/{owner}/{repo}/issues?state=open&sort=created&direction=asc&per_page=100' --jq '.[] | select(.pull_request | not) | "\(.number) \(.title) [\([.labels[].name] | join(", "))] milestone=\(.milestone.title // "none") assigned=\([.assignees[].login] | join(",")) type=\(.type.name // "none")"'
+```
+
+"Issue state" below reads an issue's state, and "The pull request of another issue" says whether it has an open pull request.
+
+What an issue waits for is in the "Depends on" part of its text, and in GitHub's own links where the repository uses them. The issues that block issue N, and the issues under a parent issue N in their order:
+
+```
+gh api repos/{owner}/{repo}/issues/N --jq .body
+gh api repos/{owner}/{repo}/issues/N/dependencies/blocked_by --jq '.[] | "\(.number) \(.state) \(.title)"'
+gh api repos/{owner}/{repo}/issues/N/sub_issues --jq '.[] | "\(.number) \(.state) \(.title)"'
+```
+
+The milestones with their due dates:
+
+```
+gh api 'repos/{owner}/{repo}/milestones?per_page=100' --jq '.[] | "\(.number) \(.due_on // "no date") \(.title)"'
+```
+
 ## Creating an issue
 
 The labels and the milestones the tracker has:
