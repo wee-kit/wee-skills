@@ -45,7 +45,8 @@ Otherwise one line per type or rule, answering what the reviewer should look at:
 
 <!-- Commands run, with results. A check that could not run here, or that fails the same way on
 the base branch: the command, what it printed, and why it is not this branch.
-The list of mutations: what you broke, which test failed.
+The list of mutations: what you broke, which test failed, and for each acceptance criterion the
+break that a test caught, or that no change to the code can break it.
 Also what you probed beyond the tests (empty input, other line endings, huge input) with a
 throwaway example you then deleted.
 One line on what else uses the code you changed, and whether it still works.
