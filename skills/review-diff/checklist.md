@@ -35,6 +35,7 @@ Each line is a kind of defect that independent reviewers found on real pull requ
 - A test that repeats what the compiler or the type checker guarantees.
 - A random test that checks properties only and has no model of the output, or whose generator never puts a value at the position that matters. Break the code and see whether it fails.
 - A random test whose generator never draws some values of a closed set, or gives every item the same ID, so that a branch of its model never runs.
+- An acceptance criterion that no test guards. Change the code so that the criterion no longer holds, and run the tests of that code: one of them must fail.
 - A class of bug with no listed mutation. A mutation the author listed whose test looks as if it could not fail that way: run that one, and report it if the test passes.
 
 ## Storage and deployment
