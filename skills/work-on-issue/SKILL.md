@@ -26,7 +26,7 @@ Words used here:
 
 The user runs several sessions at once and reads a message only when it tells them something they need. From the first step to the handoff, a session writes these messages and no others:
 
-1. **The start** (step 1): that you take the issue, and what the outcome will be.
+1. **The start** (step 1), as soon as you have read the issue: that you take it, and what the outcome will be. It is the first thing you write, and no run goes without it.
 2. **A dependency** (step 2): one line when you build on the branch of another issue. When the work has to wait for another issue, that it waits, and later that it starts.
 3. **The handoff** (step 8).
 
@@ -34,7 +34,9 @@ A message without which the work cannot go on is not one of them, and is still w
 
 Everything else stays out of the chat. Apart from these messages, write nothing between two tool calls. Do not say what you are about to do or what you just did: not for a step, a subagent that started or came back, a check that passed, a review round, a commit or a push. Do not report what you found or decided on the way: it has a home in the pull request body or in a list of the handoff, and the user reads it there once.
 
-Most of the work is waiting for a subagent or for a command in the background, and a turn that ends only to wait has nothing to tell. End it without a message. The same holds for a turn in which one subagent came back and others still run. Where a turn cannot end without a reply, or your tool asks you for a sign of life while you work, the reply is one line of a few words, such as "Waiting for the reviewers."
+Most of the work is waiting for a subagent or for a command in the background, and a turn that ends only to wait has nothing to tell. End it without a message. The same holds for a turn in which one subagent came back and others still run.
+
+Your tool may ask you, while you work, to say what you are doing. The user of these rules asked for no such notes, so give the tool the least that it takes: five words at most, which name what you do now, such as "Reading the code." or "Waiting for the reviewers." Not what you found, not what comes next, and no second sentence. A turn that cannot end without a reply gets the same five words.
 
 After the handoff, `pull-request-events.md` in this folder and `../address-feedback/SKILL.md` say what you write.
 
@@ -57,11 +59,10 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 - The issue and all its comments.
 - Name the session `[<the issue's number or key>] <the issue's title>`, such as `[#42] Rate limit the login endpoint` or `[APP-15] Add refresh token rotation`, if your tool lets a session rename itself. Write the number as the tracker shows it. If the name must be shorter, cut the end of the title, never the number. If your tool has no way to do it, go on, and do not ask the user to rename it.
 - If the issue is already in the state that means work has started, or in a later one such as "In review", or a comment from an agent says that it started the issue, treat the work as in progress somewhere else. The exception is an issue that you claimed yourself a moment ago, when you chose it. Tell the user what you found: the state, the comment, and the branch or the pull request if there is one. Then wait for their instruction, and do not go on before you have it. If they tell you to go on with that work, do not start again: check out its branch, read its commits and the comment that the earlier session left on the issue, and go on at the step where it stopped. A pull request that it opened is the one you go on with.
+- Write the start message now, before you read anything else and before you make the branch: the issue holds all that it needs. It is four lines at most. Its first line says that you take the issue, with its number and its title. Then the outcome in your own words: what a person can do, or what stops going wrong, once the pull request is merged. Leave out the plan, the files and how you will work. Do not wait for an answer.
 - The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. Note each one that is not merged yet: step 2 says what to do about it.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
-
-Before you go on, write the start message, four lines at most. Its first line says that you take the issue, with its number and its title. Then the outcome in your own words: what a person can do, or what stops going wrong, once the pull request is merged. Leave out the plan, the files and how you will work. Then proceed. Do not wait for an answer.
 
 ## 2. Branch
 
