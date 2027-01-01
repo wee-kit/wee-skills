@@ -52,6 +52,8 @@ throwaway example you then deleted.
 One line on what else uses the code you changed, and whether it still works.
 Then the independent review: how many rounds ran, what each found, what you applied, each
 finding you did not apply with the reason, and each commit of fixes to the code that no
-reviewer read.
+reviewer read. For a change that only makes a check pass and so got no reviewer, as
+`review-diff` says: that, with the check failing before the change and passing after it, and
+the tests that are listed before and after.
 Last, the documentation: the pages this pull request changes, each page outside the repository
 that is now outdated with what on it is no longer true, or "no docs change" and why. -->

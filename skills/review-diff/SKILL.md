@@ -17,12 +17,25 @@ Words used here: **the base branch** is the branch the pull request will target.
 
 ## Reviewers
 
-Start three subagents in parallel, each with one angle. Two kinds of change get one reviewer:
+Start three subagents in parallel, each with one angle. Three kinds of change get fewer:
 
-- A change that is only text: angle B.
-- A code change of a few lines, of the size that you write yourself and do not hand to an implementer: all three angles, which it takes one after another.
+- A change that is only text: one reviewer, with angle B.
+- A code change of a few lines, of the size that you write yourself and do not hand to an implementer: one reviewer, with all three angles, which it takes one after another.
+- A change that only makes a check pass: no reviewer. The next part says when a change is one.
 
 If your tool can limit a subagent to read-only tools, do so.
+
+### A change that only makes a check pass
+
+A warning from the linter in test code, or an import that the tests of one platform do not use: the check itself says whether the fix is right, and a reviewer could only run it again. Such a change gets no reviewer when all of these hold:
+
+- The check runs no test: it is one of the project's format or lint commands.
+- The change touches only tests and the code that only tests use.
+- It removes or skips no test and limits none to fewer platforms or setups, it changes no assertion, and it turns no warning off for more than the one item that it names. The cheap way to make a check pass is to weaken what is checked, and a change that does so gets its reviewer.
+- You saw the check fail before the change and pass after it, in the setup where it failed, or in the nearest one that this session has.
+- The test runner lists the same tests before and after the change, and they pass.
+
+If one of them does not hold, the change gets the reviewers of its size. If all hold, the review is over before it starts: nothing else of this file runs. The pull request says under "How it was verified" that no reviewer read the change, with the runs of the last two points.
 
 Reviewers run on your own model and at your own effort, where the tool lets you set them. One exception: if you run on a frontier-class model (Fable, Astra or an equivalent), they run one tier lower, on a higher-tier model (Opus, Sol or an equivalent). No reviewer runs on a frontier-class model unless the user said so. If the tool does not let you choose a model, leave the choice to the tool.
 

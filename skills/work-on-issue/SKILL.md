@@ -164,6 +164,14 @@ When an event wakes the session:
 
 A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. A fix to the code also goes on the description's list of commits that no reviewer read, under "How it was verified". After each push, tell the user in a line or two what the event was and what you pushed.
 
+A failure that the branch did not cause is fixed only when the user says so, and where they say: in this pull request, or in one of its own against the base branch. In this pull request it is a fix like any other. A pull request of its own goes like this:
+
+- Make a branch from the base branch. Name it the way the project's instructions say, or else with two or three words that say what the fix is.
+- A fix of a few lines you make yourself, and it gets no review round. A larger one goes to a fresh implementer with a brief, and is reviewed before the push as `../review-diff/SKILL.md` says, with the user's words as the intent.
+- Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says, and open the pull request with a description as step 1 of that file says. Where no reviewer read the fix, "How it was verified" says so.
+- There is no issue to move and no handoff. Tell the user in a few lines where the pull request is and what you checked, and watch it as this step says.
+- When it is merged, take the base branch into the branch of the first pull request, so that the check runs there again.
+
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../shared/github.md` has the commands that read a check's output and a review's comments.
 
 ## 10. When the user answers the handoff
