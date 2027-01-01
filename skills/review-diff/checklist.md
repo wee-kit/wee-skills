@@ -2,7 +2,7 @@
 
 Each line is a kind of defect that independent reviewers found on real pull requests. They hold for any language. Show each one before you report it: with a real input where it is about behaviour, with the line itself where it is about a name, a place or a sentence. A project can keep a checklist of its own for the kinds of defect its reviews find: read that one too.
 
-Each heading names the angle that works through its lines. Work through the lines under the headings of your angle. Report a defect of another heading when you meet it, but do not go looking for it: another reviewer has that angle. From a checklist that names no angles, take the lines that fit yours. The angle for a change of a few lines has no headings of its own: it says which lines to use.
+Each heading names the angle that works through its lines. Work through the lines under the headings of your angle. Report a defect of another heading when you meet it, but do not go looking for it, apart from what the text of your angle names itself: where three reviewers run, another one has that angle. From a checklist that names no angles, take the lines that fit yours. The angle for a change of a few lines has no headings of its own: it says which lines to use.
 
 ## Values and text (angle A)
 
@@ -33,10 +33,10 @@ Each heading names the angle that works through its lines. Work through the line
 ## Order and ties (angle A)
 
 - A winner picked by input order or by the alphabet when one key comes with two values. Reverse the input and compare the outputs. Then give two values of the same class and reverse again.
-- A tie-break or a rank that no test exercises: the tests never pair two values of the same class, so dropping the last part of the sort key fails nothing.
 
 ## Tests (angle C)
 
+- A tie-break or a rank that no test exercises: the tests never pair two values of the same class, so dropping the last part of the sort key fails nothing.
 - A test that repeats what the compiler or the type checker guarantees.
 - A random test that checks properties only and has no model of the output, or whose generator never puts a value at the position that matters. Break the code and see whether it fails.
 - A random test whose generator never draws some values of a closed set, or gives every item the same ID, so that a branch of its model never runs.
