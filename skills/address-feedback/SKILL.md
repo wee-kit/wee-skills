@@ -114,4 +114,6 @@ The same order holds for any finished work that the user reviews in the chat: an
 ## Do not
 
 - Do not apply a part of the plan while a question is open, also not the part that looks safe, unless the user said go. One round is cheaper than two, and an answer may change that part.
+- Do not ask for a go when a message with requests leaves nothing open and no hold covers everything. That message was the go.
+- Do not take a go as a yes to more than your last line named and the message itself adds or settles: not to a line that still waits, and not to a change that you thought of after it.
 - Do not merge, and do not turn on auto-merge. The owner merges.
