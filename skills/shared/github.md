@@ -8,7 +8,7 @@ A command that lists something returns one page, of 100 at most. Where the repos
 
 ## Links into the diff
 
-A line of "Where to spend your review" ends with a link like this:
+An item of "Where to spend your review" ends with a link like this:
 
 ```
 [the name the reader looks for](PR_FILES#diff-HASHRLINE)

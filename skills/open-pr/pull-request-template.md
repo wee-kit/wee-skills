@@ -1,45 +1,52 @@
-## Why
+## What changes
 
-<!-- What a person can do after this pull request that they could not before, and what now
-behaves differently, in plain words. Then whether it closes the issue or is part of it.
-Technical detail only where it cannot be said that way. -->
+<!-- How the product changed, for a person who never opens the code. Keep it short: every line is
+something that such a person could notice. How the code works inside, a refactor and a move stay out.
+
+Start with one sentence: what a person can do now that they could not before, or what stops going
+wrong. For a change that nobody outside the code can notice, say what it is for.
+Then the lists below, one line per item. Delete "New" if the pull request adds nothing. -->
+
+**New**
+<!-- Each thing that a user, an operator or a client of the API can now see or use: a command, an
+endpoint, a setting, a message, a page. What it is and what it does, in one line. -->
+
+**Different**
+<!-- Each behaviour that was there before and differs now: what it did before, and what it does
+now. If there is none, write "Nothing that existed behaves differently." under this heading. -->
+
+**Beyond the issue**
+<!-- Delete this heading if you fixed nothing that the issue did not name. Otherwise one line per
+problem: what it was, and its commit, so that the owner can revert it. -->
+
+<!-- Last, on a line of its own, whether the pull request closes the issue or is part of it. -->
 
 ## Where to spend your review
 
-<!-- Write this for a person who has not read the code. Say each point in plain words first, and
-end the line with a link to that place in this pull request's diff, with the name as its text.
-No lists of names, no search commands. At most five lines under a heading: if you have more,
-keep the ones that matter. Group by what the reviewer should worry about, not by file. Delete a
-heading that has nothing under it. -->
+<!-- The places where a person's attention is worth more than what the tests and the reviewers
+already gave. One numbered list, with no groups. Nothing that is safe to skip is listed: what is
+not here needs no more than a normal read.
 
-**Risky**
-<!-- The parts most likely to be wrong: a new rule, an edge case, a branch no test reaches,
-anything you were unsure of. Say why each is risky. -->
+An item qualifies only if both hold:
+- It is a judgement that the tests and the reviewers could not settle, or something that nothing
+  verified: a product question you decided, a trade-off you took, a place where you departed from
+  the issue, a name or a home for a type that you were unsure of, a branch that no test reaches.
+- It is costly to change after the merge, or it changes what a user sees.
+Code that is new and tested is not an item. Neither is a fact about how the code works.
 
-**Worth your judgement**
-<!-- What the owner would want a say in: a product question you decided, a place where you
-departed from the issue, a trade-off you took, a pattern that is new to this codebase. -->
+Each item has three sentences at most:
+1. A question in bold that the reviewer can answer with yes or no.
+2. What you chose, and what goes wrong if that was the wrong choice. If you cannot say what goes
+   wrong, it is not an item.
+3. A link to that place in this pull request's diff, with the name as its text.
 
-**Beyond the issue**
-<!-- Each problem you fixed that the issue did not name: what it was, why it is a problem, what
-you decided, and its commit, so that the owner can revert one. -->
+One decision is one item, also when it shows at several places of the diff: link the place that
+matters most. List every item that qualifies. There is no limit, and no number to reach.
+Order the items by what a wrong choice costs after the merge, the most costly first: what is
+stored or sent and what other programs call, then what the product does, then speed and cost, then
+names.
 
-**Safe to skim**
-<!-- Data definitions, renames and moves, a copy of an existing pattern, output pinned by
-snapshots. Say when one commit mixes moves with changes of behaviour. -->
-
-### Types and rules to check
-
-<!-- Delete this subsection if the pull request adds or changes no type, constant or rule.
-Otherwise one line per type or rule, answering what the reviewer should look at:
-- Where it lives, and why there.
-- A new file, or a new function that stands on its own: why it is not in an existing file or
-  on an existing type.
-- A value from a closed set (status, kind, scope): its type, or the one list it is checked against, and where the check is.
-- Its rules sit next to it and are written once. Name the old copies you removed.
-- Names that you were unsure about, if any.
-- Public with no caller yet: say who will call it, or leave it out.
-- What is stored or sent: how it reads back, and what a bad value does. -->
+If nothing qualifies, write one line: that nothing here needs more than a normal read, and why. -->
 
 ## How it was verified
 
