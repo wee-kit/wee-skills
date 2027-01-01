@@ -166,13 +166,13 @@ A fix follows the same rules as the work before it, but it starts no new review 
 
 A failure that the branch did not cause is fixed only when the user says so. They also say where: in this pull request, or in one of its own against the base branch. If they name no place, it is one of its own, so that every other pull request gets the fix too.
 
-In this pull request it is a fix like any other of this step, with one difference: a fix larger than a few lines is reviewed before the push as `../review-diff/SKILL.md` says, with the user's words as the intent.
+In this pull request it is a fix like any other of this step, with one difference: a fix larger than a few lines is reviewed before the push. Run `../review-diff/SKILL.md` on the fix's commits: the reviewers' diff command is `git diff <the commit before the fix>..HEAD`, and the intent is the user's words. A fix that was reviewed does not go on the list of commits that no reviewer read: the description says how its review went.
 
 A pull request of its own goes like this:
 
 - Make a branch from the base branch. Name it the way the project's instructions say, or else with two or three words that say what the fix is.
 - A fix of a few lines you make yourself. A larger one goes to a fresh implementer with a brief.
-- The fix is reviewed before the push as `../review-diff/SKILL.md` says for a change of its size, with the user's words as the intent. That file gives no reviewer to a change that only makes a check pass.
+- The fix is reviewed before the push as `../review-diff/SKILL.md` says for a change of its size, with the user's words as the intent. That file also says when a change only makes a check pass and so gets no reviewer.
 - Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says, and open the pull request with a description as step 1 of that file says.
 - There is no issue to move and no handoff. Tell the user in a few lines where the pull request is and what you checked, and watch it as this step says.
 - When it is merged, take the base branch into the branch of the first pull request, so that the check runs there again.
@@ -183,7 +183,7 @@ If your tool gives rules of its own for these events, follow them too. Where the
 
 The user reads the handoff, the pull request and the docs changes, and answers in the chat: changes they want, decisions on what you left to them, and questions. Run `../address-feedback/SKILL.md`. Do not start on the changes first: it answers the questions and waits for the user's go, and applies at once only a message that leaves nothing open.
 
-This is about a message in the chat. A review or a comment on the pull request reaches you as an event, and step 9 says what to do with it. One message in the chat is not for that file either: the user's word to fix a failure that you reported to them as not caused by the branch. Step 9 says what to do with it.
+This is about a message in the chat. A review or a comment on the pull request reaches you as an event, and step 9 says what to do with it. One message in the chat is not for that file either: one that only tells you to fix a failure that you reported as not caused by the branch. Step 9 says what to do with it.
 
 ## Decisions and follow-ups
 
