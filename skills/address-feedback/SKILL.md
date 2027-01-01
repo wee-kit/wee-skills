@@ -80,6 +80,8 @@ A line that still waits is not applied by a go. Name it in the reply of step 5, 
 
 Everything in one round, so that the round is one commit for the code and one for the documentation, and after them only the fixes of its review.
 
+While you apply, write nothing in the chat: the user has the plan, and the reply of step 5 says what came of it. Do not say what you are about to do or what you just did, and end a turn that only waits for a subagent without a message. Where a turn cannot end without a reply, or your tool asks you for a sign of life, the reply is one line of a few words.
+
 - **Who writes it.** A change of a few lines you make yourself. "Words used here" in `../review-diff/SKILL.md` says what counts as one. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says, on the model that its "Models" section names. The brief has the lines of the plan word for word, without your reasons against them. You read the whole diff before you push: you answer for it.
 - **Tests.** A change of behaviour changes its test, or gets one.
 - **A decision that the user reversed.** Change the code and the place where the decision is recorded, in the same round. A record that still gives the old choice is a bug.

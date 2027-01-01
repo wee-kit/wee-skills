@@ -22,6 +22,22 @@ Words used here:
 - **A change of a few lines** is what "Words used here" in `../review-diff/SKILL.md` says it is. It is the size that you write yourself, and that one reviewer checks.
 - **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them, in every setup the instructions name for them, such as each database the project supports.
 
+## What you write in the chat
+
+The user runs several sessions at once and reads a message only when it tells them something they need. From the first step to the handoff, a session writes these messages and no others:
+
+1. **The start** (step 1): that you take the issue, and what the outcome will be.
+2. **A dependency** (step 2): one line when you build on the branch of another issue. When the work has to wait for another issue, that it waits, and later that it starts.
+3. **The handoff** (step 8).
+
+A message without which the work cannot go on is not one of them, and is still written: a question that these rules have you ask, what you found where they have you stop and wait for the user's word, and the report of work that you cannot finish. A message from the user gets its answer.
+
+Everything else stays out of the chat. Apart from these messages, write nothing between two tool calls. Do not say what you are about to do or what you just did: not for a step, a subagent that started or came back, a check that passed, a review round, a commit or a push. Do not report what you found or decided on the way: it has a home in the pull request body or in a list of the handoff, and the user reads it there once.
+
+Most of the work is waiting for a subagent or for a command in the background, and a turn that ends only to wait has nothing to tell. End it without a message. The same holds for a turn in which one subagent came back and others still run. Where a turn cannot end without a reply, or your tool asks you for a sign of life while you work, the reply is one line of a few words, such as "Waiting for the reviewers."
+
+After the handoff, `pull-request-events.md` in this folder and `../address-feedback/SKILL.md` say what you write.
+
 ## Models
 
 These rules name three tiers: a mid tier (Sonnet, Terra or an equivalent model), a higher tier (Opus, Sol or an equivalent) and the frontier class above it (Fable, Astra or an equivalent).
@@ -34,7 +50,7 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 
 ## When the user names no issue
 
-"Work on the next ticket" leaves the choice to you. Read `next-issue.md` in this folder now and follow it: it says which issues count, which one comes first and how you claim it. Choose, say what you chose, and start. Do not ask which one.
+"Work on the next ticket" leaves the choice to you. Read `next-issue.md` in this folder now and follow it: it says which issues count, which one comes first and how you claim it. Choose and start. Do not ask which one.
 
 ## 1. Read
 
@@ -45,7 +61,7 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 - The issues it depends on. Note each one that is not merged yet: step 2 says what to do about it.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
 
-Before you go on, tell the user in two or three lines what you understood: the goal in your own words, and the smallest change that meets it. Then proceed. Do not wait for an answer.
+Before you go on, write the start message, four lines at most. Its first line says that you take the issue, with its number and its title. Then the outcome in your own words: what a person can do, or what stops going wrong, once the pull request is merged. Leave out the plan, the files and how you will work. Then proceed. Do not wait for an answer.
 
 ## 2. Branch
 
@@ -61,11 +77,11 @@ Your work then needs code that the default branch does not have. Read `unmerged-
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
 - An issue that you claimed when you chose it is already moved: skip this point. Otherwise move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../shared/tracker.md` says. The state tells a second session not to start the same work, so do not comment that you started.
-- Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, also say so in the chat at once, in a line, with the command that was refused. Then go on.
+- Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, go on: it goes under "Not done" in your final reply, with the command that was refused.
 
 ## 3. Product questions
 
-If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Say so in the chat at once, in a line or two: the question and what you chose. Do not wait for an answer; the user can stop you if they disagree. It goes under "Decided" in your final reply, which step 3 of `../open-pr/SKILL.md` lays out, so keep the alternative and what it costs if you are wrong. Record the decision in the same pull request, as "Decisions and follow-ups" below says.
+If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Do not ask, and do not write it in the chat now. It goes under "Decided" in your final reply, which step 3 of `../open-pr/SKILL.md` lays out, so keep the question, what you chose, the alternative and what it costs if you are wrong. Record the decision in the same pull request, as "Decisions and follow-ups" below says.
 
 ## 4. Implement and test
 
