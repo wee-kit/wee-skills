@@ -20,8 +20,8 @@ function or type. -->
 
 <!-- Each line states one fact that someone can check: an input and its result,
 a command and its output, a sentence a page must now state. Include what must be refused.
-Write each line as a checkbox ("- [ ] " and the text) where the tracker renders checkboxes,
-and as a plain list item where it does not. -->
+Write each line as a plain list item, not as a checkbox: nobody ticks a checkbox, so a finished
+issue would show open tasks. -->
 
 ## Touches
 

@@ -19,6 +19,7 @@ Words used here:
 - **The base branch** is the branch the pull request will target: the repository's default branch, or the branch of an open issue that this one depends on (step 2).
 - **The issue's state** is how the tracker shows how far an issue is: a status field, a column of a board, or a label.
 - **Acceptance criteria** are the issue's lines that say when it is done: "Done when", "Acceptance criteria", a checklist. If the issue has none, write them from its text before you start, and state them in the pull request as yours.
+- **A change of a few lines** is what "Words used here" in `../review-diff/SKILL.md` says it is. It is the size that you write yourself, and that one reviewer checks.
 - **The checks** are the commands the project runs before a merge (format, lint, tests), as its instructions, its hooks or its CI configuration name them, in every setup the instructions name for them, such as each database the project supports.
 
 ## Models
@@ -81,7 +82,7 @@ Your work then needs code that the default branch does not have. Find that issue
     2. A script that runs in the background, checks every 5 minutes and ends when the pull request is open, so that its end wakes this session. It must keep running after the turn ends. If the tool stops it before that, start it again. For GitHub, "Waiting for the pull request of another issue" in `../shared/github.md` has the script.
     3. A check that you make yourself, every 30 minutes: a schedule, or a one-time check that sets the next one where the tool allows no schedule that short.
   - The rule against timers in step 9 is about your own pull request, not about this wait.
-  - Tell the user in a line or two which issue you wait for and how you watch. Then end the turn. If your tool can do neither, say so and stop.
+  - Tell the user in a line or two which issue you wait for and how you watch. Then end the turn. If your tool has none of the three, say so and stop.
   - When the pull request is open, or the issue was merged in the meantime, end the script or the timer, read the issue again and go on from here.
   - Until you start, do not move the issue and do not comment that you started.
 - **Several are not merged.** If their branches are stacked on each other, build on the top one. If they are not, ask the user which one to build on: a branch has one base. If one of them has no pull request yet, wait for it first.
@@ -104,16 +105,16 @@ If a product question is not settled in the issue or in the project's documents,
 
 ## 4. Implement and test
 
-You own the design and the result. An implementer subagent writes the code.
+You own the design and the result. An implementer subagent writes the code, unless the whole change is a change of a few lines: the end of this step says what you do then.
 
 1. Name the data shape first: types, tables and messages before functions. For each public thing you name, say where it lives, by the project's rules. Look at what the callers will hold before you choose. These are your decisions, not the implementer's. Private helpers and the files they need are the implementer's: do not plan them.
 2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Point at files; do not paste them. Give it what the checks need and it cannot find itself, such as the address of a database you started. It makes one commit: ask for more only if the user asked for them, or for an extra of step 6.
 3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the implementer's model and your own effort, as "Models" above says.
 4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed, and which acceptance criterion a break was for), which goes into the pull request, and the checks it ran with their results: do not run again what passed on that commit.
-5. A fix round after review goes to a fresh implementer, with the original brief and the findings, each with its probe. It runs the probes again before it commits, as point 3 of "What you do with it" in `../review-diff/SKILL.md` says. A change of a few lines you make yourself.
+5. A fix round after review goes to a fresh implementer, with the original brief and the findings, each with its probe. If you wrote the change yourself, there is no brief yet: write one now, as point 2 says. It runs the probes again before it commits, as point 3 of "What you do with it" in `../review-diff/SKILL.md` says. A change of a few lines you make yourself.
 6. If the implementer stops, because the brief cannot work or it met a product question, settle the matter yourself, by step 3 for a product question. Then send your answer to the same implementer, if your tool lets you continue one. If it does not, start a fresh one with the brief and your answer, and tell it that the working tree holds the unfinished work of the one before: it reads that first and keeps what fits.
 
-If your tool has no subagents, write the code yourself, the way `implementer.md` says.
+Write the code yourself, the way steps 1 to 7 of `implementer.md` say, in two cases: the whole change that the issue needs is a change of a few lines, or your tool has no subagents. Points 2, 3 and 6 then fall away, and so do steps 8 and 9 of `implementer.md`, which are for a subagent: you decide a product question by step 3, and you go on to the review and the pull request. Keep what an implementer reports: the list of mutations, and the checks you ran with their results. If the change grows past a few lines while you write it, finish it yourself: it then gets the three reviewers.
 
 ## 5. Docs
 
@@ -128,11 +129,11 @@ The pull request and your final reply say which pages you changed, which pages o
 
 ## 6. Beyond the issue
 
-While you work you will see problems the issue does not name, and the implementer and the reviewers will report more. What happens to each is your call, never theirs: they only report. Fix them here, at any size, through a brief to an implementer, and decide what needs deciding, inside this guard:
+While you work you will see problems the issue does not name, and the implementer and the reviewers will report more. What happens to each is your call, never theirs: they only report. Fix them here, a change of a few lines yourself and a larger one through a brief to an implementer, and decide what needs deciding, inside this guard:
 
 - **Boundary.** Only in the files the issue gives as the place of the work, such as its "Touches" list. A file that it only gives to read does not count. If it gives none, only in the files the task's own commits change. A problem anywhere else is a proposed follow-up.
 - **Budget.** The extras together should add no more source lines than the task's own commits (`git diff --numstat`, test files left out). The budget decides what you start, not what you keep: before you brief an extra, estimate its size, and do not start one that would take the extras past the budget. Start with the ones that matter most. An extra that is started is finished, even if it comes out larger than you estimated: say so in your final reply. Never throw away finished, checked work to meet the budget. What you did not start is a proposed follow-up.
-- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, or with the fixes of the first or the second review round, so that the next round reviews them. What you find after the second round is a proposed follow-up.
+- **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, so that its first round reads them whole. An extra that comes up during the review is fixed only if it is a change of a few lines, with the fixes of the first or the second round, so that the next round checks it: a later round checks a fix and does not review it afresh. A larger one, and what you find after the second round, is a proposed follow-up. One that you started as a few lines and that came out larger is still finished, as "Budget" says: name it in your final reply.
 - **Not a reason to add checks.** In code that this task did not write, do not add a guard against an input that another layer keeps out (the database, the caller), unless an acceptance criterion asks for it. Name it under "also noticed" in your final reply instead. The code that the task itself adds is another matter: a reviewer reports such an input there as a should-fix, and you fix it as `../review-diff/SKILL.md` says.
 - **Recorded decisions stand.** Do not reverse a decision the project already records. Say in your final reply that you think it should change, and why.
 
@@ -162,7 +163,17 @@ When an event wakes the session:
 - **The base branch moved and the pull request no longer merges.** Take the base branch into yours, the way the project updates a branch.
 - **The pull request was merged or closed.** Stop watching, and end the subscription if your tool has a way to.
 
-A fix follows the same rules as the work before it, but it starts no new review round. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief. Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. A fix to the code also goes on the description's list of commits that no reviewer read, under "How it was verified". After each push, tell the user in a line or two what the event was and what you pushed.
+A fix follows the same rules as the work before it. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief.
+
+A fix that changes code is reviewed before the push, by the rule for feedback in the chat: the "Review" point of step 4 of `../address-feedback/SKILL.md`. Read it there, with these differences:
+
+- The round is the commits of this fix.
+- There is no plan. In place of the user's words and the lines of the plan, the intent starts with what the fix answers, word for word: the review or the comment, or the name of the failed check and what it printed.
+- Where that point names the reply of step 5, it means what you tell the user after the push.
+
+Taking the base branch into yours is not a fix, and gets no review.
+
+Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. Add a line on the fix's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that is still open. After each push, tell the user in a line or two what the event was, what you pushed, each finding of the review that is still open, with the reason, and each problem it found that the fix did not cause.
 
 If your tool gives rules of its own for these events, follow them too. Where they are stricter, they win. For GitHub, `../shared/github.md` has the commands that read a check's output and a review's comments.
 
@@ -190,4 +201,4 @@ A check that cannot run in this session, or that fails the same way on the base 
 
 - Do not merge, and do not turn on auto-merge. The owner merges. Watching the pull request and fixing it (step 9) is neither.
 - Do not close the issue or move it to a state that means done. The merge does that, or the owner.
-- Do not wait for CI. Report the run you saw when you pushed. A result that comes later reaches you through step 9, if the session watches the pull request.
+- Do not wait for CI. Report the checks that ran before the push, with their results. A result that comes later reaches you through step 9, if the session watches the pull request.

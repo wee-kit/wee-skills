@@ -82,7 +82,7 @@ A line that still waits is not applied by a go. Name it in the reply of step 5, 
 
 Everything in one round, so that the round is one commit for the code and one for the documentation, and after them only the fixes of its review.
 
-- **Who writes it.** A change of a few lines you make yourself. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says, on the model that its "Models" section names. The brief has the lines of the plan word for word, without your reasons against them. You read the whole diff before you push: you answer for it.
+- **Who writes it.** A change of a few lines you make yourself. "Words used here" in `../review-diff/SKILL.md` says what counts as one. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says, on the model that its "Models" section names. The brief has the lines of the plan word for word, without your reasons against them. You read the whole diff before you push: you answer for it.
 - **Tests.** A change of behaviour changes its test, or gets one.
 - **A decision that the user reversed.** Change the code and the place where the decision is recorded, in the same round. A record that still gives the old choice is a bug.
 - **Docs.** `../shared/documentation.md` says when a page must change and what goes on it, and step 5 of `../work-on-issue/SKILL.md` what you do with a page in the repository and with one outside it.
@@ -91,6 +91,7 @@ Everything in one round, so that the round is one commit for the code and one fo
 - **Review.** A round that changed code is reviewed before the push, also when the change is a few lines of your own. Run `../review-diff/SKILL.md` on the round's commits, with these differences:
   - The reviewers' diff command is `git diff <the commit before the round>..HEAD`, not the diff against the base branch. They review what the round changed, not the whole pull request again.
   - The intent is the user's own words for what you applied, word for word, then the lines of the plan for it, without your reasons, and then the issue's acceptance criteria, which must still hold. So a reviewer can see where you misread the user. Give a criterion that the user agreed to change in its new form, and say that the user changed it.
+  - Each prompt also says that the diff is one round of changes on top of finished work. A reviewer then judges the round against the user's words and the plan, and of the acceptance criteria only those that the round can affect, as step 3 of `reviewer.md` in that folder says.
   - A problem that the round did not cause is not fixed in it, also not a small one: the user's go did not cover it. It goes into the reply of step 5 as a proposal.
   - Where that file names the pull request body and your final reply, it means the pull request description and the reply of step 5.
 
