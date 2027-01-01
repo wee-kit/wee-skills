@@ -21,21 +21,9 @@ Start three subagents in parallel, each with one angle. Three kinds of change ge
 
 - A change that is only text: one reviewer, with angle B.
 - A code change of a few lines, of the size that you write yourself and do not hand to an implementer: one reviewer, with all three angles, which it takes one after another.
-- A change that only makes a check pass: no reviewer. The next part says when a change is one.
+- A change that only makes a check pass: no reviewer. "A change that only makes a check pass" below says when a change is one.
 
 If your tool can limit a subagent to read-only tools, do so.
-
-### A change that only makes a check pass
-
-A warning from the linter in test code, or an import that the tests of one platform do not use: the check itself says whether the fix is right, and a reviewer could only run it again. Such a change gets no reviewer when all of these hold:
-
-- The check runs no test: it is one of the project's format or lint commands.
-- The change touches only tests and the code that only tests use.
-- It removes or skips no test and limits none to fewer platforms or setups, it changes no assertion, and it turns no warning off for more than the one item that it names. The cheap way to make a check pass is to weaken what is checked, and a change that does so gets its reviewer.
-- You saw the check fail before the change and pass after it, in the setup where it failed, or in the nearest one that this session has.
-- The test runner lists the same tests before and after the change, and they pass.
-
-If one of them does not hold, the change gets the reviewers of its size. If all hold, the review is over before it starts: nothing else of this file runs. The pull request says under "How it was verified" that no reviewer read the change, with the runs of the last two points.
 
 Reviewers run on your own model and at your own effort, where the tool lets you set them. One exception: if you run on a frontier-class model (Fable, Astra or an equivalent), they run one tier lower, on a higher-tier model (Opus, Sol or an equivalent). No reviewer runs on a frontier-class model unless the user said so. If the tool does not let you choose a model, leave the choice to the tool.
 
@@ -56,6 +44,20 @@ Angles:
 - **C. Tests and storage fit.** Can each test fail? Break the code and see, with your own mutations for every branch, sort key and tie-break the diff adds, and for each class of bug that the author's list leaves out. Then each acceptance criterion that a change to the code can break: break it in a way that the author's list does not have, and see whether a test fails. `reviewer.md` says when a listed mutation is run again. Does each random test's generator draw every value of the closed sets it uses? Only when the diff touches storage, a wire format or a migration: is anything saved that cannot be loaded back, and does it work on every database and platform the project supports, with several processes at once, and with the previous release still running? Otherwise say that part does not apply.
 
 If your tool has no subagents, do the three passes yourself, one after another, each the way `reviewer.md` says. A later round is then one more pass of your own, on the fixes, for the three things that "In a later round" of `reviewer.md` names. Write each pass's findings into a list before you fix anything, and read the diff fresh each time. The reader still knows your reasoning, so say in the pull request body that the review was done by the author alone.
+
+### A change that only makes a check pass
+
+A warning from the linter in test code, or an import that the tests of one platform do not use: where the fix weakens no test, the check itself says whether it is right, and a reviewer could only run the check again. Such a change gets no reviewer when all of these hold:
+
+- The check runs no test: it is one of the project's format or lint commands.
+- The change touches only tests and the code that only tests use.
+- It weakens no test. It removes or skips none, and limits none to fewer platforms or setups. Each test still runs the same code on the same inputs, and ignores no error that it did not ignore before. No assertion changes, apart from its layout. No warning is turned off for more than the one item that the change names.
+- You saw the check fail before the change and pass after it, in the setup where it failed, or in the nearest one that this session has.
+- The test runner lists the same tests before and after the change, and they pass.
+
+If one of them does not hold, the change gets the reviewers of its size. If all hold, no reviewer starts and no round runs. The pull request says under "How it was verified" that no reviewer read the change, with each of these points as the evidence. Where there is no pull request, your reply to the user says it.
+
+This part is for a review that another skill of this set starts. When the user asked for this review themselves, run it, with the reviewers of the change's size.
 
 ## What comes back
 
