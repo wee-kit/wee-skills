@@ -95,7 +95,7 @@ Everything in one round, so that the round is one commit for the code and one fo
   - A problem that the round did not cause is not fixed in it, also not a small one: the user's go did not cover it. It goes into the reply of step 5 as a proposal.
   - Where that file names the pull request body and your final reply, it means the pull request description and the reply of step 5.
 
-  A round whose code is a few lines that you wrote yourself gets the one reviewer with the angle for a change of a few lines, as that file says. A round that changed only text, as that file defines text, gets no review: it cannot break the code.
+  A round whose code is a few lines that you wrote yourself gets the one reviewer with the angle for a change of a few lines, as that file says. A round that changed only text, as that file defines text, gets no review: it cannot break the code, and whoever asked for the text reads it. That file gives one reviewer to a change that is only text from the start, because nobody has read that one yet.
 - **Checks and push.** Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says.
 - **The pull request description.** Correct each line that the round made false. If the user changed an acceptance criterion, say so there, with the old and the new form. Add a line on the round's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that is still open.
 

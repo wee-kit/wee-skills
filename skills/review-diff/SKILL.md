@@ -54,13 +54,15 @@ Each reviewer returns a list. Every finding has a severity, a file and line, its
 
 A reviewer also lists each probe that it could not run or could not finish inside a time limit, with the command and what stopped it. What such a probe would have shown is not checked. Do not start the reviewer again for it. If it was the only evidence that an acceptance criterion is met, or that a fix closed its finding, run it yourself. If you cannot either, the criterion is not shown to be met, or the finding is still open: the pull request says so, and does not say that it closes the issue on a criterion that nothing shows. Name each such probe in the pull request, as "When the review is over" says.
 
-Do not lower a severity because another layer would stop the input, and do not close a blocker about an acceptance criterion with a comment. If you disagree with it, the pull request says it is part of the issue, not that it closes it, and your final reply says why.
+Do not lower a severity because another layer would stop the input, and do not close a blocker about an acceptance criterion with a comment.
+
+You may leave a blocker or a should-fix unapplied because you disagree with it only when you can show that it is wrong: with a run of your own whose result contradicts its probe, or with the rule of the project that its fix would break. That you would have written it another way, or that the input is unlikely, shows nothing: fix the finding. A finding that you showed to be wrong goes to the owner with what you showed. If it is a blocker about an acceptance criterion, the pull request still says that it is part of the issue, not that it closes it, and your final reply says why.
 
 ## What you do with it
 
 The review runs in rounds, four at most. The first round is the reviewers above, on the whole diff. Each later round is one reviewer that checks the fixes of the round before it, and nothing else ("Later rounds" below). The review is over when a round leaves you no code to fix.
 
-What you fix depends on the round:
+What you fix depends on the round. A finding that you showed to be wrong, as "What comes back" says, is left out in every round:
 
 - **Rounds 1 and 2:** every blocker and should-fix.
 - **Round 3:** every blocker. A should-fix only if its fix changes nothing but text. Every other finding goes to the owner.
@@ -73,10 +75,10 @@ Each round goes in this order:
    - Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only in the first or the second round, only if its fix is a change of a few lines, in a commit of its own, and only inside a guard: the next round checks the fix and does not review it afresh. If you run this file from `work-on-issue`, the guard is step 6 of `../work-on-issue/SKILL.md`, with its boundary and its budget. If you run it alone, the problem is in the files the diff changes. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them. The ones you fix here count as fixes of the round.
    - An acceptance criterion that the reviewer of a change of a few lines names as not touched is not shown to be met. Where the diff is the whole change, it must hold without the diff: show that with a run of your own, or treat the criterion as a blocker. Where the diff is one round on top of finished work, the criterion was judged with that work.
    - If the round then leaves nothing that you fix, the review is over: go to "When the review is over".
-2. **Fix.** Keep the fixes apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, as `../shared/documentation.md` says.
+2. **Fix.** Keep the fixes apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the fixes to documentation pages if there are any. You write those yourself: a page is not an implementer's. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, as `../shared/documentation.md` says.
 3. **Check the fixes before they are committed.** Whoever writes the fixes does this, you or an implementer. An implementer makes the commit itself, so its brief carries the findings with their probes and asks for all three:
    - Run the checks that the project's hook does not run. They must pass.
-   - Each comment, message and documentation line that a fix adds or changes is read against the code. Each says what the code does, and no more. Most of what a later round finds is such a line.
+   - Each comment and message that a fix adds or changes is read against the code, and so is each line of a documentation page that you changed. Each says what the code does, and no more. Most of what a later round finds is such a line.
    - The reviewers' probes run again on the fixes, once. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: undo the failed fix and its test, so that neither is in the commit or in the working tree, and the finding is open.
 4. **Go on or end.** If the fixes changed only text, the review is over: they cannot break the code. If they changed code, start the next round, as "Later rounds" says, and go back to point 1 with what it found.
 
@@ -85,7 +87,7 @@ Every fix to the code is checked by the round after it, and there is no fifth ro
 ## When the review is over
 
 - A blocker about an acceptance criterion that is still open means the pull request is part of the issue, not that it closes it.
-- Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings you disagree with, findings your fix did not close, findings about behaviour that came without a probe, the should-fix findings of the third round that needed a change to the code, and everything the fourth round found. Do not drop one silently.
+- Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings that you showed to be wrong, with what you showed, findings your fix did not close, findings about behaviour that came without a probe, the should-fix findings of the third round that needed a change to the code, and everything the fourth round found. Do not drop one silently.
 - Each probe that a reviewer could not run or could not finish goes there too, with the command and what stopped it, and what is not shown without it.
 - A fix that you took out after the fourth round leaves a commit that no reviewer read. Name it there too.
 
