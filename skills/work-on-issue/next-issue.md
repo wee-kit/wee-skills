@@ -2,7 +2,7 @@
 
 For `SKILL.md` in this folder, when the user names no issue. The steps that this file names by number are steps of that file.
 
-"Work on the next ticket" leaves the choice to you. Choose, say what you chose, and start. Do not ask which one.
+"Work on the next ticket" leaves the choice to you. Choose and start. Do not ask which one.
 
 1. **Scope.** If the user named a group ("the next one in the 1.2 milestone", "the next bug"), only that group counts. Otherwise every open issue of the tracker does.
 2. **Candidates.** An open issue is a candidate unless one of these holds:
@@ -20,8 +20,8 @@ For `SKILL.md` in this folder, when the user names no issue. The steps that this
    - Read the issue's state and its comments once more. If work on it has started by now, choose again without it.
    - Comment on the issue that you take it, and move it to the state that means work has started, as "Moving an issue" in `../shared/tracker.md` says.
    - Then read the comments again. If another session's comment that it takes the issue stands before yours, the issue is theirs. Take your comment back: delete it, or say in a second comment that you do not take the issue. Leave the state as it is, and choose again without that issue.
-6. Tell the user in a line or two which issue you took and why it came first, and each issue that would have come before it but is not ready, with what it waits for. Do not wait for an answer. Go on with step 1 ("Read").
+6. Go on with step 1 ("Read"). Write no message for the choice: the start message of step 1 says it. There it takes one or two more lines: why this issue came first, and each issue that would have come before it but is not ready, with what it waits for.
 
 If no candidate is ready, do not start one and do not wait: tell the user what each candidate waits for, and stop. If there is no candidate, say so. For GitHub, "Choosing the next issue" in `../shared/github.md` has the commands.
 
-If step 1 shows, before you made a branch, that you cannot work on the issue after all, give it back: move it to the state it had, take your comment back, tell the user why, and choose again without it.
+If step 1 shows, before you made a branch, that you cannot work on the issue after all, give it back: move it to the state it had, take your comment back, and choose again without it. The start message of the issue you take then says in a line which issue you gave back and why.
