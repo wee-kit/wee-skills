@@ -96,6 +96,8 @@ While you apply, write nothing in the chat: the user has the plan, and the reply
   - Where that file names the pull request body and your final reply, it means the pull request description and the reply of step 5.
 
   A round whose code is a few lines that you wrote yourself gets the one reviewer with the angle for a change of a few lines, as that file says. A round that changed only text, as that file defines text, gets no review: it cannot break the code, and where a person asked for the text, that person reads it. That file gives one reviewer to a change that is only text from the start, because nobody has read that one yet.
+
+  A round that only rewords a few lines of prose gets no review either, also where that file counts the prose as code because a program passes it on or an agent reads it: a message, a help text, a prompt, rules for agents. Configuration is not prose, and neither is a change that adds or removes a rule. Read each new sentence against what it must agree with: the code, the documentation, and the other copy where the text lives in two places. Then quote each new sentence in the reply of step 5, so that the user reads it there.
 - **Checks and push.** Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says.
 - **The pull request description.** Correct each line that the round made false. If the user changed an acceptance criterion, say so there, with the old and the new form. Add a line on the round's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that you did not apply.
 
@@ -105,7 +107,7 @@ Head the reply `Applied`. It is not a second handoff: it says only what changed 
 
 1. Each line of the plan that you applied, with its number, what changed in a few words, and its commit or its link.
 2. Each line that you did not apply, with the reason: a proposal with no answer, a line that waits, a line that is held, a line that did not work as planned. Then each new proposal: a problem that the review found and the round did not cause.
-3. The checks you ran, with their results. Then the review: how many rounds ran, what they found, what you applied, and each finding that you did not apply, with the reason.
+3. The checks you ran, with their results, and each check that you did not run again because the round could not affect it. Then the review: how many rounds ran, what they found, what you applied, and each finding that you did not apply, with the reason.
 
 Then end the turn. The user's next message is handled the same way, from step 1.
 
