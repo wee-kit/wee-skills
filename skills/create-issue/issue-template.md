@@ -25,7 +25,8 @@ issue would show open tasks. -->
 
 ## Touches
 
-<!-- The files or folders you expect to change. -->
+<!-- The files or folders you expect to change. They tell whoever takes the issue where its
+work ends. -->
 
 ## Depends on
 

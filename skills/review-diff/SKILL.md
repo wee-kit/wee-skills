@@ -47,10 +47,9 @@ If your tool has no subagents, do the three passes yourself, one after another, 
 
 ## What comes back
 
-Each reviewer returns a list. Every finding has a severity, a file and line, its evidence and the smallest fix. `reviewer.md` says what each severity means.
+Each reviewer returns a list. Every finding has a severity, a file and line, its evidence and the smallest fix. `reviewer.md` says what each severity means, and what the evidence of each kind of finding is.
 
-- For a finding about behaviour, the evidence is a failing example with the probe that shows it: test code or a command, so that you can run it again. Without a probe it is a guess. Ask the reviewer for the probe, if your tool lets you continue a subagent. If it does not, do not apply the finding, and list it with those you did not apply.
-- For a finding about a name, a place, a rule written twice or a sentence, the evidence is the line itself with the rule it breaks, and the search that finds the other copy where there is one.
+For a finding about behaviour, the evidence is a failing example with the probe that shows it: test code or a command, so that you can run it again. Without a probe it is a guess. Ask the reviewer for the probe, if your tool lets you continue a subagent. If it does not, do not apply the finding, and list it with those you did not apply.
 
 A reviewer also lists each probe that it could not run or could not finish inside a time limit, with the command and what stopped it. What such a probe would have shown is not checked. Do not start the reviewer again for it. If it was the only evidence that an acceptance criterion is met, or that a fix closed its finding, run it yourself. If you cannot either, the criterion is not shown to be met, or the finding is still open: the pull request says so, and does not say that it closes the issue on a criterion that nothing shows. Name each such probe in the pull request, as "When the review is over" says.
 
@@ -90,6 +89,7 @@ Every fix to the code is checked by the round after it, and there is no fifth ro
 - Findings you did not apply go into the pull request body under "How it was verified" and into your final reply, with the reason, one line each: nits, findings that you showed to be wrong, with what you showed, findings your fix did not close, findings about behaviour that came without a probe, the should-fix findings of the third round that needed a change to the code, and everything the fourth round found. Do not drop one silently.
 - Each probe that a reviewer could not run or could not finish goes there too, with the command and what stopped it, and what is not shown without it.
 - A fix that you took out after the fourth round leaves a commit that no reviewer read. Name it there too.
+- The reviewers' reports are evidence. "How it was verified" sums them up: how many rounds ran, what each found and what you applied. Do not paste them whole.
 
 ## Later rounds
 
@@ -101,7 +101,3 @@ A later round does not review the change afresh. It checks that the fixes of the
 4. The findings that these fixes answer, as the reviewers wrote them, each with its probe. For a problem that this diff did not cause and that you fixed, a line on what it was.
 
 Do not say how you fixed a finding, and do not say that you think it is closed.
-
-## Keep
-
-The reviewers' reports are evidence. Summarize them in the pull request's "How it was verified" part: how many rounds ran, what each found, what you applied, and what is still open. Do not paste them whole.

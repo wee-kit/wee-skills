@@ -49,8 +49,6 @@ Each heading names the angle that works through its lines. Work through the line
 
 ## Documentation (angle B)
 
-Where the project keeps documentation, read `../shared/documentation.md`, seen from this file's folder. It says when a page must change and what a page holds.
+Where the project keeps documentation, read `../shared/documentation.md`, seen from this file's folder. It says when a page must change, what a page holds, and the home of a sentence that a page should not hold.
 
 - A documentation page in the repository that the diff makes false, or something a reader can now observe that no page states. Search the documentation for each public name the diff adds, renames or removes.
-- A sentence the diff adds to a page that the page should not hold: its reader cannot observe it or would not act on it. Read the lines the diff adds to the documentation, and name for each such sentence the home it should have: a comment at the code or a test.
-- A page that promises more than the code does, in a sentence the diff added. The smallest fix says less.

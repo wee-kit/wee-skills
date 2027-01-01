@@ -49,9 +49,7 @@ When the user asks you to break a design document or a project into issues, the 
 The issue follows `issue-template.md` in this folder, with its sections in order. Use it also when the project has a template of its own. If the project's instructions ask for that one, still use this one, and say so in your reply. Read it now; do not write it from memory. Delete a section that has nothing under it, except "Done when".
 
 - **Title.** The outcome, not the activity: "Refresh tokens expire after 30 days", not "Work on token expiry".
-- **What to do.** What must be true afterwards, and the constraints that are already decided. It is not a design: the session that takes the issue plans how. Name a solution only where one is already decided, and say where that decision is recorded.
 - **Read first.** Link a document by its path and heading, and code by its path and the name of the function or type. A line number goes stale with the next commit; if you need one, use a link pinned to a commit. When a linked page is long, quote the one sentence that matters. Check that every link opens.
-- **Touches.** The files or folders you expect to change. They tell the session that takes the issue where its work ends.
 
 ### Acceptance criteria
 
