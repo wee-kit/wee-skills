@@ -23,30 +23,36 @@ problem: what it was, and its commit, so that the owner can revert it. -->
 
 ## Where to spend your review
 
-<!-- The places where a person's attention is worth more than what the tests and the reviewers
-already gave. One numbered list, with no groups. Nothing that is safe to skip is listed: what is
-not here needs no more than a normal read.
+<!-- The places in the diff that a reviewer should read with care. One numbered list, with no
+groups. Nothing that is safe to skip is listed: what is not here needs no more than a normal read.
 
-An item qualifies only if both hold:
-- It is a judgement that the tests and the reviewers could not settle, or something that nothing
-  verified: a product question you decided, a trade-off you took, a place where you departed from
-  the issue, a name or a home for a type that you were unsure of, a branch that no test reaches.
-- It is costly to change after the merge, or it changes what a user sees.
-Code that is new and tested is not an item. Neither is a fact about how the code works.
+An item is a place in the code, not a decision. Do not ask the reviewer to decide anything here:
+your decisions are in the handoff. The code of a decision is an item only when it qualifies as a
+place.
 
-Each item has three sentences at most:
-1. A question in bold that the reviewer can answer with yes or no.
-2. What you chose, and what goes wrong if that was the wrong choice. If you cannot say what goes
-   wrong, it is not an item.
-3. A link to that place in this pull request's diff, with the name as its text.
+A place qualifies if one of these holds:
+- Risky: it is the part most likely to be wrong, or a mistake there costs most. A new rule, an
+  edge case, a branch that no test reaches, several writers at once, something that nothing
+  verified, a part that you were unsure of.
+- Not straightforward: a reader does not see why it is right without help. Logic that depends on
+  something elsewhere, an order that matters, a pattern that is new to this codebase, a workaround.
+- Hard to fix later: what is stored or sent, a migration, what other programs call.
+Code that is new, plain and tested is not an item. Neither is a data definition, a rename, a move
+or a copy of an existing pattern.
 
-One decision is one item, also when it shows at several places of the diff: link the place that
-matters most. List every item that qualifies. There is no limit, and no number to reach.
-Order the items by what a wrong choice costs after the merge, the most costly first: what is
-stored or sent and what other programs call, then what the product does, then speed and cost, then
-names.
+Each item has these four parts, in this order, and no more:
+1. The place in bold, as a link to it in this pull request's diff, with its name as the text.
+2. Which of the three it is: risky, not straightforward, or hard to fix later.
+3. Why, in one sentence: what the code does there that earns the label.
+4. What to check there, in one sentence: what would be wrong if it is wrong.
+For example:
+1. **[`refresh_session`](link)** Risky. Two requests can renew the same session at once, and the
+   second one wins. Check that the token of the first one stops working.
 
-If nothing qualifies, write one line: that nothing here needs more than a normal read, and why. -->
+One place is one item. List every place that qualifies. There is no limit, and no number to
+reach. Order them by what a mistake there costs, the most costly first.
+
+If no place qualifies, write one line: that nothing here needs more than a normal read, and why. -->
 
 ## How it was verified
 
