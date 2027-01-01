@@ -1,6 +1,6 @@
 ---
 name: address-feedback
-description: Use when the user answers your handoff, or reviews a pull request or other work that you handed over as finished, in the chat, with changes they want, questions, or both ("rename X, drop follow-up 2, and why did you choose Y?"). Answers the questions first and changes nothing, lists each request and decision in a numbered plan, and waits for the user's go. Applies the plan at once only when the message leaves nothing open. Not for a review that arrives as an event of the pull request.
+description: Use when the user answers your handoff, or reviews a pull request or other work that you handed over as finished, in the chat, with changes they want, questions, or both ("rename X, drop follow-up 2, and why did you choose Y?"). Answers the questions first and waits for the user's go while anything is open. Not for a review that arrives as an event of the pull request.
 ---
 
 # Address feedback
@@ -9,7 +9,7 @@ The user has read your handoff, the pull request and the docs changes. Now they 
 
 This file is for work that you handed over as finished: a handoff, or another task that you reported as done. A correction in the middle of a task is not feedback on finished work: do what the user says there, without this file.
 
-The project's rules are in its own instructions. They win over this file on how code and tests are written, which commands check a change, and how a commit is named. The order of this file, with its wait for the user's go, and its "Do not" list hold in every project. If the project's instructions contradict one of those, follow this file and say so in your reply. For how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder. Its rules are the default: where the project contradicts one of them, the project wins on that point.
+The project's rules are in its own instructions. They win over this file on how code and tests are written, which commands check a change, and how a commit is named. The order of this file, with its wait for the user's go, and its "Do not" list hold in every project. If the project's instructions contradict one of those, follow this file and say so in your reply. For how code is written, read and follow `../shared/code-conventions.md`, seen from this file's folder.
 
 The other skills of this set sit beside this one: `../work-on-issue/SKILL.md`, `../review-diff/SKILL.md`, `../open-pr/SKILL.md` and `../create-issue/SKILL.md`, seen from this file's folder. Where a step names one, read that part of the file and follow it.
 
@@ -19,8 +19,6 @@ Words used here:
 - **A decision** is the user's word on something you left to them: a decision of yours that they keep or reverse, a follow-up that they take or drop.
 - **A question** is something the user wants to know before they decide.
 - **The plan** is the numbered list of what you will do when the user says go.
-- **Open** is what stands between the message and the work: a question that has no answer yet, or a request or a decision that step 1 calls open.
-- **A hold** is the user's word not to start yet, on everything or on the lines they name. Step 1 says how long it lasts.
 
 ## 1. Sort the message
 
@@ -30,7 +28,7 @@ Read the whole message before you do anything. Put each part of it in one of thr
 - A request with a condition that you can check yourself ("rename it, unless something outside the crate uses it") is a request. Check the condition. It is a question only if the check leaves the choice to the user.
 - If you cannot tell a request from a question, it is a question. A wait costs the user one message. A change they did not want costs a round of work.
 
-A request or a decision is open in two cases:
+A question is open until you have answered it. A request or a decision is open in two cases:
 
 - **You cannot apply it as it is written.** You do not know what it means, it names something that is not there, or it contradicts another one.
 - **It has a cost the user probably did not see.** It breaks an acceptance criterion, it reverses a decision that the project recorded before this pull request, or it breaks something that works now. Say which, and let the user confirm it. A decision that your handoff named is not such a cost: the user read it there, with what it costs, and may reverse it with a word.
@@ -51,7 +49,7 @@ The message has no question, nothing in it is open, and no hold covers everythin
 
 ## 3. If something is open, or a hold covers everything: answer and wait
 
-Change nothing: no edit to a file, no commit, no push, nothing in the tracker or on the pull request, and no subagent that prepares a change. You may read the code, run a test and try an input, and you should: an answer that you checked is worth more than one from memory. One thing goes on while you wait: an event of the pull request, such as a failed check, is handled as step 9 of `../work-on-issue/SKILL.md` says.
+Change nothing: no edit to a file, no commit, no push, nothing in the tracker or on the pull request, and no subagent that prepares a change. You may read the code, run a test and try an input, and you should: an answer that you checked is worth more than one from memory. One thing goes on while you wait: an event of the pull request, such as a failed check, is handled as `../work-on-issue/pull-request-events.md` says.
 
 Reply in this order. Leave out a part that has nothing in it.
 
