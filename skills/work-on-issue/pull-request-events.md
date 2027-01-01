@@ -17,7 +17,7 @@ A fix that changes code is reviewed before the push, by the rule for feedback in
 
 - The round is the commits of this fix.
 - There is no plan. In place of the user's words and the lines of the plan, the intent starts with what the fix answers, word for word: the review or the comment, or the name of the failed check and what it printed.
-- Where that point names the reply of step 5, it means what you tell the user after the push.
+- Where that point names the reply of step 5, it means what you tell the user after the push. That is also where you quote a rewording that gets no review.
 
 Taking the base branch into yours is not a fix, and gets no review.
 
