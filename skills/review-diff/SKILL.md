@@ -56,7 +56,7 @@ A reviewer also lists each probe that it could not run or could not finish insid
 
 Do not lower a severity because another layer would stop the input, and do not close a blocker about an acceptance criterion with a comment.
 
-You may leave a blocker or a should-fix unapplied because you disagree with it only when you can show that it is wrong: with a run of your own whose result contradicts its probe, or with the rule of the project that its fix would break. That you would have written it another way, or that the input is unlikely, shows nothing: fix the finding. A finding that you showed to be wrong goes to the owner with what you showed. If it is a blocker about an acceptance criterion, the pull request still says that it is part of the issue, not that it closes it, and your final reply says why.
+You may leave a blocker or a should-fix unapplied because you disagree with it only when you can show that it is wrong: with a run of your own that contradicts it, or with what its fix would break: a rule of the project, an acceptance criterion, or what the user asked for in their own words. That you would have written it another way, or that the input is unlikely, shows nothing: fix the finding. A finding that you showed to be wrong goes to the owner with what you showed. If it is a blocker about an acceptance criterion, the pull request still says that it is part of the issue, not that it closes it, and your final reply says why.
 
 ## What you do with it
 
@@ -78,7 +78,7 @@ Each round goes in this order:
 2. **Fix.** Keep the fixes apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the fixes to documentation pages if there are any. You write those yourself: a page is not an implementer's. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, as `../shared/documentation.md` says.
 3. **Check the fixes before they are committed.** Whoever writes the fixes does this, you or an implementer. An implementer makes the commit itself, so its brief carries the findings with their probes and asks for all three:
    - Run the checks that the project's hook does not run. They must pass.
-   - Each comment and message that a fix adds or changes is read against the code, and so is each line of a documentation page that you changed. Each says what the code does, and no more. Most of what a later round finds is such a line.
+   - Each comment and message that a fix adds or changes is read against the code. You do the same for each line of a documentation page that you changed. Each says what the code does, and no more. Most of what a later round finds is such a line.
    - The reviewers' probes run again on the fixes, once. A probe that still fails gets one more fix, in the same commit. If it fails after that, stop fixing that finding, in this round and in later ones: undo the failed fix and its test, so that neither is in the commit or in the working tree, and the finding is open.
 4. **Go on or end.** If the fixes changed only text, the review is over: they cannot break the code. If they changed code, start the next round, as "Later rounds" says, and go back to point 1 with what it found.
 

@@ -108,13 +108,13 @@ If a product question is not settled in the issue or in the project's documents,
 You own the design and the result. An implementer subagent writes the code, unless the whole change is a change of a few lines: the end of this step says what you do then.
 
 1. Name the data shape first: types, tables and messages before functions. For each public thing you name, say where it lives, by the project's rules. Look at what the callers will hold before you choose. These are your decisions, not the implementer's. Private helpers and the files they need are the implementer's: do not plan them.
-2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Mark each criterion that a documentation page meets, and not the code, as yours: the implementer changes no page (step 5). Point at files; do not paste them. Give it what the checks need and it cannot find itself, such as the address of a database you started. It makes one commit: ask for more only if the user asked for them, or for an extra of step 6.
+2. Write the brief: the acceptance criteria word for word, the data shape with the place of each public part, the files to touch, the tests to write, and what is out of scope. Mark each criterion that a documentation page meets, and not the code, as met by a page that you write: the implementer changes no page (step 5). Point at files; do not paste them. Give it what the checks need and it cannot find itself, such as the address of a database you started. It makes one commit: ask for more only if the user asked for them, or for an extra of step 6.
 3. Start a subagent. The first line of its prompt is `Read <absolute path of this folder>/implementer.md before anything else.`, then the brief. Give it the implementer's model and your own effort, as "Models" above says.
 4. Read its whole diff before the review: you answer for it. Check that the public shape is where your brief put it. Judge by the project's rules each new file and each helper the implementer added itself, which its report lists: a misplaced one goes back in the fix round. Its report also gives the list of mutations (what it broke, which test failed, and which acceptance criterion a break was for), which goes into the pull request, and the checks it ran with their results: do not run again what passed on that commit.
 5. A fix round after review goes to a fresh implementer, with the original brief and the findings, each with its probe. If you wrote the change yourself, there is no brief yet: write one now, as point 2 says. It runs the probes again before it commits, as point 3 of "What you do with it" in `../review-diff/SKILL.md` says. A change of a few lines you make yourself.
 6. If the implementer stops, because the brief cannot work or it met a product question, settle the matter yourself, by step 3 for a product question. Then send your answer to the same implementer, if your tool lets you continue one. If it does not, start a fresh one with the brief and your answer, and tell it that the working tree holds the unfinished work of the one before: it reads that first and keeps what fits.
 
-Write the code yourself, the way steps 1 to 7 of `implementer.md` say, in two cases: the whole change that the issue needs is a change of a few lines, or your tool has no subagents. Points 2, 3 and 6 then fall away, and so do steps 8 and 9 of `implementer.md`, which are for a subagent: you decide a product question by step 3, and you go on to the review and the pull request. Keep what an implementer reports: the list of mutations, and the checks you ran with their results. If the change grows past a few lines while you write it, finish it yourself: it then gets the three reviewers.
+Write the code yourself, the way steps 1 to 7 of `implementer.md` say, in two cases: the whole change that the issue needs is a change of a few lines, or your tool has no subagents. Points 2, 3 and 6 then fall away, and so do steps 8 and 9 of `implementer.md` and the sentences of its step 3 about documentation pages, which are for a subagent: you write the pages in step 5, you decide a product question by step 3, and you go on to the review and the pull request. Keep what an implementer reports: the list of mutations, and the checks you ran with their results. If the change grows past a few lines while you write it, finish it yourself: it then gets the three reviewers.
 
 ## 5. Docs
 
@@ -122,7 +122,7 @@ If the project has documentation, decide after you have read the implementer's d
 
 What you do then depends on where the page lives:
 
-- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself, here and in each fix round of the review: a page is never the implementer's. Before you commit it, read each line you added or changed against the code. Make it its own commit before the review, so that the reviewers read it too.
+- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself, here and in each fix round of the review: a page is never the implementer's. Before you commit it, read each line you added or changed against the code. Make it its own commit before the review, so that the reviewers read it too. The exception is a page that a check of the project compares with the code, so that the implementer had to leave its work uncommitted: commit the page and the code together.
 - **Outside this repository,** such as a wiki, a shared document or another repository: do not change it. List each page that is now outdated: where it is, what on it is no longer true, and what it should say. Change those pages only if the user asks.
 
 The pull request and your final reply say which pages you changed, which pages outside the repository are now outdated, or that none had to change and why.
@@ -151,7 +151,7 @@ Run `../open-pr/SKILL.md`. It also moves the issue to the state that means it wa
 
 The pull request stays yours until it is merged or closed. Start watching it as soon as it is open, without being asked, if your tool can deliver its events to this session. A failed check, a review or a comment then starts a new turn here by itself. This step is the user's instruction to watch, so do not ask first, also where your tool would have you ask. The way to watch is a subscription to the pull request's activity, a webhook, or the tool's own way to watch or auto-fix a pull request.
 
-Never watch with a timer: no check on a schedule, no loop, no sleep. A pull request can stay open for days, and a timer would wake this session all that time, mostly for nothing. If that is the only way your tool has, do not watch. The user can still ask for it.
+Never watch with a timer: no check on a schedule, no loop, no sleep. The watch has no end that you control: the pull request stays open until the owner merges or closes it. If that is the only way your tool has, do not watch. The user can still ask for it.
 
 The second line of your final reply says that this session watches the pull request and fixes what comes up, or that it does not and why. Then end the turn. Do not wait for the first event.
 
@@ -173,9 +173,9 @@ A fix that changes code is reviewed before the push, by the rule for feedback in
 
 Taking the base branch into yours is not a fix, and gets no review.
 
-Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. Add a line on the fix's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that is still open. After each push, tell the user in a line or two what the event was, what you pushed, each finding of the review that is still open, with the reason, and each problem it found that the fix did not cause.
+Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. Add a line on the fix's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that you did not apply. After each push, tell the user in a line or two what the event was, what you pushed, each finding of the review that you did not apply, with the reason, and each problem it found that the fix did not cause.
 
-If your tool gives rules of its own for what to do with an event, follow them too. Where they are stricter, they win. Whether the watch starts is not such a rule: the first paragraph of this step decides that. For GitHub, `../shared/github.md` has the commands that read a check's output and a review's comments.
+If your tool gives rules of its own for what to do with an event, follow them too. Where they are stricter, they win. Whether the watch starts is not such a rule: this step decides that. For GitHub, `../shared/github.md` has the commands that read a check's output and a review's comments.
 
 ## 10. When the user answers the handoff
 
@@ -187,7 +187,7 @@ This is about a message in the chat. A review or a comment on the pull request r
 
 These hold from step 3 on. They are not a step of their own.
 
-- A decision is recorded as "Where a decision is recorded" in `../shared/documentation.md` says: on a page or at the code, in the same pull request. Your final reply names every decision, wherever it is recorded.
+- A decision is recorded as "Where a decision is recorded" in `../shared/documentation.md` says, in the same pull request as the code. Your final reply names every decision, wherever it is recorded.
 - Do not open follow-up issues: the owner decides which become issues. Propose each in your final reply, not in the pull request description. Step 3 of `../open-pr/SKILL.md` says what a proposal needs, and has you search the tracker's open issues first: one that an issue already covers is not a follow-up.
 - A note for a later task is a comment on that task's issue.
 
