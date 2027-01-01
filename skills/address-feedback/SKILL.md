@@ -107,7 +107,7 @@ Head the reply `Applied`. It is not a second handoff: it says only what changed 
 
 1. Each line of the plan that you applied, with its number, what changed in a few words, and its commit or its link.
 2. Each line that you did not apply, with the reason: a proposal with no answer, a line that waits, a line that is held, a line that did not work as planned. Then each new proposal: a problem that the review found and the round did not cause.
-3. The checks you ran, with their results, and each check that you did not run again because the round could not affect it. Then the review: how many rounds ran, what they found, what you applied, and each finding that you did not apply, with the reason.
+3. The checks you ran, with their results. Then the review: how many rounds ran, what they found, what you applied, and each finding that you did not apply, with the reason.
 
 Then end the turn. The user's next message is handled the same way, from step 1.
 
