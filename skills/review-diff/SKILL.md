@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The author cannot see their own blind spots. A review counts only when the reader did not see your reasoning. Give each reviewer the things listed below and nothing else. Do not tell them what you think is right or what you already checked.
 
-Words used here: **the base branch** is the branch the pull request will target. **Acceptance criteria** are the issue's lines that say when it is done. **The checks** are the project's format, lint and test commands. **Text** is comments and documentation pages. A line of code, a test, a message the program prints, a comment that a tool reads, and a text file that a program or an agent reads, such as configuration or a prompt, are **code**.
+Words used here: **the base branch** is the branch the pull request will target. **Acceptance criteria** are the issue's lines that say when it is done. **The checks** are the project's format, lint and test commands. **Text** is comments and documentation pages. A line of code, a test, a message the program prints, a comment that a tool reads, and a text file that a program or an agent reads, such as configuration or a prompt, are **code**. **A change of a few lines** adds, changes or removes at most 10 lines of code, tests not counted, and adds no type, no public function and no file other than a test file.
 
 ## Before you start anyone
 
@@ -20,7 +20,7 @@ Words used here: **the base branch** is the branch the pull request will target.
 Start three subagents in parallel, each with one angle. Two kinds of change get one reviewer:
 
 - A change that is only text: angle B.
-- A code change of a few lines, of the size that you write yourself and do not hand to an implementer: the angle for a change of a few lines, the last one under "Angles" below.
+- A code change of a few lines: the angle for a change of a few lines, the last one under "Angles" below.
 
 If your tool can limit a subagent to read-only tools, do so.
 
@@ -70,7 +70,7 @@ Each round goes in this order:
 
 1. **Sort what came back.**
    - Check the author's mutation list against what the reviewers found. A mutation that a reviewer says survives means the test cannot fail, or that no test guards the acceptance criterion it breaks. It is a should-fix, and the round decides what you do with it, as for any other.
-   - Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only in the first or the second round, in a commit of its own, and only inside a guard. If you run this file from `work-on-issue`, the guard is step 6 of `../work-on-issue/SKILL.md`, with its boundary and its budget. If you run it alone, the problem is in the files the diff changes and small next to the diff. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them. The ones you fix here count as fixes of the round.
+   - Problems the reviewers list as not caused by this diff are yours to sort. Fix one here only in the first or the second round, only if its fix is a change of a few lines, in a commit of its own, and only inside a guard: the next round checks the fix and does not review it afresh. If you run this file from `work-on-issue`, the guard is step 6 of `../work-on-issue/SKILL.md`, with its boundary and its budget. If you run it alone, the problem is in the files the diff changes. Otherwise propose it as a follow-up in your final reply, or name it there under "also noticed". Do not open issues for them. The ones you fix here count as fixes of the round.
    - If the round then leaves nothing that you fix, the review is over: go to "When the review is over".
 2. **Fix.** Keep the fixes apart from the task's commits: one commit for the code fixes of the round, not one for each finding, and one for the documentation fixes if there are any. A finding about behaviour gets a test, made from the reviewer's probe. A documentation sentence of yours that promises more than the code does is fixed by saying less, as `../shared/documentation.md` says.
 3. **Check the fixes before they are committed.** Whoever writes the fixes does this, you or an implementer. An implementer makes the commit itself, so its brief carries the findings with their probes and asks for all three:
