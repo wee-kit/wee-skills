@@ -24,7 +24,7 @@ Words used here:
 
 ## What you write in the chat
 
-The user runs several sessions at once and reads a message only when it tells them something they need. From the first step to the handoff, a session writes these messages and no others:
+The user runs several sessions at once and reads a message only when it tells them something they need. From the first step to the handoff, a session has three messages to write:
 
 1. **The start** (step 1), as soon as you have read the issue, or claimed it where you chose it yourself: that you take it, and what the outcome will be. It is the first thing you write, and no run goes without it.
 2. **A dependency** (step 2): one line when you build on the branch of another issue. When the work has to wait for another issue, that it waits, and later that it starts.
@@ -32,11 +32,9 @@ The user runs several sessions at once and reads a message only when it tells th
 
 A message without which the work cannot go on is not one of them, and is still written: a question that these rules have you ask, what you found where they have you stop and wait for the user's word, and the report of work that you cannot finish. A message from the user gets its answer.
 
-Everything else stays out of the chat. Apart from these messages, write nothing between two tool calls. Do not say what you are about to do or what you just did: not for a step, a subagent that started or came back, a check that passed, a review round, a commit or a push. Do not report what you found or decided on the way: it has a home in the pull request body or in a list of the handoff, and the user reads it there once.
+Whatever else you write while you work is a progress line: five words at most, which name what you do now, such as "Reading the code." or "Waiting for the reviewers." It has no second sentence. Your tool may ask you for such a line, and a turn that ends only to wait for a subagent or a command may need one. These rules ask for none.
 
-Most of the work is waiting for a subagent or for a command in the background, and a turn that ends only to wait has nothing to tell. End it without a message. The same holds for a turn in which one subagent came back and others still run.
-
-Your tool may ask you, while you work, to say what you are doing. The user of these rules asked for no such notes, so give the tool the least that it takes: five words at most, which name what you do now, such as "Reading the code." or "Waiting for the reviewers." Not what you found, not what comes next, and no second sentence. A turn that cannot end without a reply gets the same five words.
+A progress line never says what you found or decided, or what comes next: not the result of a step, of a subagent, of a check or of a review round. All of that has a home in the pull request body or in a list of the handoff, and the user reads it there once.
 
 After the handoff, `pull-request-events.md` in this folder and `../address-feedback/SKILL.md` say what you write.
 
