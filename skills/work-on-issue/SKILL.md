@@ -1,6 +1,6 @@
 ---
 name: work-on-issue
-description: "Use when the user tells you to work on, implement or fix an issue or a ticket, such as 'work on #42', or to take the next one ('work on the next ticket'). Takes one issue from reading to an opened pull request and a handoff reply."
+description: "Use when the user tells you to work on, implement or fix an issue or a ticket, such as 'work on #42', or to take the next one ('work on the next ticket'). Takes one issue from reading to an opened pull request and a handoff reply. Also use it when an event of that pull request, such as a failed check or a review, wakes the session."
 ---
 
 # Work on an issue
@@ -104,6 +104,8 @@ While you work you will see problems the issue does not name, and the implemente
 Every extra is named in the pull request and in your final reply, and every decision you take about one is in your final reply. Step 3 of `../open-pr/SKILL.md` says what each of them needs.
 
 ## 7. Independent review
+
+If you built on the branch of another issue and it gets new commits while you work, take them into yours before the review, the way the project updates a branch. If it was merged in the meantime, your base branch is the default branch.
 
 Run `../review-diff/SKILL.md`. It reviews in rounds, four at most, and says what you fix in each and when the review is over. A problem beyond the issue that its reviewers report is sorted by step 6 above. Keep the list of what you did not fix, with the reason, for the pull request body and your final reply.
 

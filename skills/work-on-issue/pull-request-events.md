@@ -1,6 +1,6 @@
 # An event of the pull request
 
-For `SKILL.md` in this folder, each time an event of the pull request wakes the session that watches it. The steps that this file names by number are steps of that file.
+For `SKILL.md` in this folder, each time an event of the pull request wakes the session that watches it. Step 9, which this file names, is a step of that file.
 
 When an event wakes the session:
 

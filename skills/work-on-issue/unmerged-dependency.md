@@ -15,5 +15,3 @@ Your work then needs code that the default branch does not have. Find that issue
   - When the pull request is open, or the issue was merged in the meantime, end the script or the timer, read the issue again and go on from here.
   - Until you start, do not move the issue and do not comment that you started.
 - **Several are not merged.** If their branches are stacked on each other, build on the top one. If they are not, ask the user which one to build on: a branch has one base. If one of them has no pull request yet, wait for it first.
-
-If the branch you built on gets new commits while you work, take them into yours before the review, the way the project updates a branch. If it was merged in the meantime, your base branch is the default branch.

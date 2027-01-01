@@ -1,6 +1,6 @@
 ---
 name: address-feedback
-description: Use when the user answers your handoff, or reviews a pull request or other work that you handed over as finished, in the chat, with changes they want, questions, or both ("rename X, drop follow-up 2, and why did you choose Y?"). Answers the questions first and waits for the user's go. Not for a review that arrives as an event of the pull request.
+description: Use when the user answers your handoff, or reviews a pull request or other work that you handed over as finished, in the chat, with changes they want, questions, or both ("rename X, drop follow-up 2, and why did you choose Y?"). Answers the questions first and waits for the user's go while anything is open. Not for a review that arrives as an event of the pull request.
 ---
 
 # Address feedback
@@ -28,7 +28,7 @@ Read the whole message before you do anything. Put each part of it in one of thr
 - A request with a condition that you can check yourself ("rename it, unless something outside the crate uses it") is a request. Check the condition. It is a question only if the check leaves the choice to the user.
 - If you cannot tell a request from a question, it is a question. A wait costs the user one message. A change they did not want costs a round of work.
 
-A request or a decision is open in two cases:
+A question is open until you have answered it. A request or a decision is open in two cases:
 
 - **You cannot apply it as it is written.** You do not know what it means, it names something that is not there, or it contradicts another one.
 - **It has a cost the user probably did not see.** It breaks an acceptance criterion, it reverses a decision that the project recorded before this pull request, or it breaks something that works now. Say which, and let the user confirm it. A decision that your handoff named is not such a cost: the user read it there, with what it costs, and may reverse it with a word.
