@@ -20,7 +20,8 @@ For `SKILL.md` in this folder, when the user names no issue. The steps that this
    - Read the issue's state and its comments once more. If work on it has started by now, choose again without it.
    - Comment on the issue that you take it, and move it to the state that means work has started, as "Moving an issue" in `../shared/tracker.md` says.
    - Then read the comments again. If another session's comment that it takes the issue stands before yours, the issue is theirs. Take your comment back: delete it, or say in a second comment that you do not take the issue. Leave the state as it is, and choose again without that issue.
-6. Go on with step 1 ("Read"). Write no message for the choice: the start message of step 1 says it. There it takes one or two more lines: why this issue came first, and each issue that would have come before it but is not ready, with what it waits for.
+6. **Write the start message now,** right after the claim and before any other tool call: you have read the issue, and the user does not know yet which one you took. Step 1 ("Read") says what it holds. Here it takes one or two more lines: why this issue came first, and each issue that would have come before it but is not ready, with what it waits for.
+7. Go on with step 1 ("Read"). Its point about the start message is done.
 
 If no candidate is ready, do not start one and do not wait: tell the user what each candidate waits for, and stop. If there is no candidate, say so. For GitHub, "Choosing the next issue" in `../shared/github.md` has the commands.
 
