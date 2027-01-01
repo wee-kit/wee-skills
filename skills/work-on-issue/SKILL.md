@@ -122,7 +122,7 @@ If the project has documentation, decide after you have read the implementer's d
 
 What you do then depends on where the page lives:
 
-- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself, here and in each fix round of the review: a page is never the implementer's. Before you commit it, read each line you added or changed against the code. Make it its own commit before the review, so that the reviewers read it too. The exception is a page that a check of the project compares with the code, so that the implementer had to leave its work uncommitted: commit the page and the code together.
+- **In this repository,** versioned together with the code: change it in this pull request, without being asked. Write the docs change yourself, here and in each fix round of the review: a page is never the implementer's. Before you commit it, read each line you added or changed against the code. Make it its own commit before the review, so that the reviewers read it too. The exception is a page without which a check of the project fails on the code: commit the page and the code together.
 - **Outside this repository,** such as a wiki, a shared document or another repository: do not change it. List each page that is now outdated: where it is, what on it is no longer true, and what it should say. Change those pages only if the user asks.
 
 The pull request and your final reply say which pages you changed, which pages outside the repository are now outdated, or that none had to change and why.
