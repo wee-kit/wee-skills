@@ -22,7 +22,7 @@ Write a comment for the next reader of the code. It is not a record of what you 
 - Inside a function, comment only to say why, not what.
 - A test's name says what it checks. Comment in a test only what the name cannot say, such as why this input.
 - A rule that a page of the project's documentation states is held by a test and is not repeated in a comment: the comment points to the page. A rule or an edge case that is too small for a page is held by its test, and the comment keeps only the reason for it.
-- Why one piece of code has its shape is said in a comment at that code, not on a page. So is a decision that no page records: at the code that enforces it. A rule that code in more than one place must hold to, such as the order of locks, is stated once: on a page if the project has one for the people who change its code, otherwise in a comment at one of those places. The other comments point to it.
+- Why one piece of code has its shape is said in a comment at that code, not on a page. So is a decision that does not go on a page, at the code that enforces it: "Where a decision is recorded" in `documentation.md` in this folder says which decisions go on a page. A rule that code in more than one place must hold to, such as the order of locks, is stated once: on a page if the project has one for the people who change its code, otherwise in a comment at one of those places. The other comments point to it.
 
 **Why:** a comment is neither compiled nor tested, so a long one goes out of date and nothing fails. And a reader who meets ten lines of comment skips the one that matters.
 
