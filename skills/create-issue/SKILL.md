@@ -11,7 +11,7 @@ One issue is one outcome, small enough for one branch and one pull request.
 
 Create an issue only when the user asked for one. A problem you noticed yourself is something you propose in your reply, not something you file.
 
-**The tracker** is where the project's issues live. Use the command-line tool or the connector your session has for it. For GitHub, `../shared/github.md`, seen from this file's folder, has the commands.
+Read `../shared/ground-rules.md`, seen from this file's folder, if you have not yet: it holds the words used here and the rules for every step. For GitHub, `../shared/github-issues.md` has the commands.
 
 ## 1. Understand what is asked
 
@@ -46,7 +46,7 @@ When the user asks you to break a design document or a project into issues, the 
 
 ## 4. Write it
 
-The issue follows `issue-template.md` in this folder, with its sections in order. Use it also when the project has a template of its own. If the project's instructions ask for that one, still use this one, and say so in your reply. Read it now; do not write it from memory. Delete a section that has nothing under it, except "Done when".
+The issue follows `issue-template.md` in this folder, with its sections in order. Use it also when the project has a template of its own. Read it now; do not write it from memory. Delete a section that has nothing under it, except "Done when".
 
 - **Title.** The outcome, not the activity: "Refresh tokens expire after 30 days", not "Work on token expiry".
 - **Read first.** Link a document by its path and heading, and code by its path and the name of the function or type. A line number goes stale with the next commit; if you need one, use a link pinned to a commit. When a linked page is long, quote the one sentence that matters. Check that every link opens.
@@ -73,7 +73,7 @@ No secrets, tokens, personal data or customer data. In a public tracker, nothing
 
 ## 5. Create it
 
-Create the issue with the title and the body. If you create it with a shell command, write the body to a file outside the repository and pass the file, never a quoted argument: the backticks, `$` signs and line breaks of a description break shell quoting.
+Create the issue with the title and the body, and pass the body as a file.
 
 Set the labels and the milestone the way this tracker uses them. Do not assign anyone unless the user asked.
 
