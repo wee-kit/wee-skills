@@ -34,7 +34,7 @@ A message without which the work cannot go on is not one of them, and is still w
 
 Whatever else you write while you work is a progress line: five words at most, which name what you do now, such as "Reading the code." or "Waiting for the reviewers." It has no second sentence. Your tool may ask you for such a line, and a turn that ends only to wait for a subagent or a command may need one. These rules ask for none.
 
-A progress line never says what you found or decided, or what comes next: not the result of a step, of a subagent, of a check or of a review round. All of that has a home in the pull request body or in the handoff, and the user reads it there once.
+A progress line never says what you found or decided, or what comes next: not the result of a step, of a subagent, of a check or of a review round. All of that has a home in the pull request body or in a list of the handoff, and the user reads it there once.
 
 After the handoff, `pull-request-events.md` in this folder and `../address-feedback/SKILL.md` say what you write.
 
@@ -77,11 +77,11 @@ Your work then needs code that the default branch does not have. Read `unmerged-
 - If the project has hooks to turn on, turn them on the way its instructions say. Never skip a hook (`--no-verify`).
 - Stage exact paths with `git add <path>`, never `git add -A`.
 - An issue that you claimed when you chose it is already moved: skip this point. Otherwise move the issue to the state that means work has started, such as "In progress", as "Moving an issue" in `../shared/tracker.md` says. The state tells a second session not to start the same work, so do not comment that you started.
-- Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, go on: it is a "Not done" point of your final reply, with the command that was refused.
+- Comment on the issue that you started, with the branch name, only when the issue does not show that state: the tracker has none, or you could not move the issue to it. If you could not, go on: it goes under "Not done" in your final reply, with the command that was refused.
 
 ## 3. Product questions
 
-If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Do not ask, and do not write it in the chat now. It goes into your final reply, which step 3 of `../open-pr/SKILL.md` lays out, so keep the question, what you chose, the alternative and what it costs if you are wrong. Record the decision in the same pull request, as "Decisions and follow-ups" below says.
+If a product question is not settled in the issue or in the project's documents, decide it with your best judgement and keep going. Do not ask, and do not write it in the chat now. It goes under "Decided" in your final reply, which step 3 of `../open-pr/SKILL.md` lays out, so keep the question, what you chose, the alternative and what it costs if you are wrong. Record the decision in the same pull request, as "Decisions and follow-ups" below says.
 
 ## 4. Implement and test
 
@@ -114,16 +114,16 @@ While you work you will see problems the issue does not name, and the implemente
 - **Boundary.** Only in the files the issue gives as the place of the work, such as its "Touches" list. A file that it only gives to read does not count. If it gives none, only in the files the task's own commits change. A problem anywhere else is a proposed follow-up.
 - **Budget.** The extras together should add no more source lines than the task's own commits (`git diff --numstat`, test files left out). The budget decides what you start, not what you keep: before you brief an extra, estimate its size, and do not start one that would take the extras past the budget. Start with the ones that matter most. An extra that is started is finished, even if it comes out larger than you estimated: say so in your final reply. Never throw away finished, checked work to meet the budget. What you did not start is a proposed follow-up.
 - **Own commits.** Each extra is its own commit after the task's commits, so that the owner can revert one. Make them before the review, so that its first round reads them whole. An extra that comes up during the review is fixed only if it is a change of a few lines, with the fixes of the first or the second round, so that the next round checks it: a later round checks a fix and does not review it afresh. A larger one, and what you find after the second round, is a proposed follow-up. One that you started as a few lines and that came out larger is still finished, as "Budget" says: name it in your final reply.
-- **Not a reason to add checks.** In code that this task did not write, do not add a guard against an input that another layer keeps out (the database, the caller), unless an acceptance criterion asks for it. Where it is worth an issue of its own, propose it as a follow-up in your final reply instead. The code that the task itself adds is another matter: a reviewer reports such an input there as a should-fix, and you fix it as `../review-diff/SKILL.md` says.
+- **Not a reason to add checks.** In code that this task did not write, do not add a guard against an input that another layer keeps out (the database, the caller), unless an acceptance criterion asks for it. Name it under "also noticed" in your final reply instead. The code that the task itself adds is another matter: a reviewer reports such an input there as a should-fix, and you fix it as `../review-diff/SKILL.md` says.
 - **Recorded decisions stand.** Do not reverse a decision the project already records. Say in your final reply that you think it should change, and why.
 
-Every extra is named in the pull request, and every decision you take about one is in your final reply. Step 3 of `../open-pr/SKILL.md` says what a decision needs there.
+Every extra is named in the pull request and in your final reply, and every decision you take about one is in your final reply. Step 3 of `../open-pr/SKILL.md` says what each of them needs.
 
 ## 7. Independent review
 
 If you built on the branch of another issue and it gets new commits while you work, take them into yours before the review, the way the project updates a branch. If it was merged in the meantime, your base branch is the default branch.
 
-Run `../review-diff/SKILL.md`. It reviews in rounds, four at most, and says what you fix in each and when the review is over. A problem beyond the issue that its reviewers report is sorted by step 6 above. Keep the list of what you did not fix, with the reason, for the pull request body, and what in it is more than a nit also for your final reply.
+Run `../review-diff/SKILL.md`. It reviews in rounds, four at most, and says what you fix in each and when the review is over. A problem beyond the issue that its reviewers report is sorted by step 6 above. Keep the list of what you did not fix, with the reason, for the pull request body and your final reply.
 
 ## 8. Pull request and handoff
 
