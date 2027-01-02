@@ -2,9 +2,7 @@
 
 Commands for the skills of this set that find, choose or create issues on GitHub, or that need the pull request of another issue. `github.md` in this folder has the commands for one issue and its pull request, and "Issue state" there reads and sets an issue's state.
 
-`gh pr create`, `gh issue create`, `gh issue view` and `gh issue list` use GitHub's GraphQL API, which some sandboxes refuse. The commands below use `gh api` (REST), which works in both. Type `{owner}/{repo}` literally: `gh api` fills both in from the git remote.
-
-A command that lists something returns one page, of 100 at most. Where the repository has more, ask for the next page with `&page=2`, or with `-f page=2` in a search.
+What the top of `github.md` says about `gh api` and about pages holds here too.
 
 ## Finding an issue
 

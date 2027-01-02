@@ -2,7 +2,7 @@
 
 For `SKILL.md` in this folder, when the user names no issue. The steps that this file names by number are steps of that file.
 
-"Work on the next ticket" leaves the choice to you. Choose and start. Do not ask which one. The start message is written here, at the claim, and not in step 1.
+"Work on the next ticket" leaves the choice to you. Choose and start. Do not ask which one.
 
 1. **Scope.** If the user named a group ("the next one in the 1.2 milestone", "the next bug"), only that group counts. Otherwise every open issue of the tracker does.
 2. **Candidates.** An open issue is a candidate unless one of these holds:

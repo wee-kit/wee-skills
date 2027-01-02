@@ -12,11 +12,11 @@ For `SKILL.md` in this folder, each time an event of the pull request wakes the 
 | Nothing to do: the notice that the watch started, a check that still runs or that passed while others run, a comment that asks for nothing | No message. |
 | The checks of a push have all passed | One line: the handoff could not say so. |
 
-**A fix** follows the same rules as the work before it. A change of a few lines you make yourself, and a larger one goes to a fresh implementer with a brief. What you write while you work on it is a progress line.
+**A fix** follows the same rules as the work before it: step 4 of `SKILL.md` says who writes it, and what you write while you work on it is a progress line.
 
 **Its review.** A fix that changes code is reviewed before the push, as "The review of the round" in `../address-feedback/SKILL.md` says, with two differences. The round is the commits of this fix. And the intent starts with what the fix answers, word for word: the review or the comment, or the name of the failed check and what it printed.
 
-**The push.** Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description, and add a line on the fix's review under "How it was verified".
+**The push.** Run the checks and push as "Before a push" in `../open-pr/SKILL.md` says. If the fix makes a line of the pull request description false, correct the description. Add a line on the fix's review under "How it was verified": how many rounds ran, what they found, what you applied, and each finding that you did not apply.
 
 **The one message** comes after the push, in a line or two: what the event was, what you pushed, each finding of the review that you did not apply, with the reason, each problem it found that the fix did not cause, and each sentence that you reworded without a review, quoted.
 

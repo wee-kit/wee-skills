@@ -12,7 +12,7 @@
 500 skills/shared/documentation.md
 900 skills/shared/github-issues.md
 1200 skills/shared/github.md
-850 skills/shared/ground-rules.md
+1000 skills/shared/ground-rules.md
 650 skills/shared/tools.md
 150 skills/shared/tracker.md
 2450 skills/work-on-issue/SKILL.md

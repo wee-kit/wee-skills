@@ -21,11 +21,18 @@ The order of work, the templates of this set and "Never" below hold in every pro
 
 ## While you work
 
-- **Progress lines.** Between the messages that a skill names, what you write is a progress line: five words at most, which name what you do now, such as "Reading the code." It never says what you found or decided, or what comes next. All of that has a home in the pull request or in the reply that the skill names, and the user reads it there once. A subagent writes nothing but its report.
+- **Progress lines.** Between the messages that a skill names, what you write is a progress line: five words at most, which name what you do now, such as "Reading the code." It never says what you found or decided, or what comes next. All of that has a home in the pull request or in the reply that the skill names, and the user reads it there once. The skills ask for no progress line: write one only where your tool asks for it, or where a turn cannot end without a reply. A subagent writes nothing but its report, and such a line where its tool asks for one.
 - **Time limits.** Run every command that builds or tests under a time limit: `timeout <seconds> <command>`, or the limit that your tool's shell takes. Take the limit from a run that you timed. Give the command nothing to wait for: no prompt, and no input from the terminal.
 - **Staging.** Stage exact paths with `git add <path>`, never `git add -A`.
 - **Long text for a command.** A pull request description, an issue or a comment of more than a line goes into a file outside the repository, and the command gets the file, never a quoted argument: backticks, `$` signs and line breaks break shell quoting.
-- **Helper scripts.** `scripts/` in this folder holds them. They need `bash` and `git`. Run one with `bash <path of the script>`, and with `--help` for what it takes.
+- **What is pushed.** Push new commits, and do not rewrite what is pushed, so that whoever read the branch sees what changed since they looked.
+
+## Helper scripts
+
+`scripts/` in this folder holds them. A skill names one by its file name. Run it with `bash <absolute path of the script>`, and with `--help` for all that it takes. They need `bash`, `git` and the tools that every Unix system has.
+
+- **`try-break.sh --limit <seconds> --swap <file> <broken copy> -- <command>`** shows whether a test can fail. Write the broken version of the file to a copy outside the tree. The script puts the copy in place of the file, runs the command under the time limit and puts the file back. Its last line says `caught`, `survived`, `timed out` or `could not run`. Read the output above that line: each test that the break is for must have failed, and not the build.
+- **`scratch-tree.sh`**, run inside the repository, makes a folder outside it that holds the tree, and prints its path. The folder is not a git repository.
 
 ## Never
 
@@ -33,5 +40,4 @@ The order of work, the templates of this set and "Never" below hold in every pro
 - Never close an issue or move it to a state that means done. The merge does that, or the owner.
 - Never open an issue that the user did not ask for. Propose it as a follow-up in the handoff: the owner decides which become issues.
 - Never skip a hook (`--no-verify`). Never skip, disable or weaken a test or a check to make it pass.
-- Never rewrite what is pushed. Push new commits, so that whoever read the branch sees what changed since they looked.
 - Never commit or push while `git branch --show-current` prints the base branch.

@@ -4,7 +4,7 @@ For `SKILL.md` in this folder, when an issue that yours depends on is not merged
 
 Your work then needs code that the default branch does not have. Find that issue's open pull request: one that says it closes the issue or is part of it, one whose branch starts with the issue's number, or one whose branch a comment on the issue names. A pull request that only mentions the issue is not it.
 
-- **It has an open pull request.** Build on its branch. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it is a follow-up in the handoff.
+- **It has an open pull request.** Build on its branch. That branch is your base branch: you make your branch from it, and your pull request will target it and show only your own work (a stacked pull request). Tell the user in a line which issue is not merged and which branch you build on. Do not wait for an answer. Never commit to that branch: a problem you find in it is a "Follow-up" point of the handoff, also though an open issue covers that branch.
 - **It has none.** You cannot start yet. A branch with no pull request is work that is not finished: do not build on it. Do not ask: wait for the pull request, and start by yourself as soon as it is open.
   - Watch for it in the first of these ways that your tool has:
     1. Events that the tool delivers to this session, such as a subscription to the repository's new pull requests.

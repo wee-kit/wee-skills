@@ -32,8 +32,8 @@ Issue: <where it is, or "none">
 Intent: <the acceptance criteria, word for word>
 Angle: <A, B, C, or "a change of a few lines">
 Checklists: <absolute path of this folder>/checklist.md <and the project's own, if it has one>
-The author's mutations: <what was broken and which tests failed, or "none">. They hold one
-break for each new test and none for the acceptance criteria.
+The author's mutations: <what was broken and which tests failed: a break for the new tests,
+and none for the acceptance criteria. Or "none".>
 ```
 
 ## What comes back
@@ -64,7 +64,7 @@ Each round goes in this order:
    - A mutation of the author's list that a reviewer says survives is a should-fix: its test cannot fail, or no test guards the criterion it breaks.
    - A problem that this diff did not cause is yours to sort. Fix it only in round 1 or 2, only as a change of a few lines in a commit of its own, and only inside a guard: step 6 of `../work-on-issue/SKILL.md` when you run this file from there, and otherwise the files that the diff changes. It then counts as a fix of the round. Otherwise it is a follow-up in your reply where it is worth an issue of its own, and left out where it is not.
    - A criterion that the reviewer of a change of a few lines names as not touched is not shown to be met. Where the diff is the whole change, it must hold without the diff: show that with a run of your own, or treat the criterion as a blocker. Where the diff is one round on top of finished work, the criterion was judged with that work.
-2. **Fix.** One commit for the code fixes of the round, apart from the task's commits, and one for the fixes to documentation pages, which you write yourself. A finding about behaviour gets a test, made from the reviewer's probe. A sentence that promises more than the code does is fixed by saying less.
+2. **Fix.** One commit for the code fixes of the round, apart from the task's commits, and one for the fixes to documentation pages, which you write yourself. A finding about behaviour gets a test, made from the reviewer's probe. A sentence of a documentation page that promises more than the code does is fixed as `../shared/documentation.md` says.
 3. **Check the fixes before they are committed.** Whoever writes the fixes does this, you or an implementer, whose brief carries the findings with their probes.
    - The checks that the fixes can affect and that the project's hook does not run pass, as "Before a push" in `../open-pr/SKILL.md` says.
    - Each comment, message and documentation line that a fix adds or changes is read against the code. It says what the code does, and no more. Most of what a later round finds is such a line.
@@ -89,7 +89,7 @@ failed, or "none">
 
 The pull request body and your reply say what is still open. Do not drop one of these silently:
 
-- **An open blocker about an acceptance criterion:** the pull request is part of the issue, and does not close it. The same holds for a criterion that nothing shows to be met.
+- **An open blocker about an acceptance criterion:** the pull request is part of the issue, and does not close it. The same holds for such a blocker that you showed to be wrong, and for a criterion that nothing shows to be met: the owner decides, and your reply says why.
 - **Each finding that you did not apply,** with the reason, one line each, in the pull request under "How it was verified": nits, findings that you showed to be wrong, with what you showed, findings that your fix did not close, findings about behaviour that came without a probe, the should-fix findings of round 3 that needed a change to the code, and everything that round 4 found. All of them apart from the nits are also in your reply.
 - **Each probe that a reviewer could not run or finish,** with the command, what stopped it, and what is not shown without it.
 - **A commit of fixes that no reviewer read,** such as the one that takes a fix out after round 4.

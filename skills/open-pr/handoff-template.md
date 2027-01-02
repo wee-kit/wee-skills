@@ -34,6 +34,7 @@ One numbered list, with no groups and no limit. A point is on it when one of the
 - **Hard to change later:** a decision that costs more to change after the merge than now, because a client, a caller outside the repository or stored data would have to change with it.
 - **Changes what users see:** a decision about what a user or a client sees or can do, which the issue and the project's documents did not settle.
 - **Departs from the issue:** you did something other than what the issue's text says.
+- **Against the project's instructions:** a skill of this set had you do something that the project's instructions say otherwise, such as use this set's template. The owner settles it.
 - **Close call:** a decision of any kind where you were unsure between two options.
 - **Recorded decision:** a decision that the project records and that you think should change. You did not change it.
 - **Follow-up:** an issue that you would open, not opened. Search the tracker's open issues first: what an open issue already covers is left out.

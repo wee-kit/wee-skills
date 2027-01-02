@@ -20,7 +20,7 @@ Read the whole message before you do anything. Each part of it is one of these:
 - **A question:** something the user wants to know before they decide.
 - **A remark** that asks for nothing.
 
-The form does not decide. "Can you rename it to X?" is a request. "Why not X?" and "Shouldn't this be X?" are questions: the user wants the reason first. A request with a condition that you can check yourself ("rename it, unless something outside the crate uses it") is a request: check the condition. If you cannot tell a request from a question, it is a question: a wait costs the user one message, and a change they did not want costs a round of work.
+The form does not decide. "Can you rename it to X?" is a request. "Why not X?" and "Shouldn't this be X?" are questions: the user wants the reason first. A request with a condition that you can check yourself ("rename it, unless something outside the crate uses it") is a request: check the condition. It is a question only if the check leaves the choice to the user. If you cannot tell a request from a question, it is a question: a wait costs the user one message, and a change they did not want costs a round of work.
 
 **What is open.** A question is open until you have answered it. A request or a decision is open in two cases:
 
@@ -54,8 +54,8 @@ one you would take. The user can answer with a word.>
 **The plan**
 <Each request and decision in one numbered line, as you understood it: what will change, and
 where. Not the user's words: they read it to catch a misunderstanding. Mark a line that is not
-settled: "proposal" for a change that you propose and the user did not ask for, "waits" with
-what it waits for, "held", "dropped".>
+settled: "proposal" for a change that you propose and the user did not ask for, "waits" for a
+line that is open or depends on one that is, with what it waits for, "held", "dropped".>
 
 <What a go will do: "Say go, and I apply 1 to 4 and my proposal 6. 5 waits for your answer on
 the error text.">
@@ -78,7 +78,7 @@ A line keeps its number for the whole conversation. A line that is applied leave
 
 Everything in one round: one commit for the code and one for the documentation, and after them only the fixes of the round's review.
 
-- **Who writes it.** A change of a few lines you make yourself. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says. The brief has the lines of the plan word for word, without your reasons against them. You read the whole diff before you push.
+- **Who writes it.** A change of a few lines you make yourself, as `../shared/code-conventions.md` says how. A larger one goes to a fresh implementer with a brief, as step 4 of `../work-on-issue/SKILL.md` says. The brief has the lines of the plan word for word, without your reasons against them. You read the whole diff before you push.
 - **Tests.** A change of behaviour changes its test, or gets one.
 - **A decision that the user reversed.** Change the code and the place where the decision is recorded, in the same round.
 - **Docs.** Step 5 of `../work-on-issue/SKILL.md` says what you do with a page.

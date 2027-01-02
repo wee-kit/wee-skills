@@ -14,7 +14,7 @@ An item of "Where to spend your review" starts with a link like this:
 [the name the reader looks for](PR_FILES#diff-HASHRLINE)
 ```
 
-`bash scripts/diff-link.sh PATH LINE`, with the script in this folder, prints the part in brackets. `PATH` is the file's path from the repository's root, and `LINE` is the line number in the new version of the file (`grep -n`). Leave `LINE` out to link the whole file, as for code that was only removed. `PR_FILES` stays as it is until the pull request has a number.
+`bash SCRIPTS/diff-link.sh PATH LINE` prints the address in the round brackets. `SCRIPTS` is the absolute path of the `scripts` folder beside this file. `PATH` is the file's path from the repository's root, and `LINE` is the line number in the new version of the file (`grep -n`). Leave `LINE` out to link the whole file, as for code that was only removed. `PR_FILES` stays as it is until the pull request has a number.
 
 ## Push and open
 
@@ -27,7 +27,7 @@ The pull request now has a number, so its links can be filled in. Replace `PR_FI
 
 ```
 sed -i 's#PR_FILES#HTML_URL/files#g' BODY_FILE
-bash scripts/check-pr-body.sh --opened BODY_FILE
+bash SCRIPTS/check-pr-body.sh --opened BODY_FILE
 gh api -X PATCH repos/{owner}/{repo}/pulls/PR_NUMBER -F body=@BODY_FILE --jq .html_url
 ```
 
