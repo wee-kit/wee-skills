@@ -24,19 +24,17 @@ Words used here:
 
 ## What you write in the chat
 
-The user runs several sessions at once and reads a message only when it tells them something they need. From the first step to the handoff, a session writes these messages and no others:
+The user runs several sessions at once and reads a message only when it tells them something they need. From the first step to the handoff, a session has three messages to write:
 
-1. **The start** (step 1), as soon as you have read the issue: that you take it, and what the outcome will be. It is the first thing you write, and no run goes without it.
+1. **The start** (step 1), as soon as you have read the issue, or claimed it where you chose it yourself: that you take it, and what the outcome will be. It is the first thing you write, and no run goes without it.
 2. **A dependency** (step 2): one line when you build on the branch of another issue. When the work has to wait for another issue, that it waits, and later that it starts.
 3. **The handoff** (step 8).
 
 A message without which the work cannot go on is not one of them, and is still written: a question that these rules have you ask, what you found where they have you stop and wait for the user's word, and the report of work that you cannot finish. A message from the user gets its answer.
 
-Everything else stays out of the chat. Apart from these messages, write nothing between two tool calls. Do not say what you are about to do or what you just did: not for a step, a subagent that started or came back, a check that passed, a review round, a commit or a push. Do not report what you found or decided on the way: it has a home in the pull request body or in a list of the handoff, and the user reads it there once.
+Whatever else you write while you work is a progress line: five words at most, which name what you do now, such as "Reading the code." or "Waiting for the reviewers." It has no second sentence. Your tool may ask you for such a line, and a turn that ends only to wait for a subagent or a command may need one. These rules ask for none.
 
-Most of the work is waiting for a subagent or for a command in the background, and a turn that ends only to wait has nothing to tell. End it without a message. The same holds for a turn in which one subagent came back and others still run.
-
-Your tool may ask you, while you work, to say what you are doing. The user of these rules asked for no such notes, so give the tool the least that it takes: five words at most, which name what you do now, such as "Reading the code." or "Waiting for the reviewers." Not what you found, not what comes next, and no second sentence. A turn that cannot end without a reply gets the same five words.
+A progress line never says what you found or decided, or what comes next: not the result of a step, of a subagent, of a check or of a review round. All of that has a home in the pull request body or in a list of the handoff, and the user reads it there once.
 
 After the handoff, `pull-request-events.md` in this folder and `../address-feedback/SKILL.md` say what you write.
 
@@ -52,14 +50,14 @@ So no subagent runs on a frontier-class model, unless the user said so. If the t
 
 ## When the user names no issue
 
-"Work on the next ticket" leaves the choice to you. Read `next-issue.md` in this folder now and follow it: it says which issues count, which one comes first and how you claim it. Choose and start. Do not ask which one.
+"Work on the next ticket" leaves the choice to you. Read `next-issue.md` in this folder now and follow it: it says which issues count, which one comes first and how you claim it. Choose and start. Do not ask which one. The start message is written there, at the claim, and not in step 1.
 
 ## 1. Read
 
 - The issue and all its comments.
 - Name the session `[<the issue's number or key>] <the issue's title>`, such as `[#42] Rate limit the login endpoint` or `[APP-15] Add refresh token rotation`, if your tool lets a session rename itself. Write the number as the tracker shows it. If the name must be shorter, cut the end of the title, never the number. If your tool has no way to do it, go on, and do not ask the user to rename it.
 - If the issue is already in the state that means work has started, or in a later one such as "In review", or a comment from an agent says that it started the issue, treat the work as in progress somewhere else. The exception is an issue that you claimed yourself a moment ago, when you chose it. Tell the user what you found: the state, the comment, and the branch or the pull request if there is one. Then wait for their instruction, and do not go on before you have it. If they tell you to go on with that work, do not start again: check out its branch, read its commits and the comment that the earlier session left on the issue, and go on at the step where it stopped. A pull request that it opened is the one you go on with.
-- Write the start message now, before you read anything else and before you make the branch: the issue holds all that it needs. It is four lines at most. Its first line says that you take the issue, with its number and its title. Then the outcome in your own words: what a person can do, or what stops going wrong, once the pull request is merged. Leave out the plan, the files and how you will work. Do not wait for an answer.
+- Write the start message now, before you read anything else and before you make the branch: the issue holds all that it needs. Only if you chose the issue yourself, it is already written: `next-issue.md` had you write it at the claim. It is four lines at most. Its first line says that you take the issue, with its number and its title. Then the outcome in your own words: what a person can do, or what stops going wrong, once the pull request is merged. Leave out the plan, the files and how you will work. Do not wait for an answer.
 - The documents the issue names, and the documents those point to, as far as the task needs them. Follow a reference when what it leads to bears on the work. Do not read the whole documentation.
 - The issues it depends on. Note each one that is not merged yet: step 2 says what to do about it.
 - If the project keeps documentation: the pages that describe what the issue changes. Search the documentation for the names in the issue. What those pages state is part of the task, like an acceptance criterion, and goes into the brief.
@@ -72,6 +70,7 @@ Your work then needs code that the default branch does not have. Read `unmerged-
 
 ### Make the branch
 
+- The start message is in the chat before there is a branch. Look: if your only words so far are about what you are doing, such as "Choosing the next issue.", it is not there. Write it now.
 - Update the base branch from the remote and make a branch from it. Never commit or push while `git branch --show-current` prints the base branch.
 - Name the branch the way the project's instructions say. Only if they say nothing, name it with the issue's number or key, then two or three words that say what the work is, all in lower case and joined with `-`: `42-rate-limit-login`, or `app-15-refresh-token-rotation` for the key `APP-15`.
 - Use the name these rules give also when your tool gave the session a branch of its own, such as `claude/...`: this rule is the user's instruction to push to that name. Only if the push to it is refused, push to the tool's branch, and comment its name on the issue, so that the branch can still be found.
