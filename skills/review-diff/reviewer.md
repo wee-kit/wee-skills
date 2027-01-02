@@ -35,10 +35,10 @@ Severity is decided by these rules, not by how likely the input seems:
 
 ## In a later round
 
-When the prompt says that this is a later round, you do not review the diff afresh. You get the diff of the fixes and the findings that they answer, each with its probe. You get no angle, no checklist and no list of mutations. Do step 1 without the checklists, and step 2. Then report only these three things, in the form of step 5:
+When the prompt says that this is a later round, you do not review the diff afresh. You get the diff of the fixes and the findings that they answer, each with its probe. You get no angle and no checklist. You get the list of breaks that the author of the fixes made for the tests they added, or that there is none. Do step 1 without the checklists, and step 2. Then report only these three things, in the form of step 5:
 
-- **A finding that its fix did not close.** Run its probe again. It keeps the severity it had.
-- **Something the fix broke:** an input that gave the right output before the fix and gives a wrong one now, with the probe that shows it, or a test the fix added that cannot fail. Its severity follows the rules above.
+- **A finding that its fix did not close.** Run its probe again, once. It keeps the severity it had.
+- **Something the fix broke:** an input that gave the right output before the fix and gives a wrong one now, with the probe that shows it, or a test the fix added that cannot fail. Do not run a break of the author's list again, unless the test it names looks as if it could not fail that way: break the code yourself only for a test of the fixes that the list leaves out. Its severity follows the rules above.
 - **A comment, a message or a documentation line that the fix added or changed and that says more than the code does.** Should fix.
 
 Report no nits, and no problem that was there before the fixes, unless it is one of the findings you were given. If you find none of the three, say "no findings" and list what you ran. A finding whose probe you could not finish is not shown to be closed: say so, and list the probe as step 8 says.
