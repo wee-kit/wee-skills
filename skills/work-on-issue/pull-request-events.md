@@ -11,7 +11,7 @@ When an event wakes the session:
 - **The pull request was merged or closed.** Stop watching, and end the subscription if your tool has a way to.
 - **Nothing to do.** An event that you change nothing for and that needs no word from the user gets no message: the notice that the watch started, a check that still runs or that passed while others run, a comment that asks for nothing. Where the turn cannot end without a reply, the reply is one line. One thing is worth that line in any case: the checks of a push have all passed, because the handoff could not say so.
 
-A fix follows the same rules as the work before it, also in the chat: write nothing while you work on it, and one message after the push, as the end of this file says. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief.
+A fix follows the same rules as the work before it, also in the chat: what you write while you work on it is a progress line of five words at most, and the one message comes after the push, as the end of this file says. A change of a few lines you make yourself, a larger one goes to a fresh implementer with a brief.
 
 A fix that changes code is reviewed before the push, by the rule for feedback in the chat: the "Review" point of step 4 of `../address-feedback/SKILL.md`. Read it there, with these differences:
 
