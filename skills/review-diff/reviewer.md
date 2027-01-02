@@ -8,6 +8,8 @@ Run the one test that a mutation or a probe needs, not all the checks: running t
 
 Give every command a time limit: `timeout <seconds> <command>`, or the limit that your tool's shell takes. A command that hangs without one runs until the tool stops it, and that can be ten minutes for one probe. Take the limit from a run that you timed: run the test once on the code as the diff has it, and allow a few times that for the same test on a mutation. Where the project is compiled, a run on a mutation also builds again what the mutation touches: time a run that includes such a build, or add its time. A first build, which you cannot time before, gets the time you expect it to need. Give a command nothing to wait for: no prompt, and no input that it reads from the terminal.
 
+Do not wait longer than four minutes in one call, so no `sleep` above 240 seconds. Your tool keeps what you have read ready for five minutes. After a longer silence it reads all of it again at the full price, and that costs more than twenty short looks. Send a long run, such as a script that goes through your mutations, to the background with its output in a file, and look at the file every four minutes at most until the run has ended.
+
 When a command reaches its limit, find out why before you run anything else:
 
 - **The probe is wrong.** It waits for input, or it started a test that waits for something the probe never sends, such as a signal. Correct the probe and run it again.
@@ -35,10 +37,10 @@ Severity is decided by these rules, not by how likely the input seems:
 
 ## In a later round
 
-When the prompt says that this is a later round, you do not review the diff afresh. You get the diff of the fixes and the findings that they answer, each with its probe. You get no angle, no checklist and no list of mutations. Do step 1 without the checklists, and step 2. Then report only these three things, in the form of step 5:
+When the prompt says that this is a later round, you do not review the diff afresh. You get the diff of the fixes and the findings that they answer, each with its probe. You get no angle and no checklist. You get the list of breaks that the author of the fixes made for the tests they added, or that there is none. Do step 1 without the checklists, and step 2. Then report only these three things, in the form of step 5:
 
-- **A finding that its fix did not close.** Run its probe again. It keeps the severity it had.
-- **Something the fix broke:** an input that gave the right output before the fix and gives a wrong one now, with the probe that shows it, or a test the fix added that cannot fail. Its severity follows the rules above.
+- **A finding that its fix did not close.** Run its probe again, once. It keeps the severity it had.
+- **Something the fix broke:** an input that gave the right output before the fix and gives a wrong one now, with the probe that shows it, or a test the fix added that cannot fail. Do not run a break of the author's list again, unless the test it names looks as if it could not fail that way: break the code yourself only for a test of the fixes that the list leaves out. Its severity follows the rules above.
 - **A comment, a message or a documentation line that the fix added or changed and that says more than the code does.** Should fix.
 
 Report no nits, and no problem that was there before the fixes, unless it is one of the findings you were given. If you find none of the three, say "no findings" and list what you ran. A finding whose probe you could not finish is not shown to be closed: say so, and list the probe as step 8 says.
