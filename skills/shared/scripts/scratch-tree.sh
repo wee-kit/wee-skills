@@ -7,18 +7,21 @@ Usage: scratch-tree.sh [--at <commit> | --working-tree] [--link <path>]... [--co
 
 Run it inside the repository. It makes a new folder outside the repository, puts the tree into
 it and prints the folder's path. Delete the folder when you are done: rm -rf <folder>.
+The folder is not a git repository: a command that asks git fails there.
 
   (no option)        the tree of HEAD
   --at <commit>      the tree of that commit, such as the commit a diff starts at
   --working-tree     the files as they are now, with changes that are not committed
   --link <path>      also link this path, which git does not track and a run only reads,
-                     such as installed dependencies
+                     such as installed dependencies. A run that writes there writes into
+                     the repository
   --copy <path>      also copy this path, which git does not track and a run writes to,
                      such as a build cache
 
-Paths are seen from the repository's root. After a --copy, every tracked file in the folder
-gets the current time, so that a build tool that compares times builds it again and does not
-run what the cache holds.
+Paths are seen from the repository's root, and name what the tree does not hold. After a
+--copy, every tracked file in the folder gets the current time, so that a build tool that
+compares times builds it again and does not run what the cache holds. Do the same by hand
+(touch) after you bring a build cache another way.
 USAGE
 }
 
@@ -27,7 +30,7 @@ fail() {
   exit "${2:-64}"
 }
 
-commit="HEAD"
+commit=""
 working_tree=0
 linked_paths=()
 copied_paths=()
@@ -59,6 +62,17 @@ while [ $# -gt 0 ]; do
     *)
       fail "unknown argument: $1 (see --help)"
       ;;
+  esac
+done
+
+if [ "$working_tree" -eq 1 ] && [ -n "$commit" ]; then
+  fail "give --at or --working-tree, not both"
+fi
+commit="${commit:-HEAD}"
+
+for path in ${linked_paths[@]+"${linked_paths[@]}"} ${copied_paths[@]+"${copied_paths[@]}"}; do
+  case "/$path/" in
+    //* | */../*) fail "a path to link or copy is seen from the repository's root and stays inside it: $path" ;;
   esac
 done
 
@@ -100,23 +114,31 @@ if [ "$working_tree" -eq 1 ]; then
   (cd "$repository_root" && list_files | tar --null -T - -cf -) | tar -xf - -C "$scratch_folder" ||
     remove_and_fail "cannot copy the working tree"
 else
-  git -C "$repository_root" archive "$commit" | tar -xf - -C "$scratch_folder" ||
-    remove_and_fail "cannot copy the tree of $commit"
+  # Through an index of its own, and not with `git archive`, which leaves out and rewrites
+  # what the repository's attributes mark for an export.
+  index_file="$scratch_folder.index"
+  GIT_INDEX_FILE="$index_file" git -C "$repository_root" read-tree "$commit" &&
+    GIT_INDEX_FILE="$index_file" git -C "$repository_root" checkout-index --all --prefix="$scratch_folder/"
+  copy_status=$?
+  rm -f "$index_file"
+  [ "$copy_status" -eq 0 ] || remove_and_fail "cannot copy the tree of $commit"
 fi
 
 for path in ${linked_paths[@]+"${linked_paths[@]}"}; do
   [ -e "$repository_root/$path" ] || remove_and_fail "no such path to link: $path"
+  [ ! -e "$scratch_folder/$path" ] || remove_and_fail "the tree already holds $path: link what git does not track"
   mkdir -p "$(dirname "$scratch_folder/$path")"
   ln -s "$repository_root/$path" "$scratch_folder/$path" || remove_and_fail "cannot link $path"
 done
 
 for path in ${copied_paths[@]+"${copied_paths[@]}"}; do
   [ -e "$repository_root/$path" ] || remove_and_fail "no such path to copy: $path"
+  [ ! -e "$scratch_folder/$path" ] || remove_and_fail "the tree already holds $path: copy what git does not track"
   mkdir -p "$(dirname "$scratch_folder/$path")"
   cp -R -p "$repository_root/$path" "$scratch_folder/$path" || remove_and_fail "cannot copy $path"
 done
 
-if [ "${#copied_paths[@]}" -gt 0 ]; then
+if [ "${#copied_paths[@]}" -gt 0 ] && [ -n "$(list_files | tr '\0' '\n' | head -n 1)" ]; then
   (cd "$scratch_folder" && list_files | xargs -0 touch -c) || remove_and_fail "cannot set the files' times"
 fi
 

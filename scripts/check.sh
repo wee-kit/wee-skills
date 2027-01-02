@@ -11,6 +11,12 @@ problem() {
   problems=$((problems + 1))
 }
 
+skill_files="$(git ls-files --cached --others --exclude-standard 'skills/*.md')"
+if [ -z "$skill_files" ]; then
+  echo "check: git lists no skill file here: run this in a clone of the repository"
+  exit 1
+fi
+
 # Word limits: one line per file in scripts/word-limits.txt, "<limit> <path>".
 while IFS= read -r file; do
   limit="$(awk -v path="$file" '$2 == path { print $1 }' scripts/word-limits.txt)"
@@ -20,7 +26,7 @@ while IFS= read -r file; do
   elif [ "$words" -gt "$limit" ]; then
     problem "$file has $words words, and its limit is $limit: take something out, as AGENTS.md says"
   fi
-done < <(git ls-files --cached --others --exclude-standard 'skills/*.md')
+done <<<"$skill_files"
 
 while read -r limit file; do
   [ -z "$file" ] || [ -f "$file" ] || problem "scripts/word-limits.txt names $file, which is not there"
@@ -33,13 +39,13 @@ while IFS= read -r file; do
     case "$named" in
       AGENTS.md | CLAUDE.md) continue ;;
     esac
-    [ -f "$folder/$named" ] || problem "$file names \`$named\`, which is not there"
+    # A helper script is named by its file name alone.
+    [ -f "$folder/$named" ] || [ -f "skills/shared/scripts/$named" ] ||
+      problem "$file names \`$named\`, which is not there"
   done < <(grep -o '`[^` <>]*\.\(md\|sh\)`' "$file" | tr -d '`' | sort -u)
-done < <(git ls-files --cached --others --exclude-standard 'skills/*.md')
+done <<<"$skill_files"
 
-# The version is the same wherever it is written.
-version="$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' plugin.json)"
-[ -n "$version" ] || problem "plugin.json has no version"
+grep -q '"version": *"[0-9]' plugin.json || problem "plugin.json has no version"
 
 for script in skills/shared/scripts/*.sh scripts/*.sh; do
   bash -n "$script" || problem "$script does not parse"

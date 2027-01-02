@@ -68,9 +68,63 @@ if [ source/code.txt -ot "$work_folder/built-from-break" ]; then newer=no; else 
 expect "try-break: the file that is put back is not older than a build from the break" yes "$newer"
 git checkout -q source/code.txt
 
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" -- bash -c 'echo from-the-command; exit 1' >"$work_folder/out" 2>&1
+expect "try-break: the command's output reaches the caller" 1 "$(grep -c '^from-the-command$' "$work_folder/out")"
+expect "try-break: the result is the last line" "try-break: caught" "$(tail -n 1 "$work_folder/out" | cut -c1-17)"
+
+printf 'other=1\n' >source/other.txt
+printf 'other=broken\n' >"$work_folder/other-broken.txt"
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" --swap source/other.txt "$work_folder/other-broken.txt" -- bash -c 'grep -q broken source/code.txt && grep -q broken source/other.txt' >"$work_folder/out" 2>&1
+expect "try-break: two swaps are both in place for the command" 1 $?
+expect "try-break: two swaps are both put back" "value=2 other=1" "$(cat source/code.txt) $(cat source/other.txt)"
+rm source/other.txt
+
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" --swap ./source/code.txt "$work_folder/other-broken.txt" -- true >"$work_folder/out" 2>&1
+expect "try-break: one file given twice is refused" 64 $?
+expect "try-break: the refused run changes nothing" "value=2" "$(cat source/code.txt)"
+
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" -- bash -c 'exit 124' >"$work_folder/out" 2>&1
+expect "try-break: a command that exits with 124 by itself did not time out" 0 $?
+
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" -- no-such-test-runner >"$work_folder/out" 2>&1
+expect "try-break: a command that is not there could not run, status 3" 3 $?
+
+chmod 640 source/code.txt
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" -- rm source/code.txt >"$work_folder/out" 2>&1
+expect "try-break: a file that the command deleted is put back" "value=2" "$(cat source/code.txt)"
+expect "try-break: and it has its mode again" "640" "$(stat -c %a source/code.txt 2>/dev/null || stat -f %Lp source/code.txt)"
+
+bash "$helpers/try-break.sh" --limit 30 --swap source/code.txt "$work_folder/broken.txt" -- sleep 20 >"$work_folder/out" 2>&1 &
+script=$!
+sleep 3
+expect "try-break: the break is in place while the command runs" "value=broken" "$(cat source/code.txt)"
+SECONDS=0
+kill -TERM "$script"
+wait "$script"
+expect "try-break: the file is put back when the script is interrupted" "value=2" "$(cat source/code.txt)"
+expect "try-break: an interrupt ends the script at once" yes "$([ "$SECONDS" -lt 10 ] && echo yes || echo no)"
+
+# A tool that keeps what it built until the file's time, in whole seconds, or its size changes,
+# as an interpreter's cache does. The break has the size of the original.
+cat >"$work_folder/cached-grep" <<'TOOL'
+#!/usr/bin/env bash
+key="$(stat -c '%Y %s' "$1" 2>/dev/null || stat -f '%m %z' "$1")"
+if [ "$key" != "$(cat "$3.key" 2>/dev/null)" ]; then
+  cp "$1" "$3.built"
+  echo "$key" >"$3.key"
+fi
+grep -q "$2" "$3.built"
+TOOL
+printf 'value=9\n' >"$work_folder/same-size.txt"
+bash "$work_folder/cached-grep" source/code.txt value=2 "$work_folder/cache"
+bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/same-size.txt" -- bash "$work_folder/cached-grep" source/code.txt value=2 "$work_folder/cache" >"$work_folder/out" 2>&1
+expect "try-break: a tool that built the file a moment ago builds the break" 0 $?
+bash "$work_folder/cached-grep" source/code.txt value=2 "$work_folder/cache"
+expect "try-break: and builds the file that is put back, not the break again" 0 $?
+
 # try-break without the timeout command
 mkdir "$work_folder/bin"
-for tool in bash cat cp cmp mktemp rm sleep grep; do
+for tool in bash cat cp cmp mktemp rm sleep grep dirname basename touch; do
   # Looked up in the system's folders, so that a wrapper earlier in PATH is not linked.
   ln -s "$(PATH=/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin type -P "$tool")" "$work_folder/bin/$tool"
 done
@@ -79,6 +133,10 @@ expect "try-break: times out without the timeout command, status 2" 2 $?
 PATH="$work_folder/bin" bash "$helpers/try-break.sh" --limit 5 --swap source/code.txt "$work_folder/broken.txt" -- grep -q 'value=2' source/code.txt >"$work_folder/out" 2>&1
 expect "try-break: catches without the timeout command, status 0" 0 $?
 expect "try-break: the file is put back without the timeout command" "value=2" "$(cat source/code.txt)"
+SECONDS=0
+# Read through a pipe, which stays open for as long as anything that the command started runs.
+output="$(PATH="$work_folder/bin" bash "$helpers/try-break.sh" --limit 1 --swap source/code.txt "$work_folder/broken.txt" -- bash -c 'sleep 8; echo late' 2>&1)"
+expect "try-break: without the timeout command, the limit stops what the command started" yes "$([ "$SECONDS" -lt 7 ] && echo yes || echo no)"
 expect "try-break: no run leaves its backup folder behind" "" "$(ls "$TMPDIR")"
 
 # scratch-tree
@@ -109,6 +167,44 @@ expect "scratch-tree: --copy copies the path" "built" "$(cat "$scratch/cache/obj
 if [ "$scratch/source/code.txt" -nt "$scratch/cache/object" ]; then newer=yes; else newer=no; fi
 expect "scratch-tree: after --copy a source file is newer than the cache" yes "$newer"
 
+printf 'kept\n' >source/kept.txt
+printf 'gone\n' >source/gone.txt
+printf '#!/bin/sh\n' >source/run.sh
+chmod 755 source/run.sh
+mkdir export-ignored
+printf 'here\n' >export-ignored/file.txt
+printf '/export-ignored export-ignore\n' >.gitattributes
+git add source/kept.txt source/gone.txt source/run.sh export-ignored/file.txt .gitattributes
+git commit -q -m third
+scratch="$(bash "$helpers/scratch-tree.sh")"
+expect "scratch-tree: holds what the attributes leave out of an export" "here" "$(cat "$scratch/export-ignored/file.txt")"
+expect "scratch-tree: keeps the executable bit" yes "$([ -x "$scratch/source/run.sh" ] && echo yes || echo no)"
+expect "scratch-tree: leaves the repository's index alone" "" "$(git status --porcelain)"
+rm source/gone.txt
+scratch="$(bash "$helpers/scratch-tree.sh" --working-tree)"
+expect "scratch-tree: --working-tree leaves out a deleted file" no "$([ -e "$scratch/source/gone.txt" ] && echo yes || echo no)"
+expect "scratch-tree: --working-tree leaves out what git ignores" no "$([ -e "$scratch/cache" ] && echo yes || echo no)"
+git checkout -q source/gone.txt
+
+folders_before="$(ls "$TMPDIR" | wc -l)"
+bash "$helpers/scratch-tree.sh" --working-tree --at HEAD~1 >/dev/null 2>&1
+expect "scratch-tree: --at with --working-tree is refused" 64 $?
+bash "$helpers/scratch-tree.sh" --copy ../outside >/dev/null 2>&1
+expect "scratch-tree: a path that leaves the repository is refused" 64 $?
+bash "$helpers/scratch-tree.sh" --link source >/dev/null 2>&1
+expect "scratch-tree: a path that the tree holds is refused" 70 $?
+expect "scratch-tree: the refused runs leave no folder" "$folders_before" "$(ls "$TMPDIR" | wc -l)"
+
+mkdir "$work_folder/empty"
+(
+  cd "$work_folder/empty" || exit 1
+  git init -q .
+  git -c user.email=test@example.com -c user.name=test commit -q --allow-empty -m empty
+  mkdir cache
+  bash "$helpers/scratch-tree.sh" --copy cache >/dev/null 2>&1
+)
+expect "scratch-tree: --copy works in a repository with no file" 0 $?
+
 bash "$helpers/scratch-tree.sh" --at no-such-commit >/dev/null 2>&1
 expect "scratch-tree: a commit that is not there is refused" 64 $?
 TMPDIR="$repository" bash "$helpers/scratch-tree.sh" >/dev/null 2>&1
@@ -118,6 +214,11 @@ expect "scratch-tree: the refused run leaves nothing in the repository" "" "$(gi
 # diff-link
 expect "diff-link: a line" "PR_FILES#diff-6ebdb617a8104a7756d0cf36578ab01103dc9f07e4dc6feb751296b9c402faf7R3" "$(bash "$helpers/diff-link.sh" CLAUDE.md 3)"
 expect "diff-link: a whole file" "PR_FILES#diff-6ebdb617a8104a7756d0cf36578ab01103dc9f07e4dc6feb751296b9c402faf7" "$(bash "$helpers/diff-link.sh" CLAUDE.md)"
+expect "diff-link: a path with ./ and a line with a zero before it give the same link" "PR_FILES#diff-6ebdb617a8104a7756d0cf36578ab01103dc9f07e4dc6feb751296b9c402faf7R3" "$(bash "$helpers/diff-link.sh" ./CLAUDE.md 03)"
+bash "$helpers/diff-link.sh" CLAUDE.md 0 >/dev/null 2>&1
+expect "diff-link: line 0 is refused" 64 $?
+bash "$helpers/diff-link.sh" CLAUDE.md 3 4 >/dev/null 2>&1
+expect "diff-link: a third argument is refused" 64 $?
 bash "$helpers/diff-link.sh" CLAUDE.md three >/dev/null 2>&1
 expect "diff-link: a line that is no number is refused" 64 $?
 
@@ -157,6 +258,42 @@ expect "check-pr-body: a placeholder comment fails" 1 $?
 grep -v '^## Where to spend' "$body" >"$body.missing"
 bash "$helpers/check-pr-body.sh" "$body.missing" >"$work_folder/out" 2>&1
 expect "check-pr-body: a missing heading fails" 1 $?
+
+sed 's/^A person can now.*$/The renderer now drops `<!-- ... -->` comments./' "$body" >"$body.shown"
+bash "$helpers/check-pr-body.sh" "$body.shown" >"$work_folder/out" 2>&1
+expect "check-pr-body: a comment that is shown in backticks passes" 0 $?
+{
+  cat "$body"
+  printf '\n```\nprintf "<!-- note -->" | render\n## What changes\n```\n'
+} >"$body.fence"
+bash "$helpers/check-pr-body.sh" "$body.fence" >"$work_folder/out" 2>&1
+expect "check-pr-body: a fenced block is not checked" 0 $?
+sed 's/^A person can now.*$/something under this heading. -->/' "$body" >"$body.tail"
+bash "$helpers/check-pr-body.sh" "$body.tail" >"$work_folder/out" 2>&1
+expect "check-pr-body: the end of a placeholder comment fails" 1 $?
+{
+  grep -v '^## How it was verified' "$body"
+  printf '\n```\n## How it was verified\n```\n'
+} >"$body.fence-heading"
+bash "$helpers/check-pr-body.sh" "$body.fence-heading" >"$work_folder/out" 2>&1
+expect "check-pr-body: a heading in a fenced block does not count" 1 $?
+sed -n '1,/^Closes/p' "$body" >"$body.two-missing"
+bash "$helpers/check-pr-body.sh" "$body.two-missing" >"$work_folder/out" 2>&1
+expect "check-pr-body: two missing headings give two lines" 2 "$(grep -c 'is missing' "$work_folder/out")"
+sed 's/^Nothing that existed.*$//' "$body" >"$body.closing-line"
+bash "$helpers/check-pr-body.sh" "$body.closing-line" >"$work_folder/out" 2>&1
+expect "check-pr-body: a label with only the closing line under it fails" 1 $?
+sed -e 's/^\*\*Different\*\*$/**Different:**/' -e 's/^Nothing that existed.*$//' "$body" >"$body.colon"
+bash "$helpers/check-pr-body.sh" "$body.colon" >"$work_folder/out" 2>&1
+expect "check-pr-body: a label with a colon is still a label" 1 $?
+printf '\357\273\277' | cat - "$body" >"$body.bom"
+bash "$helpers/check-pr-body.sh" "$body.bom" >"$work_folder/out" 2>&1
+expect "check-pr-body: a byte-order mark before the first heading passes" 0 $?
+bash "$helpers/check-pr-body.sh" --opend "$body" >"$work_folder/out" 2>&1
+expect "check-pr-body: an option that it does not know is refused" 64 $?
+awk '/^## What changes/ { print "## How it was verified"; next } /^## How it was verified/ { print "## What changes"; next } { print }' "$body" >"$body.order"
+bash "$helpers/check-pr-body.sh" "$body.order" >"$work_folder/out" 2>&1
+expect "check-pr-body: headings in another order fail" 1 $?
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures test(s) failed"

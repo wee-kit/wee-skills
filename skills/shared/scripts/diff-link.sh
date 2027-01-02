@@ -24,7 +24,13 @@ case "${1:-}" in
     ;;
 esac
 
-path="$1"
+if [ $# -gt 2 ]; then
+  echo "diff-link: give a path and at most one line, not $# arguments" >&2
+  exit 64
+fi
+
+# GitHub hashes the path as git writes it, from the root and without "./".
+path="${1#./}"
 line="${2:-}"
 case "$line" in
   *[!0-9]*)
@@ -32,6 +38,13 @@ case "$line" in
     exit 64
     ;;
 esac
+if [ -n "$line" ]; then
+  line=$((10#$line))
+  if [ "$line" -eq 0 ]; then
+    echo "diff-link: lines are counted from 1" >&2
+    exit 64
+  fi
+fi
 
 if command -v sha256sum >/dev/null 2>&1; then
   hash="$(printf %s "$path" | sha256sum | cut -d' ' -f1)"
