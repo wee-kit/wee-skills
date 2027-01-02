@@ -31,7 +31,7 @@ Read the whole message before you do anything. Put each part of it in one of thr
 A question is open until you have answered it. A request or a decision is open in two cases:
 
 - **You cannot apply it as it is written.** You do not know what it means, it names something that is not there, or it contradicts another one.
-- **It has a cost the user probably did not see.** It breaks an acceptance criterion, it reverses a decision that the project recorded before this pull request, or it breaks something that works now. Say which, and let the user confirm it. A decision that your handoff named is not such a cost: the user read it there, with what it costs, and may reverse it with a word.
+- **It has a cost the user probably did not see.** It breaks an acceptance criterion, it reverses a decision that the project recorded before this pull request, or it breaks something that works now. Say which, and let the user confirm it. A decision that your handoff named is not such a cost: the user read it there, and may reverse it with a word.
 
 A message that tells you to wait, or says that more is coming ("don't start yet", "let me read the page again first"), sets a hold. A hold on lines that the message names ("go, but not 4 yet") covers only those lines. Every other hold covers everything.
 
