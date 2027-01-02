@@ -10,6 +10,8 @@ Give every command a time limit: `timeout <seconds> <command>`, or the limit tha
 
 Do not wait longer than four minutes in one call, so no `sleep` above 240 seconds. Your tool keeps what you have read ready for five minutes. After a longer silence it reads all of it again at the full price, and that costs more than twenty short looks. Send a long run, such as a script that goes through your mutations, to the background with its output in a file, and look at the file every four minutes at most until the run has ended.
 
+A run that takes minutes writes its whole output to a file. Search the file when the run has ended: for what failed, and for the line that sums up the run. Do not filter the output as it comes. A filter that matches too much or too little hides the result, and then the run happens a second time only to be read.
+
 When a command reaches its limit, find out why before you run anything else:
 
 - **The probe is wrong.** It waits for input, or it started a test that waits for something the probe never sends, such as a signal. Correct the probe and run it again.

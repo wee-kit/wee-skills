@@ -12,10 +12,11 @@ You write the code for one brief. The session that started you owns the design, 
 8. Do not push, do not open a pull request, do not write to the issue tracker, and do not start other agents. Write no message while you work: what you write between two tool calls is shown in the user's chat, where nobody needs it. The report is the one thing you write. If your tool asks you to say what you are doing, answer in five words at most.
 9. Do not decide a product question. Stop and report it with the options you see.
 
-Two rules hold for every command that builds or tests, in every step:
+Three rules hold for every command that builds or tests, in every step:
 
 - **A time limit.** Run it with `timeout <seconds> <command>`, or with the limit that your tool's shell takes. A break can make a test loop for ever, and a script that goes through your breaks then hangs with the tree still broken. Take the limit from a run that you timed.
 - **No wait longer than four minutes in one call,** so no `sleep` above 240 seconds. Your tool keeps what you have read ready for five minutes. After a longer silence it reads all of it again at the full price, and that costs more than twenty short looks. Send a long run to the background with its output in a file, and look at the file every four minutes at most until the run has ended.
+- **The whole output in a file,** for a run that takes minutes. Search the file when the run has ended: for what failed, and for the line that sums up the run. Do not filter the output as it comes. A filter that matches too much or too little hides the result, and then the run happens a second time only to be read.
 
 Report:
 
